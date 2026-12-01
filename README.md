@@ -16,7 +16,7 @@ This is the **CLI and background worker skeleton** from the `slim_worker_1.x` br
 
 ## Requirements and setup
 
-Use **Python 3.14+**, [uv](https://docs.astral.sh/uv/), and **Orionis 1.10.0 or later within 1.x**. Run commands from the application's root. Copy `.env.example` to `.env` for a new checkout: use `cp .env.example .env` on POSIX shells or `Copy-Item .env.example .env` in PowerShell. Preserve an existing application's environment and key.
+Use **Python 3.14+**, [uv](https://docs.astral.sh/uv/), and **Orionis 1.10.1 or later within 1.x**. Run commands from the application's root. Copy `.env.example` to `.env` for a new checkout: use `cp .env.example .env` on POSIX shells or `Copy-Item .env.example .env` in PowerShell. Preserve an existing application's environment and key.
 
 ```shell
 uv sync
