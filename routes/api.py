@@ -1,6 +1,3 @@
-from orionis.support.facades import Route
-from app.http.controllers.home_controller import HomeController
+from orionis.support.facades import Reactor
 
-Route.group(prefix="/api", routes=[
-    Route.get("/health", [HomeController, "health"]),
-])
+# ...

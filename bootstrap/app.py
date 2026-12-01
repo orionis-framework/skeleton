@@ -18,7 +18,6 @@ app.compile(
         "app",
         "bootstrap",
         "config",
-        # Watch the database source directories so SQLite writes do not reload workers.
         "database/factories",
         "database/migrations",
         "database/schemas",

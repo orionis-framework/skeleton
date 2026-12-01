@@ -13,17 +13,3 @@ class HomeController(BaseController):
             The rendered home page for the signed-in user.
         """
         return await response.view("home.index")
-
-    async def health(self) -> JSONResponse:
-        """
-        Return the health status of the API.
-
-        Returns
-        -------
-        JSONResponse
-            JSON response containing the application message and healthy status.
-        """
-        return response.json({
-            "message": "Orionis API is working",
-            "status": "healthy",
-        })
