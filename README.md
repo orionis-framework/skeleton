@@ -16,7 +16,7 @@ This is the **dedicated WebSocket and realtime RPC skeleton** for the `slim_real
 
 ## Requirements and setup
 
-Use **Python 3.14+**, [uv](https://docs.astral.sh/uv/), and **Orionis 1.10.0 or later within 1.x**. The framework implementation is installed as the `orionis` dependency. The initial `uv sync` resolves dependencies and creates a local `uv.lock`; that generated file is not included in this template.
+Use **Python 3.14+**, [uv](https://docs.astral.sh/uv/), and **Orionis 1.10.1 or later within 1.x**. The framework implementation is installed as the `orionis` dependency. The initial `uv sync` resolves dependencies and creates a local `uv.lock`; that generated file is not included in this template.
 
 Run commands from the application's root. Copy `.env.example` to `.env` if `.env` does not already exist: use `cp .env.example .env` on POSIX shells or `Copy-Item .env.example .env` in PowerShell. Keep an existing application's environment values and key.
 
