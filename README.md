@@ -16,7 +16,7 @@ This is the **dedicated WebSocket and realtime RPC skeleton** for the `slim_real
 
 ## Requirements and setup
 
-Use **Python 3.14+**, [uv](https://docs.astral.sh/uv/), and **Orionis 1.9.0 or later within 1.x**. The framework implementation is installed as the `orionis` dependency. The initial `uv sync` resolves dependencies and creates a local `uv.lock`; that generated file is not included in this template.
+Use **Python 3.14+**, [uv](https://docs.astral.sh/uv/), and **Orionis 1.10.0 or later within 1.x**. The framework implementation is installed as the `orionis` dependency. The initial `uv sync` resolves dependencies and creates a local `uv.lock`; that generated file is not included in this template.
 
 Run commands from the application's root. Copy `.env.example` to `.env` if `.env` does not already exist: use `cp .env.example .env` on POSIX shells or `Copy-Item .env.example .env` in PowerShell. Keep an existing application's environment values and key.
 
@@ -26,6 +26,12 @@ uv run orionis key:generate
 ```
 
 Orionis initializes a missing `APP_KEY` at startup. If `key:generate` reports that the key is already set, keep it. `APP_URL` starts at `http://127.0.0.1:8000`, matching the development server. Advanced settings are listed in `.env.reference`.
+
+## Outbound HTTP
+
+To call an external service from a hub method or WebSocket handler, generate `config/http_client.py` with `uv run orionis bootstrap:config http_client`. The default policy allows no destinations. Add the exact HTTPS origin to `allowed_origins` and set the named integration's `base_url` in `clients` to that origin.
+
+Await requests from `Http.client(name)`. In tests, use `async with Http.fake(fixtures)` to match requests by HTTP method and absolute URL. The [outbound HTTP client guide](https://docs.orionis-framework.com/en/http/client/) covers credentials, deadlines, response limits and HTTP `QUERY` requests.
 
 ## Framework compatibility
 
@@ -40,6 +46,8 @@ uv run orionis serve
 uv run orionis test
 uv run ruff check .
 ```
+
+The development server reloads changes in watched paths, including paths with spaces. Use `uv run orionis serve --no-reload` for a debugging session or `uv run orionis serve --export` to print the launch command for your shell.
 
 `serve` starts the development server; stop it before running other foreground commands in the same terminal. Inspect routes with `uv run orionis route:list` and commands with `uv run orionis list`. The bundled `reactor` script remains an alternative, for example `uv run python -B reactor test`.
 
