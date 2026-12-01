@@ -16,7 +16,7 @@ This is the **CLI and background worker skeleton** from the `slim_worker_1.x` br
 
 ## Requirements and setup
 
-Use **Python 3.14+**, [uv](https://docs.astral.sh/uv/), and **Orionis 1.9.0 or later within 1.x**. Run commands from the application's root. Copy `.env.example` to `.env` for a new checkout: use `cp .env.example .env` on POSIX shells or `Copy-Item .env.example .env` in PowerShell. Preserve an existing application's environment and key.
+Use **Python 3.14+**, [uv](https://docs.astral.sh/uv/), and **Orionis 1.10.0 or later within 1.x**. Run commands from the application's root. Copy `.env.example` to `.env` for a new checkout: use `cp .env.example .env` on POSIX shells or `Copy-Item .env.example .env` in PowerShell. Preserve an existing application's environment and key.
 
 ```shell
 uv sync
@@ -29,6 +29,12 @@ The initial `uv sync` creates a local `uv.lock`; that generated file is not incl
 The example uses SQLite at `database/database.sqlite`, file cache, and the **database queue connection**. Tracked placeholders preserve `database/factories/`, `database/migrations/`, `database/schemas/`, and `database/seeders/` in a fresh checkout. `queue:migrate` creates the framework's job and failed-job tables, preserving existing records. Configure another SQL connection before running it if needed. `.env.reference` documents optional application, database, filesystem, cache, logging, queue, scheduler, and testing settings.
 
 The database folders start empty: the sample job needs only framework-owned queue tables. Add application migrations and their schemas when your jobs need business data; add factories and seeders for that data. Keep framework storage preparation in commands such as `queue:migrate`, `cache:migrate`, and `schedule:migrate`, rather than duplicating those tables in application migrations.
+
+## Outbound HTTP
+
+To send an outbound request from an async command or queued job, generate `config/http_client.py` with `uv run orionis bootstrap:config http_client`. The default policy allows no destinations. Add the exact HTTPS origin to `allowed_origins` and set the named integration's `base_url` in `clients` to that origin.
+
+Await requests from `Http.client(name)`. In tests, use `async with Http.fake(fixtures)` to match requests by HTTP method and absolute URL. The [outbound HTTP client guide](https://docs.orionis-framework.com/en/http/client/) covers credentials, deadlines, response limits and HTTP `QUERY` requests.
 
 ## Framework compatibility
 
