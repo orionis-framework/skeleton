@@ -18,7 +18,6 @@ app.compile(
         "app",
         "bootstrap",
         "config",
-        # Watch the database source directories so SQLite writes do not reload workers.
         "database/factories",
         "database/migrations",
         "database/schemas",
@@ -34,6 +33,7 @@ register_lifespan_callbacks(app)
 
 # Register browser routes, console commands and the health endpoint.
 app.withRouting(
+    api="routes/api.py",
     console="routes/console.py",
     web="routes/web.py",
     health="/up",
