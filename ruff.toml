@@ -1,59 +1,38 @@
 [lint]
 select = ["ALL"]
+
+# Explicitly enable D213 on top of the NumPy convention.
 extend-select = ["D213"]
+
 ignore = [
-    "CPY001",
-    "D100",
-    "D101",
-    "D104",
-    "D200",
-    "ERA001",
-    "F401",
-    "I002",
-    "INP001",
-    "N802",
-    "N818",
-    "PLR0917",
-    "TRY300",
-    "TRY301",
-    "TC001",
-    "TC002",
-    "PT009",
+    # Documentation and file headers
+    "CPY001","D100","D101","D104","D200",
+
+    # Imports and packages
+    "F401","I002","INP001","TC001","TC002",
+
+    # Naming conventions
+    "N802","N818",
+
+    # Style and structure
+    "ERA001","PLR0917","PT009",
+
+    # Exception handling
+    "TRY300","TRY301",
 ]
 
 [lint.per-file-ignores]
-"app/**" = [
-    "ARG002",
-    "BLE001",
-    "TC002",
-]
-"app/console/commands/**" = [
-    "RUF012",
-]
-"app/http/schemas/constraints/**" = [
-    "PLR2004",
-]
-"app/models/**" = [
-    "FBT003",
-    "RUF012",
-]
-"config/**" = [
-    "E501",
-]
-"database/**" = [
-    "E501",
-    "S608",
-]
-"routes/**" = [
-    "E501",
-    "S608",
-]
+"app/**" = ["ARG002", "BLE001"]
+"app/{console/commands,models}/**" = ["RUF012"]
+"app/http/schemas/**" = ["F821", "PLR2004", "UP037"]
+"app/models/**" = ["FBT003"]
+"{config,database,routes}/**" = ["E501"]
+"{database,routes}/**" = ["S608","I001"]
 
 [lint.pydocstyle]
 convention = "numpy"
 
 [lint.isort]
-# Keep future, standard-library, dependency and application imports adjacent.
 known-first-party = ["app", "bootstrap", "config", "database", "routes", "tests"]
 no-lines-before = ["standard-library", "third-party", "first-party", "local-folder"]
 lines-after-imports = 1

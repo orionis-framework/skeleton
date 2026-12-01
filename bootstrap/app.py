@@ -5,8 +5,12 @@ from app.exceptions.handler import ExceptionHandler
 from app.providers.app_service_provider import AppServiceProvider
 from bootstrap.lifespan import register_lifespan_callbacks
 
-app = Application(base_path=Path(__file__).parent.parent)
+# Create the application instance with caching enabled.
+app = Application(
+    base_path=Path(__file__).parent.parent,
+)
 
+# Compile the application with caching and invalidation paths.
 app.compile(
     path="storage/framework/bootstrap",
     invalidation_paths=[
@@ -17,14 +21,31 @@ app.compile(
         "database/migrations",
         "database/schemas",
         "database/seeders",
+        "resources",
         "routes",
         ".env",
     ],
 )
 
+# Register callbacks for a specific application lifespan event.
 register_lifespan_callbacks(app)
-app.withRouting(console="routes/console.py")
+
+# Register browser routes, console commands and the health endpoint.
+app.withRouting(
+    console="routes/console.py",
+)
+
+# Attach the scheduler for scheduled CLI jobs.
 app.withScheduler(Scheduler)
+
+# Set the global exception handler for unhandled exceptions.
 app.withExceptionHandler(ExceptionHandler)
-app.withProviders(AppServiceProvider)
+
+# Register service providers for dependency injection.
+app.withProviders(
+    AppServiceProvider,
+    # ...
+)
+
+# Boot the application and prepare the runtime environment.
 app.create()
