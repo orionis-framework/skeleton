@@ -4,12 +4,12 @@ __pycache__/
 .venv/
 .env
 .env.*
-!.env.example
 !.env.reference
 uv.lock
 
 # Orionis runtime data
 /storage/app/private/*
+!/storage/app/private/.gitkeep
 /storage/framework/*
 /storage/logs/*
 /storage/mail/*
