@@ -1,12 +1,11 @@
 from orionis.mcp import McpResponse, Prompt, PromptArgument
 
 class GreetingPrompt(Prompt):
-    """
-    Build a reusable greeting request for an MCP client.
-    """
 
     name = "greeting"
+
     description = "Prepare a greeting request for a named person."
+
     arguments = (
         PromptArgument(name="name", description="Person to greet.", required=True),
         PromptArgument(name="style", description="Greeting style.", required=False),
