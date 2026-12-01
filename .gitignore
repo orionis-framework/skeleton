@@ -4,13 +4,14 @@ __pycache__/
 .venv/
 .env
 .env.*
-!.env.example
 !.env.reference
 uv.lock
 
 # Orionis runtime data
 /storage/framework/*
+!/storage/framework/.gitkeep
 /storage/logs/*
+!/storage/logs/.gitkeep
 
 # Ruff
 /.ruff_cache/
