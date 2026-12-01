@@ -30,7 +30,8 @@ class BootstrapRealtime(RealtimeConfig):
     # ----------------------------------------------------------------------------------
     max_pending_client_invocations: int = field(
         default_factory=lambda: Env.get(
-            "REALTIME_MAX_PENDING_CLIENT_INVOCATIONS", 32,
+            "REALTIME_MAX_PENDING_CLIENT_INVOCATIONS",
+            32,
         ),
     )
 
