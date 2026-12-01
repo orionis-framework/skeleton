@@ -18,7 +18,7 @@ class BootstrapAppAuth(Auth):
     # default : Guards | str, optional
     # --- Guard applied when a middleware or a facade call does not name one.
     # --- Defaults to the value of the 'AUTH_GUARD' environment variable or
-    # --- Guards.SESSION.
+    # --- Guards.TOKEN.
     # ----------------------------------------------------------------------------------
     default: Guards | str = field(
         default_factory=lambda: Env.get("AUTH_GUARD", Guards.TOKEN),
