@@ -12,7 +12,9 @@ class DispatchExampleCommand(BaseCommand):
     __slots__ = ()
 
     signature: str = "app:dispatch-example"
+
     description: str = "Dispatch a message to the configured job queue."
+
     arguments: ClassVar[list[Argument]] = [
         Argument(
             name_or_flags="--message",

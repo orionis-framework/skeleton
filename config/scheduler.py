@@ -28,13 +28,11 @@ class BootstrapScheduler(Scheduler):
     # ----------------------------------------------------------------------------------
     stores: Stores | dict = field(
         default_factory=lambda: Stores(
-
             # --------------------------------------------------------------------------
             # memory : Memory, optional
             # --- In-memory task store (default driver, process-scoped).
             # --------------------------------------------------------------------------
             memory=Memory(),
-
             # --------------------------------------------------------------------------
             # redis : Redis, optional
             # --- Redis task store.
@@ -47,7 +45,6 @@ class BootstrapScheduler(Scheduler):
                 key=Env.get("REDIS_TASKS_KEY", "scheduler:tasks"),
                 run_times_key=Env.get("REDIS_RUN_TIMES_KEY", "scheduler:run_times"),
             ),
-
             # --------------------------------------------------------------------------
             # database : Database, optional
             # --- Database task store.
