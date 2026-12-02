@@ -6,9 +6,7 @@ from app.mcp.tools.echo import EchoTool
 class ExampleServer(Server):
 
     name = "ExampleServer"
-
     version = "1.0.0"
-
     instructions = (
         "Call echo to return a message unchanged, read docs://example/guide "
         "for usage instructions, or request the greeting prompt."

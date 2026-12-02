@@ -21,9 +21,7 @@ class EchoInput(Schema):
 class EchoTool(Tool[EchoInput]):
 
     name = "echo"
-
     description = "Return the supplied message without modifying it."
-
     input = EchoInput
 
     async def handle(self, payload: EchoInput) -> McpResponse:

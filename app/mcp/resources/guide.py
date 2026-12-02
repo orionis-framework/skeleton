@@ -3,11 +3,8 @@ from orionis.mcp import McpResponse, Resource
 class GuideResource(Resource):
 
     name = "guide"
-
     uri = "docs://example/guide"
-
     description = "Read the guide to this server's example capabilities."
-
     mime_type = "text/plain"
 
     async def handle(self) -> McpResponse:

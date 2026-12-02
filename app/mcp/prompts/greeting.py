@@ -3,9 +3,7 @@ from orionis.mcp import McpResponse, Prompt, PromptArgument
 class GreetingPrompt(Prompt):
 
     name = "greeting"
-
     description = "Prepare a greeting request for a named person."
-
     arguments = (
         PromptArgument(name="name", description="Person to greet.", required=True),
         PromptArgument(name="style", description="Greeting style.", required=False),
