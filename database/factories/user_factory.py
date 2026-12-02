@@ -3,12 +3,6 @@ from orionis.orm.factories import Factory
 from app.models.user import User
 
 class UserFactory(Factory[User]):
-    """
-    Generate user attributes, accepting a password hash at creation time.
-
-    The User schema requires a password. Pass a hash produced by Orionis's
-    async hasher to ``create(password=password_hash)`` before persisting.
-    """
 
     __slots__ = ()
 

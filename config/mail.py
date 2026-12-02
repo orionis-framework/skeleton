@@ -41,7 +41,6 @@ class BootstrapMail(Mail):
     # ----------------------------------------------------------------------------------
     mailers: Mailers | dict = field(
         default_factory=lambda: Mailers(
-
             # --------------------------------------------------------------------------
             # smtp : Smtp, optional
             # --- SMTP mail transport configuration.
@@ -56,7 +55,6 @@ class BootstrapMail(Mail):
                 password=Env.get("MAIL_PASSWORD", ""),
                 timeout=Env.get("MAIL_TIMEOUT", None),
             ),
-
             # --------------------------------------------------------------------------
             # file : File, optional
             # --- File mail transport configuration.
