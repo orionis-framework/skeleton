@@ -40,6 +40,6 @@ class CreateAdminAuthorizationSeeder(Seeder):
             "name": "Orionis Admin",
             "email": "admin@example.com",
             "active": True,
-            "password": await Hash.make("Orionis123*+"),
+            "password": await Hash.make("replace-me"),
         })
         await self.__registrar.assignRole(administrator, "admin")
