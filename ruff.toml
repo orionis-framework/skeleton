@@ -25,7 +25,7 @@ ignore = [
 "app/**" = ["ARG002", "BLE001"]
 "app/{console/commands,models}/**" = ["RUF012"]
 "app/http/schemas/**" = ["F821", "PLR2004", "UP037"]
-"app/models/**" = ["FBT003"]
+"app/models/**" = ["FBT003","PLC0415"]
 "{config,database,routes}/**" = ["E501"]
 "{database,routes}/**" = ["S608","I001"]
 
