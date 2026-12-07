@@ -1,39 +1,70 @@
 [lint]
+# Start with all available lint rules, then apply the convention and exclusions below.
 select = ["ALL"]
 
-# Explicitly enable D213 on top of the NumPy convention.
+# Start multiline docstring summaries on the line after the opening quotes.
 extend-select = ["D213"]
 
+# These checks are excluded across the project.
 ignore = [
     # Documentation and file headers
-    "CPY001","D100","D101","D104","D200",
+    "CPY001",   # Missing file-level copyright notice.
+    "D100",     # Missing public module docstring.
+    "D101",     # Missing public class docstring.
+    "D104",     # Missing public package docstring.
+    "D200",     # One-line docstrings written across multiple lines.
 
     # Imports and packages
-    "F401","I002","INP001","TC001","TC002",
+    "F401",     # Unused imports.
+    "I002",     # Missing imports configured as required.
+    "INP001",   # Implicit namespace packages without __init__.py.
+    "TC001",    # First-party type-only imports outside TYPE_CHECKING.
+    "TC002",    # Third-party type-only imports outside TYPE_CHECKING.
 
     # Naming conventions
-    "N802","N818",
+    "N802",     # Function names that are not lowercase.
+    "N818",     # Exception class names without an Error suffix.
 
-    # Style and structure
-    "ERA001","PLR0917","PT009",
+    # Code structure and test style
+    "ERA001",   # Commented-out code.
+    "PLR0917",  # Too many positional parameters in a function definition.
+    "PT009",    # unittest-style assertions instead of plain assert statements.
 
     # Exception handling
-    "TRY300","TRY301",
+    "TRY300",   # Returns in a try block that could move to an else block.
+    "TRY301",   # Raises inside a try block that could move to a helper.
 ]
 
 [lint.per-file-ignores]
-"app/**" = ["ARG002", "BLE001"]
+# Skip unused method arguments, broad exception catches, and positional boolean literals.
+"app/**" = ["ARG002", "BLE001", "FBT003"]
+
+# Do not flag mutable class attribute defaults in commands or models.
 "app/{console/commands,models}/**" = ["RUF012"]
+
+# Skip undefined names, magic values in comparisons, and unnecessary quotes in annotations.
 "app/http/schemas/**" = ["F821", "PLR2004", "UP037"]
-"app/models/**" = ["FBT003","PLC0415"]
+
+# Allow imports outside the top level of model modules.
+"app/models/**" = ["PLC0415"]
+
+# Exempt configuration, database, and route files from the line-length check.
 "{config,database,routes}/**" = ["E501"]
-"{database,routes}/**" = ["S608","I001"]
+
+# Skip warnings about potentially unsafe SQL string construction and unsorted imports.
+"{database,routes}/**" = ["S608", "I001"]
 
 [lint.pydocstyle]
+# Use NumPy's docstring rule set; the D213 rule selected above is an explicit addition.
 convention = "numpy"
 
 [lint.isort]
+# Always classify these modules as first-party imports.
 known-first-party = ["app", "bootstrap", "config", "database", "routes", "tests"]
+
+# Do not insert a blank line before any of these import sections.
 no-lines-before = ["standard-library", "third-party", "first-party", "local-folder"]
+
+# Leave one blank line after the import block, but none between import and from imports.
 lines-after-imports = 1
 lines-between-types = 0
