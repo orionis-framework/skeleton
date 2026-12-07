@@ -9,7 +9,14 @@ python -I -B -m orionis.guidelines INDEX.md
 python -I -B -m orionis.guidelines APPLICATION.md
 ```
 
-Read the guides the index lists for the task with the same command and the corresponding filename. Check the installed version and resource origin printed by the reader.
+Follow the index to the affected module's `docs/llms.txt`, then open the relevant chapter or API reference. Pass the path relative to the installed `orionis` package. For application startup and shutdown, read these resources.
+
+```sh
+python -I -B -m orionis.guidelines foundation/docs/llms.txt
+python -I -B -m orionis.guidelines foundation/docs/en/application-lifecycle.md
+```
+
+Choose the English (`en/`) or Spanish (`es/`) chapter referenced in the module summary. Check the release and resource origin printed by the reader and use documentation for the project's installed Orionis release.
 
 If the module is missing, check the active interpreter and installed distribution. If this project uses that interpreter's user-site installation, use `-P` in place of `-I` for both reading and diagnosis, and confirm the guide origin belongs to that installation.
 
@@ -17,6 +24,6 @@ If the module is missing, check the active interpreter and installed distributio
 python -I -c "import sys; from importlib.metadata import distributions; print(sys.executable); print(next((d.version for d in distributions(name='orionis')), 'Orionis is absent from this interpreter.'))"
 ```
 
-Select the project's interpreter if the path is unexpected. If that environment has Orionis but lacks the reader, report that the installed release has no accessible guides. Leave dependencies untouched and use only guidance available for this project and version.
+Select the project's interpreter if the path is unexpected. If the installed release lacks the reader or a bundled document, use the matching framework checkout or versioned documentation. Report missing references and any API details you could not verify. Keep project dependencies unchanged when looking up documentation.
 
 Run the relevant application checks in [README.md](README.md) and report their results.
