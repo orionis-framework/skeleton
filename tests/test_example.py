@@ -1,6 +1,7 @@
 from orionis.foundation.contracts.application import IApplication
 from orionis.foundation.directory import Directory
 from orionis.test import TestCase
+from app.mcp.servers.example import ExampleServer
 
 class TestExample(TestCase):
 
@@ -22,9 +23,8 @@ class TestExample(TestCase):
         Returns
         -------
         None
-            This method does not return a value.
+            Check that both services identify the project root.
         """
-        # Assert that the root path from app and directory are equal.
         self.assertEqual(app.path("root"), directory.root())
 
     def testSyncMethod(
@@ -45,7 +45,24 @@ class TestExample(TestCase):
         Returns
         -------
         None
-            This method does not return a value.
+            Check that both services identify the project root.
         """
-        # Assert that the root path from app and directory are equal.
         self.assertEqual(app.path("root"), directory.root())
+
+    async def testEchoTool(self) -> None:
+        """
+        Verify that the registered MCP tool preserves whitespace.
+
+        Returns
+        -------
+        None
+            Check the text content returned by the MCP dispatcher.
+        """
+        client = await self.mcp(ExampleServer)
+        message = "  hello  "
+        response = await client.tool("echo", {"message": message})
+        response.assertOk()
+        self.assertEqual(
+            response.message.get("result", {}).get("content"),
+            [{"type": "text", "text": message}],
+        )

@@ -2,7 +2,7 @@ from orionis.support.facades import Mcp
 from app.mcp.servers.example import ExampleServer
 
 Mcp.web("/mcp", ExampleServer)
-# Mcp.local("/mcp", ExampleServer)
+# Mcp.local("example", ExampleServer)
 
 # Start the application with `uv run orionis serve`, then open the MCP Inspector:
 # https://inspector.orionis-framework.com/
