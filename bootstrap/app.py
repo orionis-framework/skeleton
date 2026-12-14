@@ -30,7 +30,7 @@ app.compile(
 # Register callbacks for a specific application lifespan event.
 register_lifespan_callbacks(app)
 
-# Register browser routes, console commands and the health endpoint.
+# Register the application's console routes.
 app.withRouting(
     console="routes/console.py",
 )

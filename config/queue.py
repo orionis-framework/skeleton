@@ -17,10 +17,10 @@ class BootstrapQueue(Queue):
     # ----------------------------------------------------------------------------------
     # default : str, optional
     # --- The default queue connection name.
-    # --- Uses the QUEUE_CONNECTION env var or "sync" if not set.
+    # --- Use the database connection so a separate worker can consume dispatched jobs.
     # ----------------------------------------------------------------------------------
     default: str = field(
-        default_factory=lambda: Env.get("QUEUE_CONNECTION", Drivers.SYNC),
+        default_factory=lambda: Env.get("QUEUE_CONNECTION", Drivers.DATABASE),
     )
 
     # ----------------------------------------------------------------------------------

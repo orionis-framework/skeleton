@@ -1,3 +1,6 @@
+target-version = "py314"
+extend-include = ["reactor"]
+
 [lint]
 # Start with all available lint rules, then apply the convention and exclusions below.
 select = ["ALL"]
@@ -7,6 +10,9 @@ extend-select = ["D213"]
 
 # These checks are excluded across the project.
 ignore = [
+    # Let the Ruff formatter manage trailing commas in multiline expressions.
+    "COM812",
+
     # Documentation and file headers
     "CPY001",   # Missing file-level copyright notice.
     "D100",     # Missing public module docstring.

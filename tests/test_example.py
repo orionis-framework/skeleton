@@ -1,8 +1,30 @@
 from orionis.foundation.contracts.application import IApplication
 from orionis.foundation.directory import Directory
+from orionis.queues.contracts.serializer import IJobSerializer
 from orionis.test import TestCase
+from app.jobs.log_message_job import LogMessageJob
 
 class TestExample(TestCase):
+
+    def testJobRoundTrip(self, serializer: IJobSerializer) -> None:
+        """
+        Restore the registered example job from its serialized payload.
+
+        Parameters
+        ----------
+        serializer : IJobSerializer
+            Job serializer resolved from the application container.
+
+        Returns
+        -------
+        None
+            Check that serialization preserves the job type and message.
+        """
+        job = LogMessageJob("message from the producer")
+        identity, payload = serializer.encode(job)
+        restored = serializer.decode(identity, payload)
+        self.assertIsInstance(restored, LogMessageJob)
+        self.assertEqual(restored.message, job.message)
 
     async def testAsyncMethod(
         self,
@@ -22,9 +44,8 @@ class TestExample(TestCase):
         Returns
         -------
         None
-            This method does not return a value.
+            Check the root paths resolved by both services.
         """
-        # Assert that the root path from app and directory are equal.
         self.assertEqual(app.path("root"), directory.root())
 
     def testSyncMethod(
@@ -45,7 +66,6 @@ class TestExample(TestCase):
         Returns
         -------
         None
-            This method does not return a value.
+            Check the root paths resolved by both services.
         """
-        # Assert that the root path from app and directory are equal.
         self.assertEqual(app.path("root"), directory.root())
