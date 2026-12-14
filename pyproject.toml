@@ -6,7 +6,7 @@ readme = "README.md"
 requires-python = ">=3.14"
 
 dependencies = [
-    "orionis>=1.0,<2.0",
+    "orionis>=1.16.0,<2.0",
 ]
 
 [dependency-groups]
@@ -17,3 +17,9 @@ dev = [
 
 [tool.uv]
 package = false
+
+[tool.isort]
+profile = "black"
+known_first_party = ["app", "bootstrap", "config", "database", "routes", "tests"]
+no_lines_before = ["STDLIB", "THIRDPARTY", "FIRSTPARTY", "LOCALFOLDER"]
+lines_after_imports = 1

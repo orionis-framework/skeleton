@@ -24,7 +24,7 @@ app.compile(
 # Register callbacks for a specific application lifespan event.
 register_lifespan_callbacks(app)
 
-# Register browser routes, console commands and the health endpoint.
+# Register the WebSocket endpoints and the HTTP health route.
 app.withRouting(
     websocket="routes/websocket.py",
     health="/up",
