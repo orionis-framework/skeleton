@@ -1,9 +1,6 @@
-from typing import TYPE_CHECKING
+from orionis.foundation.contracts.application import IApplication
 from orionis.foundation.enums.lifespan import Lifespan
 from orionis.foundation.enums.runtimes import Runtime
-
-if TYPE_CHECKING:
-    from orionis.foundation.contracts.application import IApplication
 
 async def on_startup() -> None:
     """

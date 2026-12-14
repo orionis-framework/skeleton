@@ -1,9 +1,13 @@
+"""Initialize the application administrator role and its permissions."""
+
 from orionis.auth.authorization.registrar import PermissionRegistrar
 from orionis.database.seeders.seeder import Seeder
+from orionis.environment import Env
 from orionis.support.facades import Hash
 from app.models.user import User
 
 class CreateAdminAuthorizationSeeder(Seeder):
+    """Seed the admin role and optionally provision its first account."""
 
     __slots__ = ("__registrar",)
 
@@ -12,7 +16,7 @@ class CreateAdminAuthorizationSeeder(Seeder):
         registrar: PermissionRegistrar,
     ) -> None:
         """
-        Receive authorization and hashing services from the container.
+        Receive the authorization registrar from the container.
 
         Parameters
         ----------
@@ -23,23 +27,28 @@ class CreateAdminAuthorizationSeeder(Seeder):
 
     async def run(self) -> None:
         """
-        Seed authorization using the application's real model and registrar.
+        Create the admin role and its permissions.
 
-        Run ``migrate`` and ``auth:migrate`` before invoking this seeder.
+        Set ``SEED_ADMIN_PASSWORD`` before the first seed run to also create
+        the administrator account.
 
         Returns
         -------
         None
-            The administrator and authorization records are persisted.
+            Persist the authorization records and any requested account.
         """
         await self.__registrar.createRole("admin")
         await self.__registrar.createPermission("full_access")
         await self.__registrar.grantToRole("admin", "full_access")
 
+        password = Env.get("SEED_ADMIN_PASSWORD")
+        if not isinstance(password, str) or not password.strip():
+            return
+
         administrator = await User.create({
             "name": "Orionis Admin",
             "email": "admin@example.com",
             "active": True,
-            "password": await Hash.make("replace-me"),
+            "password": await Hash.make(password),
         })
         await self.__registrar.assignRole(administrator, "admin")

@@ -4,8 +4,8 @@ from orionis.http.default.controllers.register_controller import (
 )
 from orionis.http.request import Request
 from orionis.mail.entities.result import MailResult
+from orionis.orm import Model
 from app.http.schemas.auth.register import RegisterSchema
-from app.models.user import User
 
 class RegisterController(BaseRegisterController):
 
@@ -48,7 +48,7 @@ class RegisterController(BaseRegisterController):
     async def sendVerificationEmail(
         self,
         base_url: str,
-        user: User,
+        user: Model,
     ) -> MailResult:
         """
         Send a verification email to the newly registered user.
@@ -56,9 +56,9 @@ class RegisterController(BaseRegisterController):
         Parameters
         ----------
         base_url : str
-            The base URL of the application, used to construct the verification link.
-        user : User
-            The user to whom the verification email will be sent.
+            Application URL used to construct the verification link.
+        user : Model
+            Registered identity that will receive the verification email.
 
         Returns
         -------
