@@ -1,11 +1,16 @@
 from orionis.auth.middleware import AuthenticateMiddleware
 from orionis.support.facades import Route
-from app.http.controllers.admin.administration_controller import AdministrationController
-from app.http.controllers.auth.forgot_password_controller import ForgotPasswordController
+from app.http.controllers.admin.administration_controller import (
+    AdministrationController,
+)
+from app.http.controllers.auth.forgot_password_controller import (
+    ForgotPasswordController,
+)
 from app.http.controllers.auth.login_controller import LoginController
 from app.http.controllers.auth.register_controller import RegisterController
 from app.http.controllers.home_controller import HomeController
 from app.http.controllers.profile.profile_controller import ProfileController
+from app.http.middleware.require_admin_permission import RequireAdminPermission
 
 Route.view("/", "welcome")
 
@@ -21,7 +26,7 @@ Route.group(middleware=AuthenticateMiddleware, routes=[
         Route.get("/", [ProfileController, "index"]).name("profile"),
         Route.post("/password", [ProfileController, "changePassword"]).name("profile.password"),
     ]),
-    Route.group(prefix="/admin", routes=[
+    Route.group(prefix="/admin", middleware=RequireAdminPermission, routes=[
         Route.get("/roles", [AdministrationController, "roles"]).name("admin.roles"),
         Route.get("/users", [AdministrationController, "users"]).name("admin.users"),
     ]),
