@@ -22,9 +22,7 @@ class TestExample(TestCase):
         Returns
         -------
         None
-            This method does not return a value.
         """
-        # Assert that the root path from app and directory are equal.
         self.assertEqual(app.path("root"), directory.root())
 
     def testSyncMethod(
@@ -45,7 +43,5 @@ class TestExample(TestCase):
         Returns
         -------
         None
-            This method does not return a value.
         """
-        # Assert that the root path from app and directory are equal.
         self.assertEqual(app.path("root"), directory.root())

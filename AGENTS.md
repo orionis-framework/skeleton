@@ -1,6 +1,6 @@
 # Application instructions
 
-This Orionis application uses the full skeleton. See [bootstrap/app.py](bootstrap/app.py) for its routes, scheduler and middleware. Follow project instructions and flag any conflict with the framework guides or safety requirements.
+This Orionis application uses the Slim API skeleton. See [bootstrap/app.py](bootstrap/app.py) for its API routes, health endpoint, middleware and providers. Follow project instructions and flag any conflict with the framework guides or safety requirements.
 
 Run guide commands from the project root using the existing uv environment. Use `uv run --no-sync` so reading documentation does not sync dependencies. Do not rely on `python` from PATH: it may successfully load guides for a different Orionis release.
 
@@ -26,9 +26,4 @@ uv run --no-sync python -I -c "import sys; from importlib.metadata import versio
 
 Report a missing or mismatched installation rather than falling back to global Python. If the locked release lacks the reader or a bundled document, use a framework checkout or versioned documentation for that exact release. Report any reference or API detail you could not verify.
 
-Run the relevant application checks in [README.md](README.md) and report their results. If the test banner raises `UnicodeEncodeError` in a Windows terminal, retry with UTF-8 output (PowerShell):
-
-```powershell
-$env:PYTHONIOENCODING = 'utf-8'
-uv run --no-sync orionis test
-```
+Run the relevant application checks in [README.md](README.md) and report their results.
