@@ -11,7 +11,7 @@ from orionis.foundation.config.app import App, Cipher, Environments
 @dataclass(frozen=True, kw_only=True)
 class BootstrapApp(App):
     """
-    Set the name, version, locale, time zone and encryption options.
+    Configure application identity, public origin, listener and runtime settings.
     """
 
     # ----------------------------------------------------------------------------------
@@ -39,6 +39,34 @@ class BootstrapApp(App):
     # ----------------------------------------------------------------------------------
     env: str | Environments = field(
         default_factory=lambda: Env.get("APP_ENV", Environments.DEVELOPMENT),
+    )
+
+    # ----------------------------------------------------------------------------------
+    # url : str | None, optional
+    # --- Public origin for account verification and password recovery links.
+    # --- Set APP_URL to an HTTPS origin. By default, only development can
+    # --- derive an origin from a loopback listener.
+    # ----------------------------------------------------------------------------------
+    url: str | None = field(
+        default_factory=lambda: Env.get("APP_URL", None),
+    )
+
+    # ----------------------------------------------------------------------------------
+    # host : str | None, optional
+    # --- Listener hostname or IP address from APP_HOST. Leave it unset to keep
+    # --- the server defaults. Local account links then use 127.0.0.1.
+    # ----------------------------------------------------------------------------------
+    host: str | None = field(
+        default_factory=lambda: Env.get("APP_HOST", None),
+    )
+
+    # ----------------------------------------------------------------------------------
+    # port : int, optional
+    # --- Listener port from APP_PORT. Defaults to 8000 for the server and
+    # --- local account links.
+    # ----------------------------------------------------------------------------------
+    port: int = field(
+        default_factory=lambda: Env.get("APP_PORT", 8000),
     )
 
     # ----------------------------------------------------------------------------------

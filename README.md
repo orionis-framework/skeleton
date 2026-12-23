@@ -36,7 +36,9 @@ After the migrations, `uv run orionis seed` creates the admin role and its permi
 
 ## Configuration
 
-Set `APP_URL` to the public HTTPS origin used for account verification and password recovery, for example `https://app.example.com`. Account mail never uses the request's Host header. In development, an empty `APP_URL` uses the loopback listener configured by `APP_HOST` and `APP_PORT` (by default `http://127.0.0.1:8000`). When overriding the listener on the command line, also set `APP_URL` to the address used in your browser.
+Set `APP_URL` to the public HTTPS origin used for account verification and password recovery, for example `https://app.example.com`. At startup, [config/app.py](config/app.py) loads `app.url`, `app.env`, `app.host` and `app.port`. The `AccountOrigin` service reads these settings from the injected application. Account mail never uses the request's Host header.
+
+In development, an empty `APP_URL` uses the loopback listener configured by `APP_HOST` and `APP_PORT` (by default `http://127.0.0.1:8000`). When overriding the listener on the command line, also set `APP_URL` to the address used in your browser.
 
 Orionis adds the non-local hostname from `APP_URL` to the host allowlist. With this setting, a request to another host, including a health check on `127.0.0.1`, can return HTTP 400. Send the configured host name or explicitly list any additional trusted hosts in `ALLOWED_HOSTS`. Use an origin without a path, query string or fragment for account links.
 
@@ -54,7 +56,9 @@ To enable Swagger UI, uncomment `docs="/docs"` in [bootstrap/app.py](bootstrap/a
 uv run orionis tests
 ```
 
-The suite checks the application root, route permissions, account validation, mail transport selection, trusted link origins, administrator seeding and user factory behavior without writing to the application database. `UserFactory().create()` generates a random password hash for each batch unless you provide an existing hash for a login test.
+The suite checks the application root and account link origins, including the development listener and production HTTPS requirements. These tests do not write to the application database.
+
+`UserFactory().create()` generates a random password hash for each batch unless you provide an existing hash for a login test.
 
 ## Documentation
 

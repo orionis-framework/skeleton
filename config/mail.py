@@ -29,7 +29,8 @@ class BootstrapMail(Mail):
     # ----------------------------------------------------------------------------------
     default: str | MailDriver = field(
         default_factory=lambda: Env.get(
-            "MAIL_MAILER", MailDriver.FILE
+            "MAIL_MAILER",
+            MailDriver.FILE
             if Env.get("APP_ENV", "development") == "development"
             else MailDriver.SMTP,
         ),

@@ -20,7 +20,9 @@ class BootstrapOpenAPI(OpenAPIConfig):
     # --- and '3.2.1'. Defaults to OPENAPI_SPEC_VERSION or '3.2.1'.
     # ----------------------------------------------------------------------------------
     spec_version: str = field(
-        default_factory=lambda: Env.get("OPENAPI_SPEC_VERSION", OpenAPIConfig.DEFAULT_SPEC_VERSION),
+        default_factory=lambda: Env.get(
+            "OPENAPI_SPEC_VERSION", OpenAPIConfig.DEFAULT_SPEC_VERSION
+        ),
     )
 
     # ----------------------------------------------------------------------------------

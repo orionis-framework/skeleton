@@ -4,7 +4,7 @@ Resolve the public origin used in account verification and recovery mail.
 
 from ipaddress import ip_address
 from urllib.parse import urlsplit, urlunsplit
-from orionis.environment import Env
+from orionis.foundation.contracts.application import IApplication
 
 
 class AccountOrigin:
@@ -12,7 +12,23 @@ class AccountOrigin:
     Validate the configured origin independently of incoming Host headers.
     """
 
-    __slots__ = ()
+    __slots__ = ("_application",)
+
+    def __init__(self, application: IApplication) -> None:
+        """
+        Bind the application that provides the account link settings.
+
+        Parameters
+        ----------
+        application : IApplication
+            Application with the loaded configuration.
+
+        Returns
+        -------
+        None
+            Retain the application to read the effective settings at resolution time.
+        """
+        self._application = application
 
     @staticmethod
     def _isLoopback(host: str) -> bool:
@@ -36,21 +52,20 @@ class AccountOrigin:
         except ValueError:
             return False
 
-    @staticmethod
-    def _developmentUrl() -> str:
+    def _developmentUrl(self) -> str:
         """
         Build the fallback URL for the development listener.
 
         Returns
         -------
         str
-            Combine APP_HOST and APP_PORT into an HTTP origin, enclosing IPv6
+            Combine ``app.host`` and ``app.port`` into an HTTP origin, enclosing IPv6
             addresses in brackets.
         """
-        host = str(Env.get("APP_HOST", "127.0.0.1"))
+        host = str(self._application.config("app.host") or "127.0.0.1")
         if ":" in host and not host.startswith("["):
             host = f"[{host}]"
-        port = Env.get("APP_PORT", 8000)
+        port = self._application.config("app.port")
         return urlunsplit(("http", f"{host}:{port}", "", "", ""))
 
     def resolve(self) -> str:
@@ -68,9 +83,9 @@ class AccountOrigin:
         ValueError
             If the configured address is missing or unsuitable for account links.
         """
-        development = Env.get("APP_ENV", "development") == "development"
-        origin = Env.get("APP_URL")
-        if not origin and development:
+        development = self._application.config("app.env") == "development"
+        origin = self._application.config("app.url")
+        if origin in (None, "") and development:
             origin = self._developmentUrl()
         message = "Configure APP_URL with HTTPS or a local development URL."
         if (

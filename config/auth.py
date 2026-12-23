@@ -110,7 +110,7 @@ class BootstrapAppAuth(Auth):
     # ----------------------------------------------------------------------------------
     # passwords : PasswordReset | dict, optional
     # --- Link lifetime in minutes, resend delay in seconds and token table.
-    # --- AccountOrigin uses APP_URL for reset and verification links.
+    # --- AccountOrigin reads app.url for reset and verification links.
     # ----------------------------------------------------------------------------------
     passwords: PasswordReset | dict = field(
         default_factory=lambda: PasswordReset(
