@@ -1,6 +1,6 @@
 # Orionis Slim MCP
 
-Run a Model Context Protocol server over HTTP or standard input and output (stdio). The starter requires Python 3.14 or later and Orionis `>=1.19.1,<2.0`. Orionis 1.19.1 implements MCP revision `2026-07-28` with stateless discovery via `server/discover`.
+Run a Model Context Protocol server over HTTP or standard input and output (stdio). The starter requires Python 3.14 or later and Orionis `>=1.19.3,<2.0`. Orionis 1.19.3 implements MCP revision `2026-07-28` with stateless discovery via `server/discover`.
 
 ## Install the project
 

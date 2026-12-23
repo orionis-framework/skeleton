@@ -4,7 +4,7 @@ Follow `bootstrap/app.py` to `routes/ai.py` and `app/mcp/servers/example.py`. Th
 
 Check `config/mcp.py` for the MCP origin policy and `config/http.py` for HTTP CORS. Both read `CORS_ALLOW_ORIGINS`. Use the injected `IApplication` to read settings outside configuration files.
 
-With Orionis 1.19.1 or later, search from the project root in one language (`en` or `es`). The header shows the version and package root, so skip `--help` and the diagnostic below.
+With Orionis 1.19.3 or later, search from the project root in one language (`en` or `es`). The header shows the version and package root, so skip `--help` and the diagnostic below.
 
 ```sh
 uv run --no-sync python -I -B -m orionis.guidelines --find Mcp.web --lang es --module mcp
