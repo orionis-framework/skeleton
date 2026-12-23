@@ -1,30 +1,27 @@
-# Application instructions
+# Orionis Realtime
 
-This application serves a realtime hub and a raw WebSocket endpoint. See [bootstrap/app.py](bootstrap/app.py) for startup and [routes/websocket.py](routes/websocket.py) for their paths. Follow project instructions and flag any conflict with the framework guides or safety requirements.
+Follow `bootstrap/app.py` to `routes/websocket.py`. The hub at `/realtime/echo` uses `app/realtime/hubs/echo_hub.py`. The raw socket at `/ws/echo` uses `app/realtime/sockets/echo_socket.py`. Keep their protocols separate.
 
-Run guide commands from the project root using the existing uv environment. Use `uv run --no-sync` so reading documentation does not sync dependencies. Do not rely on `python` from PATH: it may successfully load guides for a different Orionis release.
+Check `config/http.py` for WebSocket origins, connection limits and message sizes. Hub invocation limits live in `config/realtime.py`. Read application settings from the injected `IApplication` outside configuration files.
 
-```sh
-uv run --no-sync python -I -B -m orionis.guidelines INDEX.md
-uv run --no-sync python -I -B -m orionis.guidelines APPLICATION.md
-```
-
-Follow the index to the affected module's `docs/llms.txt`, then open the relevant chapter or API reference. Pass the path relative to the installed `orionis` package. For application startup and shutdown, read these resources.
+With Orionis 1.19.1 or later, search from the project root in one language (`en` or `es`). The header shows the version and package root, so skip `--help` and the diagnostic below.
 
 ```sh
-uv run --no-sync python -I -B -m orionis.guidelines foundation/docs/llms.txt
-uv run --no-sync python -I -B -m orionis.guidelines foundation/docs/en/application-lifecycle.md
-uv run --no-sync python -I -B -m orionis.guidelines realtime/docs/llms.txt
+uv run --no-sync python -I -B -m orionis.guidelines --find Route.hub --lang es --module realtime
 ```
 
-Choose the English (`en/`) or Spanish (`es/`) chapter referenced in the module summary. Before relying on a guide, verify that its header reports the Orionis version in the local `uv.lock` produced by `uv sync` and a resource from the project's installation.
-
-If the reader is missing or its header is unexpected, check the interpreter and distribution in the same environment:
+Use `--lines` only for missing context. Match the file and range to the reported line.
 
 ```sh
-uv run --no-sync python -I -c "import sys; from importlib.metadata import version; print(sys.executable); print(version('orionis'))"
+uv run --no-sync python -I -B -m orionis.guidelines realtime/docs/es/hubs-and-methods.md --lines 12:25
 ```
 
-Report a missing or mismatched installation rather than falling back to global Python. If the locked release lacks the reader or a bundled document, use a framework checkout or versioned documentation for that exact release. Report any reference or API detail you could not verify.
+For older or unknown versions and previews without `--find`, locate the installed package without starting the app.
 
-Run the relevant application checks in [README.md](README.md) and report their results.
+```sh
+uv run --no-sync python -I -B -c "import orionis; from orionis.metadata import VERSION; print(VERSION, orionis.__path__[0])"
+```
+
+Under that root, inspect only the relevant `MODULE/docs/en/` or `MODULE/docs/es/` chapter, `MODULE/*.py` or `support/facades/*.pyi`. Check the release against `pyproject.toml` when compatibility matters. For lookups, do not scan all of `.venv`, read secrets or change dependencies.
+
+Verify changes with `uv run --no-sync orionis tests`. The example tests are independent of the handlers. For endpoint changes, check the hub with an Orionis Realtime client and the text endpoint with a native WebSocket. Exercise both ASGI and RSGI when changing close behavior. Report any gaps.

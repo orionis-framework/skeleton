@@ -8,10 +8,12 @@ __pycache__/
 uv.lock
 
 # Orionis runtime data
-/storage/framework/*
-!/storage/framework/.gitkeep
-/storage/logs/*
-!/storage/logs/.gitkeep
+/storage/app/private/
+/storage/framework/
+/storage/logs/
+/storage/mail/
+/database/*.sqlite
+/database/*.sqlite-*
 
 # Ruff
 /.ruff_cache/

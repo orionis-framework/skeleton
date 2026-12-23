@@ -1,10 +1,19 @@
-from orionis.http import WebSocket, WebSocketDisconnected
+"""
+Provide a text echo handler for WebSocket clients.
+"""
+
+from orionis.http import WebSocket
+from orionis.http.enums import WebSocketStatus
+
 
 class EchoSocket:
+    """
+    Handle a WebSocket connection that echoes incoming text.
+    """
 
     async def __call__(self, socket: WebSocket) -> None:
         """
-        Accept the connection and echo incoming text messages.
+        Echo text messages and close the connection on binary input.
 
         Parameters
         ----------
@@ -14,14 +23,16 @@ class EchoSocket:
         Returns
         -------
         None
-            Complete the handler when the peer disconnects.
+            Stop when the peer disconnects or sends an unsupported message.
         """
-        try:
-            await socket.accept()
-            while True:
-                message = await socket.receiveText()
-                await socket.sendText(message)
-        except WebSocketDisconnected:
-            return
-        finally:
-            await socket.close()
+        await socket.accept()
+        async for message in socket:
+            if message.isBytes():
+                code = (
+                    WebSocketStatus.UNSUPPORTED_DATA
+                    if socket.supportsCloseDetails
+                    else WebSocketStatus.NORMAL_CLOSURE
+                )
+                await socket.close(code=code)
+                return
+            await socket.sendText(message.text)

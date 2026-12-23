@@ -1,25 +1,18 @@
 [project]
 name = "orionis-skeleton"
 version = "1.0.0"
-description = "An application built with Orionis Framework."
+description = "An Orionis Realtime hub and a plain WebSocket text endpoint."
 readme = "README.md"
 requires-python = ">=3.14"
 
 dependencies = [
-    "orionis>=1.16.0,<2.0",
+    "orionis>=1.19.1,<2.0",
 ]
 
 [dependency-groups]
 dev = [
-    "isort>=9.0.2",
     "ruff>=0.17.1",
 ]
 
 [tool.uv]
 package = false
-
-[tool.isort]
-profile = "black"
-known_first_party = ["app", "bootstrap", "config", "database", "routes", "tests"]
-no_lines_before = ["STDLIB", "THIRDPARTY", "FIRSTPARTY", "LOCALFOLDER"]
-lines_after_imports = 1
