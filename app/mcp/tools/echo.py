@@ -1,7 +1,12 @@
-from orionis.mcp import McpResponse, Tool
+"""
+Define the input schema and handler for the MCP echo tool.
+"""
+
+from orionis.mcp import McpResponse, Tool, ToolAnnotations
 from orionis.schemas import Schema
 from orionis.schemas.fields import Field
 from orionis.schemas.metadata import Description
+
 
 class EchoInput(Schema):
     """
@@ -10,7 +15,7 @@ class EchoInput(Schema):
     Attributes
     ----------
     message : str
-        Message to return without modifying its contents.
+        Text to return unchanged, including any whitespace.
     """
 
     message: Field[
@@ -18,10 +23,20 @@ class EchoInput(Schema):
         Description("Text to echo unchanged, including empty strings and whitespace."),
     ]
 
+
 class EchoTool(Tool[EchoInput]):
+    """
+    Expose an MCP tool that preserves the supplied text.
+    """
 
     name = "echo"
     description = "Return the supplied message without modifying it."
+    annotations = ToolAnnotations(
+        read_only=True,
+        destructive=False,
+        idempotent=True,
+        open_world=False,
+    )
     input = EchoInput
 
     async def handle(self, payload: EchoInput) -> McpResponse:

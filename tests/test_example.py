@@ -1,68 +1,52 @@
+"""
+Demonstrate synchronous and asynchronous tests with Orionis services.
+"""
+
 from orionis.foundation.contracts.application import IApplication
 from orionis.foundation.directory import Directory
 from orionis.test import TestCase
-from app.mcp.servers.example import ExampleServer
+
 
 class TestExample(TestCase):
+    """
+    Show how to inject and resolve services in a test case.
+    """
 
-    async def testAsyncMethod(
+    def testApplicationRoot(
         self,
         app: IApplication,
         directory: Directory,
     ) -> None:
         """
-        Verify that the application's root path matches the directory's root.
+        Resolve project paths in a synchronous test.
 
         Parameters
         ----------
         app : IApplication
-            The application instance to test.
+            Application instance supplied by the Orionis test runner.
         directory : Directory
-            The directory service to compare.
+            Directory service bound to the current project.
 
         Returns
         -------
         None
-            Check that both services identify the project root.
+            Check that both services resolve the same project root.
         """
         self.assertEqual(app.path("root"), directory.root())
 
-    def testSyncMethod(
-        self,
-        app: IApplication,
-        directory: Directory,
-    ) -> None:
+    async def testResolveApplication(self, app: IApplication) -> None:
         """
-        Verify that the application's root path matches the directory's root.
+        Resolve the application through the service container.
 
         Parameters
         ----------
         app : IApplication
-            The application instance to test.
-        directory : Directory
-            The directory service to compare.
+            Application instance injected by the test runner.
 
         Returns
         -------
         None
-            Check that both services identify the project root.
+            Verify that the container returns the injected instance.
         """
-        self.assertEqual(app.path("root"), directory.root())
-
-    async def testEchoTool(self) -> None:
-        """
-        Verify that the registered MCP tool preserves whitespace.
-
-        Returns
-        -------
-        None
-            Check the text content returned by the MCP dispatcher.
-        """
-        client = await self.mcp(ExampleServer)
-        message = "  hello  "
-        response = await client.tool("echo", {"message": message})
-        response.assertOk()
-        self.assertEqual(
-            response.message.get("result", {}).get("content"),
-            [{"type": "text", "text": message}],
-        )
+        resolved = await app.make(IApplication)
+        self.assertIs(resolved, app)

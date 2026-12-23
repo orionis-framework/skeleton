@@ -1,6 +1,14 @@
+"""
+Provide usage instructions for the example MCP server.
+"""
+
 from orionis.mcp import McpResponse, Resource
 
+
 class GuideResource(Resource):
+    """
+    Expose a plain text guide to the example MCP server.
+    """
 
     name = "guide"
     uri = "docs://example/guide"
@@ -9,12 +17,12 @@ class GuideResource(Resource):
 
     async def handle(self) -> McpResponse:
         """
-        Return the server's example usage guide as a text resource.
+        Return instructions for the echo tool and greeting prompt.
 
         Returns
         -------
         McpResponse
-            Text content identified by the registered resource URI.
+            Plain text resource identified by the registered guide URI.
         """
         return McpResponse.resource(
             self.uri,

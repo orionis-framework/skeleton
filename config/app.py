@@ -1,18 +1,35 @@
+"""
+Load application identity and runtime settings from the environment.
+"""
+
 from __future__ import annotations
 from dataclasses import dataclass, field
 from orionis.environment import Env
 from orionis.foundation.config.app import App, Cipher, Environments
 
+
 @dataclass(frozen=True, kw_only=True)
 class BootstrapApp(App):
+    """
+    Configure application identity, public origin, listener and runtime settings.
+    """
 
     # ----------------------------------------------------------------------------------
     # name : str, optional
-    # --- The name of the application. Defaults to the value of the 'APP_NAME'
-    # --- environment variable or 'Orionis Application'.
+    # --- Application name. Defaults to the value of the
+    # --- 'APP_NAME' environment variable or 'Orionis Application'.
     # ----------------------------------------------------------------------------------
     name: str = field(
         default_factory=lambda: Env.get("APP_NAME", "Orionis Application"),
+    )
+
+    # ----------------------------------------------------------------------------------
+    # version : str, optional
+    # --- Application release version. Defaults to the value of the
+    # --- 'APP_VERSION' environment variable or '1.0.0'.
+    # ----------------------------------------------------------------------------------
+    version: str = field(
+        default_factory=lambda: Env.get("APP_VERSION", App.DEFAULT_VERSION),
     )
 
     # ----------------------------------------------------------------------------------
@@ -22,6 +39,32 @@ class BootstrapApp(App):
     # ----------------------------------------------------------------------------------
     env: str | Environments = field(
         default_factory=lambda: Env.get("APP_ENV", Environments.DEVELOPMENT),
+    )
+
+    # ----------------------------------------------------------------------------------
+    # url : str | None, optional
+    # --- Public application origin from APP_URL. Defaults to None.
+    # --- Orionis includes a non-local hostname in the HTTP host allowlist.
+    # ----------------------------------------------------------------------------------
+    url: str | None = field(
+        default_factory=lambda: Env.get("APP_URL", None),
+    )
+
+    # ----------------------------------------------------------------------------------
+    # host : str | None, optional
+    # --- Listener hostname or IP address from APP_HOST. Leave it unset to keep
+    # --- the default bind address for the current environment.
+    # ----------------------------------------------------------------------------------
+    host: str | None = field(
+        default_factory=lambda: Env.get("APP_HOST", None),
+    )
+
+    # ----------------------------------------------------------------------------------
+    # port : int, optional
+    # --- Listener port from APP_PORT. Defaults to 8000.
+    # ----------------------------------------------------------------------------------
+    port: int = field(
+        default_factory=lambda: Env.get("APP_PORT", 8000),
     )
 
     # ----------------------------------------------------------------------------------

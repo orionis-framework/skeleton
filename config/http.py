@@ -1,3 +1,7 @@
+"""
+Configure request handling for the HTTP server.
+"""
+
 from __future__ import annotations
 from dataclasses import dataclass, field
 from orionis.environment import Env
@@ -9,12 +13,15 @@ from orionis.foundation.config.http import (
     HTTPProxies,
     HTTPRateLimit,
     HTTPSecurity,
-    HTTPWebSocket,
     Redis,
 )
 
+
 @dataclass(frozen=True, kw_only=True)
 class BootstrapHTTP(HTTP):
+    """
+    Set request limits, trusted proxies and browser security policies.
+    """
 
     # ----------------------------------------------------------------------------------
     # body_limits : HTTPBodyLimits | dict, optional
@@ -44,18 +51,6 @@ class BootstrapHTTP(HTTP):
     )
 
     # ----------------------------------------------------------------------------------
-    # websocket : HTTPWebSocket | dict, optional
-    # --- Bound connection scopes and messages; browser origins default to same origin.
-    # ----------------------------------------------------------------------------------
-    websocket: HTTPWebSocket | dict = field(
-        default_factory=lambda: HTTPWebSocket(
-            max_connections=Env.get("WEBSOCKET_MAX_CONNECTIONS", 128),
-            max_message_size=Env.get("WEBSOCKET_MAX_MESSAGE_SIZE", 1024 * 1024),
-            allow_origins=Env.get("CORS_ALLOW_ORIGINS", ()),
-        ),
-    )
-
-    # ----------------------------------------------------------------------------------
     # proxies : HTTPProxies | dict, optional
     # --- Trusted reverse proxies allowed to supply forwarding headers.
     # ----------------------------------------------------------------------------------
@@ -79,8 +74,9 @@ class BootstrapHTTP(HTTP):
             # --------------------------------------------------------------------------
             # allowed_hosts : list[str], optional
             # --- List of allowed host names for request validation.
-            # --- Entries may use a leading wildcard for subdomains
-            # --- (e.g. '*.example.com'). Defaults to empty list to allow all hosts.
+            # --- Entries may use a leading wildcard for subdomains.
+            # --- Orionis adds the non-local host from APP_URL to this list.
+            # --- Host filtering is inactive when the resulting list is empty.
             # --------------------------------------------------------------------------
             allowed_hosts=Env.get("ALLOWED_HOSTS", []),
         ),
@@ -159,9 +155,13 @@ class BootstrapHTTP(HTTP):
         default_factory=lambda: Cors(
             # --------------------------------------------------------------------------
             # allow_origins : list[str], optional
-            # --- List of allowed origins. Defaults to ["*"] (all origins).
+            # --- Match the trusted Inspector origin in the MCP configuration.
+            # --- Set CORS_ALLOW_ORIGINS to an explicit list of trusted browser origins.
             # --------------------------------------------------------------------------
-            allow_origins=Env.get("CORS_ALLOW_ORIGINS", ["*"]),
+            allow_origins=Env.get(
+                "CORS_ALLOW_ORIGINS",
+                ["https://inspector.orionis-framework.com"],
+            ),
             # --------------------------------------------------------------------------
             # allow_origin_regex : str | None, optional
             # --- Regex pattern to match allowed origins. Defaults to None.
@@ -169,9 +169,9 @@ class BootstrapHTTP(HTTP):
             allow_origin_regex=Env.get("CORS_ALLOW_ORIGIN_REGEX", None),
             # --------------------------------------------------------------------------
             # allow_methods : list[str], optional
-            # --- List of allowed HTTP methods. Defaults to ["*"] (all methods).
+            # --- Allow browser clients to send MCP requests over POST by default.
             # --------------------------------------------------------------------------
-            allow_methods=Env.get("CORS_ALLOW_METHODS", ["*"]),
+            allow_methods=Env.get("CORS_ALLOW_METHODS", ["POST"]),
             # --------------------------------------------------------------------------
             # allow_headers : list[str], optional
             # --- List of allowed HTTP headers. Defaults to ["*"] (all headers).

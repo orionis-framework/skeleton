@@ -1,4 +1,6 @@
-"""Run the installed Orionis CLI from this application's root."""
+"""
+Run the installed Orionis CLI from the application root.
+"""
 
 if __name__ == "__main__":
     from contextlib import chdir

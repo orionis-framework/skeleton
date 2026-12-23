@@ -1,30 +1,27 @@
-# Application instructions
+# Orionis MCP server
 
-This application serves an MCP endpoint. See [bootstrap/app.py](bootstrap/app.py) for startup and [routes/ai.py](routes/ai.py) for the registered transports. Follow project instructions and flag any conflict with the framework guides or safety requirements.
+Follow `bootstrap/app.py` to `routes/ai.py` and `app/mcp/servers/example.py`. The same server handles HTTP at `POST /mcp` and stdio via `uv run orionis mcp:start example`. Use `uv run orionis mcp:list` to check both registrations. Keep stdout reserved for JSON-RPC during stdio sessions.
 
-Run guide commands from the project root using the existing uv environment. Use `uv run --no-sync` so reading documentation does not sync dependencies. Do not rely on `python` from PATH: it may successfully load guides for a different Orionis release.
+Check `config/mcp.py` for the MCP origin policy and `config/http.py` for HTTP CORS. Both read `CORS_ALLOW_ORIGINS`. Use the injected `IApplication` to read settings outside configuration files.
 
-```sh
-uv run --no-sync python -I -B -m orionis.guidelines INDEX.md
-uv run --no-sync python -I -B -m orionis.guidelines APPLICATION.md
-```
-
-Follow the index to the affected module's `docs/llms.txt`, then open the relevant chapter or API reference. Pass the path relative to the installed `orionis` package. For application startup and shutdown, read these resources.
+With Orionis 1.19.1 or later, search from the project root in one language (`en` or `es`). The header shows the version and package root, so skip `--help` and the diagnostic below.
 
 ```sh
-uv run --no-sync python -I -B -m orionis.guidelines foundation/docs/llms.txt
-uv run --no-sync python -I -B -m orionis.guidelines foundation/docs/en/application-lifecycle.md
-uv run --no-sync python -I -B -m orionis.guidelines mcp/docs/llms.txt
+uv run --no-sync python -I -B -m orionis.guidelines --find Mcp.web --lang es --module mcp
 ```
 
-Choose the English (`en/`) or Spanish (`es/`) chapter referenced in the module summary. Before relying on a guide, verify that its header reports the Orionis version in the local `uv.lock` produced by `uv sync` and a resource from the project's installation.
-
-If the reader is missing or its header is unexpected, check the interpreter and distribution in the same environment:
+Use `--lines` only for missing context. Match the file and range to the reported line.
 
 ```sh
-uv run --no-sync python -I -c "import sys; from importlib.metadata import version; print(sys.executable); print(version('orionis'))"
+uv run --no-sync python -I -B -m orionis.guidelines mcp/docs/es/transports-and-configuration.md --lines 23:36
 ```
 
-Report a missing or mismatched installation rather than falling back to global Python. If the locked release lacks the reader or a bundled document, use a framework checkout or versioned documentation for that exact release. Report any reference or API detail you could not verify.
+For older or unknown versions and previews without `--find`, locate the installed package without starting the app.
 
-Run the relevant application checks in [README.md](README.md) and report their results.
+```sh
+uv run --no-sync python -I -B -c "import orionis; from orionis.metadata import VERSION; print(VERSION, orionis.__path__[0])"
+```
+
+Under that root, inspect only the relevant `MODULE/docs/en/` or `MODULE/docs/es/` chapter, `MODULE/*.py` or `support/facades/*.pyi`. Check the release against `pyproject.toml` when compatibility matters. For lookups, do not scan all of `.venv`, read secrets or change dependencies.
+
+Verify changes with `uv run --no-sync orionis tests`. Keep the starter tests independent of the sample server. For MCP changes, exercise discovery and the affected operations on both transports. See `test/docs/en/mcp-testing.md` for in-process checks. Report any gaps.

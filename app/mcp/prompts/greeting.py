@@ -1,6 +1,14 @@
+"""
+Build greeting requests for MCP clients.
+"""
+
 from orionis.mcp import McpResponse, Prompt, PromptArgument
 
+
 class GreetingPrompt(Prompt):
+    """
+    Define a greeting prompt with a required name and an optional style.
+    """
 
     name = "greeting"
     description = "Prepare a greeting request for a named person."
@@ -11,18 +19,18 @@ class GreetingPrompt(Prompt):
 
     async def handle(self, name: str, style: str = "friendly") -> McpResponse:
         """
-        Construct a user message from the declared text arguments.
+        Build a greeting request from the supplied name and style.
 
         Parameters
         ----------
         name : str
-            Person supplied by the MCP client.
+            Name of the person to greet.
         style : str, optional
-            Requested greeting style; defaults to ``friendly``.
+            Tone of the greeting. The default is ``friendly``.
 
         Returns
         -------
         McpResponse
-            User-role prompt message for the client to use in a conversation.
+            User message requesting a greeting in the chosen style.
         """
         return McpResponse.text(f"Greet {name} in a {style} way.").asUser()
