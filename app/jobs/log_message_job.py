@@ -1,6 +1,11 @@
+"""
+Define the queued task that logs a message in the worker.
+"""
+
 from typing import ClassVar
 from orionis.logging.contracts import ILogger
 from orionis.queues import BaseJob
+
 
 class LogMessageJob(BaseJob):
     """
@@ -10,9 +15,9 @@ class LogMessageJob(BaseJob):
     __slots__ = ("message",)
 
     message: str
-    tries: ClassVar[int] = 3
-    timeout: ClassVar[float] = 30.0
-    backoff: ClassVar[tuple[float, ...]] = (1.0, 5.0)
+    tries: ClassVar[int | None] = 3
+    timeout: ClassVar[float | None] = 30.0
+    backoff: ClassVar[tuple[float, ...] | None] = (1.0, 5.0)
 
     def __init__(self, message: str) -> None:
         """
@@ -30,7 +35,11 @@ class LogMessageJob(BaseJob):
         """
         self.message = message
 
-    async def handle(self, logger: ILogger) -> None:
+    # The worker injects the logger after restoring the serialized job.
+    async def handle(  # pyright: ignore[reportIncompatibleMethodOverride]
+        self,
+        logger: ILogger,
+    ) -> None:
         """
         Log the stored message through the worker's injected logger.
 

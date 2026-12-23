@@ -5,8 +5,8 @@ extend-include = ["reactor"]
 # Start with all available lint rules, then apply the convention and exclusions below.
 select = ["ALL"]
 
-# Start multiline docstring summaries on the line after the opening quotes.
-extend-select = ["D213"]
+# Document constructors and start each summary on a new line in imperative mood.
+extend-select = ["D107", "D213", "D401"]
 
 # These checks are excluded across the project.
 ignore = [
@@ -15,9 +15,6 @@ ignore = [
 
     # Documentation and file headers
     "CPY001",   # Missing file-level copyright notice.
-    "D100",     # Missing public module docstring.
-    "D101",     # Missing public class docstring.
-    "D104",     # Missing public package docstring.
     "D200",     # One-line docstrings written across multiple lines.
 
     # Imports and packages
@@ -61,7 +58,7 @@ ignore = [
 "{database,routes}/**" = ["S608", "I001"]
 
 [lint.pydocstyle]
-# Use NumPy's docstring rule set; the D213 rule selected above is an explicit addition.
+# Use NumPy sections for parameters, return values and exceptions.
 convention = "numpy"
 
 [lint.isort]
@@ -71,6 +68,5 @@ known-first-party = ["app", "bootstrap", "config", "database", "routes", "tests"
 # Do not insert a blank line before any of these import sections.
 no-lines-before = ["standard-library", "third-party", "first-party", "local-folder"]
 
-# Leave one blank line after the import block, but none between import and from imports.
-lines-after-imports = 1
+# Let the formatter choose spacing after imports based on the next statement.
 lines-between-types = 0

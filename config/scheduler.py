@@ -1,5 +1,10 @@
+"""
+Configure the application task scheduler.
+"""
+
 from __future__ import annotations
 from dataclasses import dataclass, field
+from typing import cast
 from orionis.environment import Env
 from orionis.foundation.config.scheduler import (
     Database,
@@ -10,8 +15,12 @@ from orionis.foundation.config.scheduler import (
     Stores,
 )
 
+
 @dataclass(frozen=True, kw_only=True)
 class BootstrapScheduler(Scheduler):
+    """
+    Select the job store and set concurrency and missed-run policies.
+    """
 
     # ----------------------------------------------------------------------------------
     # store : Drivers | str, optional
@@ -19,7 +28,9 @@ class BootstrapScheduler(Scheduler):
     # --- Defaults to the TASKS_STORE env var or "memory".
     # ----------------------------------------------------------------------------------
     store: Drivers | str = field(
-        default_factory=lambda: Env.get("TASKS_STORE", Drivers.MEMORY),
+        default_factory=lambda: cast(
+            "Drivers | str", Env.get("TASKS_STORE", Drivers.MEMORY)
+        ),
     )
 
     # ----------------------------------------------------------------------------------
@@ -63,7 +74,7 @@ class BootstrapScheduler(Scheduler):
     # --- Defaults to the TASKS_MAX_INSTANCES env var or 1.
     # ----------------------------------------------------------------------------------
     max_instances: int = field(
-        default_factory=lambda: Env.get("TASKS_MAX_INSTANCES", 1),
+        default_factory=lambda: cast("int", Env.get("TASKS_MAX_INSTANCES", 1)),
     )
 
     # ----------------------------------------------------------------------------------
@@ -72,7 +83,7 @@ class BootstrapScheduler(Scheduler):
     # --- Defaults to the TASKS_COALESCE env var or True.
     # ----------------------------------------------------------------------------------
     coalesce: bool = field(
-        default_factory=lambda: Env.get("TASKS_COALESCE", True),
+        default_factory=lambda: cast("bool", Env.get("TASKS_COALESCE", True)),
     )
 
     # ----------------------------------------------------------------------------------
@@ -82,7 +93,9 @@ class BootstrapScheduler(Scheduler):
     # --- Defaults to the TASKS_MISFIRE_GRACE_TIME env var or 30.
     # ----------------------------------------------------------------------------------
     misfire_grace_time: int | None = field(
-        default_factory=lambda: Env.get("TASKS_MISFIRE_GRACE_TIME", 30),
+        default_factory=lambda: cast(
+            "int | None", Env.get("TASKS_MISFIRE_GRACE_TIME", 30)
+        ),
     )
 
     # ----------------------------------------------------------------------------------
@@ -95,7 +108,7 @@ class BootstrapScheduler(Scheduler):
     # --- Defaults to the TASKS_REPLACE_EXISTING env var or True.
     # ----------------------------------------------------------------------------------
     replace_existing: bool = field(
-        default_factory=lambda: Env.get("TASKS_REPLACE_EXISTING", True),
+        default_factory=lambda: cast("bool", Env.get("TASKS_REPLACE_EXISTING", True)),
     )
 
     # ----------------------------------------------------------------------------------
@@ -105,5 +118,5 @@ class BootstrapScheduler(Scheduler):
     # --- Defaults to the TASKS_JITTER env var or 0.
     # ----------------------------------------------------------------------------------
     jitter: int = field(
-        default_factory=lambda: Env.get("TASKS_JITTER", 0),
+        default_factory=lambda: cast("int", Env.get("TASKS_JITTER", 0)),
     )

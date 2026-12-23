@@ -1,12 +1,17 @@
-from typing import ClassVar
+"""
+Define the console command that dispatches an example queue job.
+"""
+
+from typing import ClassVar, cast
 from orionis.console import Argument
 from orionis.console.base import BaseCommand
 from orionis.support.facades import Queue
 from app.jobs.log_message_job import LogMessageJob
 
+
 class DispatchExampleCommand(BaseCommand):
     """
-    Submit a persistent example job for a separate queue worker.
+    Submit an example job for a separate queue worker.
     """
 
     __slots__ = ()
@@ -24,14 +29,16 @@ class DispatchExampleCommand(BaseCommand):
         ),
     ]
 
-    async def handle(self) -> None:
+    # Orionis inspects each concrete command for the services it needs.
+    async def handle(self) -> None:  # pyright: ignore[reportIncompatibleMethodOverride]
         """
-        Await queue submission and display the resulting job identifier.
+        Enqueue the supplied message for the worker to log.
 
         Returns
         -------
         None
-            Submit one job using the configured connection and default queue.
+            Display the job identifier after successful dispatch.
         """
-        identifier = await Queue.dispatch(LogMessageJob(self.getArgument("message")))
+        message = cast("str", self.getArgument("message"))
+        identifier = await Queue.dispatch(LogMessageJob(message))
         self.success(f"Dispatched job {identifier}.")
