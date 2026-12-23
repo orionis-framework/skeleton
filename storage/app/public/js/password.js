@@ -1,4 +1,4 @@
-/* Profile: independent visibility controls for current and new passwords. */
+/* Reveal each password independently on account forms. */
 (() => {
   'use strict';
 

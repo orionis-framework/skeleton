@@ -1,3 +1,7 @@
+"""
+Configure test discovery and execution.
+"""
+
 from __future__ import annotations
 from dataclasses import dataclass, field
 from orionis.environment import Env
@@ -6,8 +10,12 @@ from orionis.foundation.config.testing import (
     VerbosityMode,
 )
 
+
 @dataclass(frozen=True, kw_only=True)
 class BootstrapTesting(Testing):
+    """
+    Select the test directory, discovery patterns and result reporting options.
+    """
 
     # ----------------------------------------------------------------------------------
     # verbosity : int | VerbosityMode, optional

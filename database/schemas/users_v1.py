@@ -1,3 +1,7 @@
+"""
+Declare the initial columns and constraints of the users table.
+"""
+
 from orionis.orm.schema.table import TableDefinition
 from orionis.orm.schema.types import BigInteger, Boolean, DateTime, String
 

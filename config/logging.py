@@ -1,3 +1,7 @@
+"""
+Configure log delivery for the application.
+"""
+
 from __future__ import annotations
 from dataclasses import dataclass, field
 from datetime import time
@@ -14,8 +18,12 @@ from orionis.foundation.config.logging import (
     Weekly,
 )
 
+
 @dataclass(frozen=True, kw_only=True)
 class BootstrapLogging(Logging):
+    """
+    Select the default channel and bound the queue of pending log records.
+    """
 
     # ----------------------------------------------------------------------------------
     # queue_capacity : int, optional

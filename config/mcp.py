@@ -1,9 +1,17 @@
+"""
+Configure Model Context Protocol servers.
+"""
+
 from dataclasses import dataclass, field
 from orionis.environment import Env
 from orionis.foundation.config.mcp.entities.mcp import McpConfig
 
+
 @dataclass(frozen=True, slots=True, kw_only=True)
 class BootstrapMcp(McpConfig):
+    """
+    Limit request size, pagination, concurrent calls and subscriptions.
+    """
 
     # ----------------------------------------------------------------------------------
     # max_request_size : int, optional
@@ -86,16 +94,12 @@ class BootstrapMcp(McpConfig):
 
     # ----------------------------------------------------------------------------------
     # allowed_origins : list[str], optional
-    # --- Trusted HTTP(S) browser origins. Uses CORS_ALLOW_ORIGINS or the Orionis
-    # --- MCP Inspector origin below. Origins must not include a path or trailing slash.
-    # --- An empty list rejects requests with an Origin header; requests without
-    # --- an Origin header are accepted. Wildcards are not supported.
+    # --- Set CORS_ALLOW_ORIGINS to trusted HTTP(S) origins without paths or
+    # --- trailing slashes. The default empty list only accepts requests with
+    # --- no Origin header. Wildcards are not supported.
     # ----------------------------------------------------------------------------------
     allowed_origins: list[str] = field(
-        default_factory=lambda: Env.get(
-            "CORS_ALLOW_ORIGINS",
-            ["https://inspector.orionis-framework.com"],
-        ),
+        default_factory=lambda: Env.get("CORS_ALLOW_ORIGINS", []),
     )
 
     # ----------------------------------------------------------------------------------

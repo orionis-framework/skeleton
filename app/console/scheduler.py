@@ -1,91 +1,96 @@
+"""
+Configure recurring commands and scheduler lifecycle callbacks.
+"""
+
 from orionis.console.base import BaseScheduler
 from orionis.console.contracts import ISchedule
 from orionis.console.entities import SchedulerEvent
 
-class Scheduler(BaseScheduler):
 
-    def tasks(
+class Scheduler(BaseScheduler):
+    """
+    Define the application schedule and its lifecycle hooks.
+    """
+
+    async def tasks(
         self,
         schedule: ISchedule,
     ) -> None:
         """
-        Register scheduled tasks for the application.
-
-        Set up tasks that the scheduler will execute using the provided schedule
-        object.
+        Register recurring commands for the application.
 
         Parameters
         ----------
-        schedule : ISchedule [Dependency Injection]
-            The schedule object used to register scheduled commands.
+        schedule : ISchedule
+            Registry for commands and their execution intervals.
 
         Returns
         -------
         None
-            This method does not return any value.
+            Leave the schedule empty until commands are added here.
         """
         # ...
 
     async def onStarted(self, event: SchedulerEvent) -> None:
         """
-        Handle the scheduler start event.
+        Handle scheduler startup notifications.
 
         Parameters
         ----------
         event : SchedulerEvent
-            The event object representing the scheduler start.
+            Notification emitted when the scheduler starts.
 
         Returns
         -------
         None
-            This method does not return any value.
+            Forward the event to the inherited startup hook.
         """
         await super().onStarted(event)
 
     async def onPaused(self, event: SchedulerEvent) -> None:
         """
-        Handle the scheduler pause event.
+        Handle scheduler pause notifications.
 
         Parameters
         ----------
         event : SchedulerEvent
-            The event object representing the scheduler pause.
+            Notification emitted when the scheduler pauses.
 
         Returns
         -------
         None
-            This method does not return any value.
+            Forward the event to the inherited pause hook.
         """
         await super().onPaused(event)
 
     async def onResumed(self, event: SchedulerEvent) -> None:
         """
-        Handle the scheduler resumption event.
+        Handle scheduler resume notifications.
 
         Parameters
         ----------
         event : SchedulerEvent
-            The event object representing the scheduler resumption.
+            Notification emitted when the scheduler resumes.
 
         Returns
         -------
         None
-            This method does not return any value.
+            Forward the event to the inherited resume hook.
         """
         await super().onResumed(event)
 
     async def onShutdown(self, event: SchedulerEvent) -> None:
         """
-        Handle the scheduler finalization event.
+        Handle scheduler shutdown notifications.
 
         Parameters
         ----------
         event : SchedulerEvent
-            The event object representing the scheduler shutdown.
+            Notification emitted when the scheduler shuts down.
 
         Returns
         -------
         None
-            This method does not return any value.
+            Forward the event to the inherited shutdown hook.
         """
         await super().onShutdown(event)

@@ -1,4 +1,5 @@
 {% extends "layouts/app.html" %}
+{% set signed_in = auth().check() %}
 
 {% block title %}{{ __('Welcome') }}{% endblock %}
 
@@ -12,7 +13,11 @@
       <nav class="orionis-welcome-nav" aria-label="{{ __('Useful links') }}">
         <a href="https://docs.orionis-framework.com/" target="_blank" rel="noopener noreferrer">{{ __('Documentation') }}</a>
         <a href="https://github.com/orionis-framework/" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="{{ url('/sign-up') }}" class="btn">{{ __('Sign up') }}</a>
+        {% if signed_in %}
+          <a href="{{ route('profile') }}" class="btn">{{ __('Profile') }}</a>
+        {% else %}
+          <a href="{{ url('/sign-up') }}" class="btn">{{ __('Sign up') }}</a>
+        {% endif %}
       </nav>
     </header>
 
@@ -26,8 +31,8 @@
           <h1 id="welcome-heading">{{ __('Build something') }}<br><span>{{ __('extraordinary.') }}</span></h1>
           <p>{{ __('Your Orionis application is ready.') }}<br>{{ __('From your first route to your next big project.') }}</p>
           <div class="orionis-welcome-actions">
-            <a href="{{ url('/login') }}" class="btn orionis-welcome-primary">
-              {{ __('Sign in') }}
+            <a href="{{ route('home') if signed_in else url('/login') }}" class="btn orionis-welcome-primary">
+              {{ __('Dashboard') if signed_in else __('Sign in') }}
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="orionis-icon" aria-hidden="true" focusable="false">
                 <path d="M4 12h16m-6-6 6 6-6 6"/>
               </svg>
@@ -49,20 +54,22 @@
           <span class="orionis-welcome-orbit-label">ORIONIS <span>/</span> ASYNC FIRST</span>
         </div>
 
-        <dl class="orionis-welcome-status">
-          <div>
-            <dt>{{ __('Framework') }}</dt>
-            <dd>Orionis <span>v{{ framework_version() }}</span></dd>
-          </div>
-          <div>
-            <dt>{{ __('Runtime') }}</dt>
-            <dd>Python <span>{{ python_version() }}</span></dd>
-          </div>
-          <div>
-            <dt>{{ __('Environment') }}</dt>
-            <dd><span class="orionis-welcome-environment-dot" aria-hidden="true"></span>{{ config('app.env')|upper }}</dd>
-          </div>
-        </dl>
+        {% if config('app.env') == 'development' and config('app.debug') %}
+          <dl class="orionis-welcome-status">
+            <div>
+              <dt>{{ __('Framework') }}</dt>
+              <dd>Orionis <span>v{{ framework_version() }}</span></dd>
+            </div>
+            <div>
+              <dt>{{ __('Runtime') }}</dt>
+              <dd>Python <span>{{ python_version() }}</span></dd>
+            </div>
+            <div>
+              <dt>{{ __('Environment') }}</dt>
+              <dd><span class="orionis-welcome-environment-dot" aria-hidden="true"></span>{{ config('app.env')|upper }}</dd>
+            </div>
+          </dl>
+        {% endif %}
       </section>
 
       <section class="orionis-welcome-resources" aria-labelledby="getting-started-heading">

@@ -1,86 +1,97 @@
+"""
+Register startup and shutdown hooks for the application runtimes.
+"""
+
 from orionis.foundation.contracts.application import IApplication
 from orionis.foundation.enums.lifespan import Lifespan
 from orionis.foundation.enums.runtimes import Runtime
 
+
 async def on_startup() -> None:
     """
-    Handle application startup.
+    Prepare resources shared by all application runtimes.
 
     Returns
     -------
     None
-        Complete the callback without additional startup behavior.
+        Leave shared startup unchanged until initialization is added.
     """
     # Add application startup behavior here.
 
+
 async def on_shutdown() -> None:
     """
-    Handle application shutdown.
+    Release resources shared by all application runtimes.
 
     Returns
     -------
     None
-        Complete the callback without additional shutdown behavior.
+        Leave shared shutdown unchanged until cleanup is added.
     """
     # Add application shutdown behavior here.
 
+
 async def on_startup_cli() -> None:
     """
-    Handle CLI startup.
+    Prepare resources before a CLI command runs.
 
     Returns
     -------
     None
-        Complete the callback without additional CLI startup behavior.
+        Reserve this hook for command-specific initialization.
     """
     # Add CLI startup behavior here.
 
+
 async def on_shutdown_cli() -> None:
     """
-    Handle CLI shutdown.
+    Release resources when the CLI runtime stops.
 
     Returns
     -------
     None
-        Complete the callback without additional CLI shutdown behavior.
+        Reserve this hook for command-specific cleanup.
     """
     # Add CLI shutdown behavior here.
 
+
 async def on_startup_http() -> None:
     """
-    Handle HTTP startup.
+    Prepare resources when the HTTP runtime starts.
 
     Returns
     -------
     None
-        Complete the callback without additional HTTP startup behavior.
+        Reserve this hook for HTTP initialization.
     """
     # Add HTTP startup behavior here.
 
+
 async def on_shutdown_http() -> None:
     """
-    Handle HTTP shutdown.
+    Release resources when the HTTP runtime stops.
 
     Returns
     -------
     None
-        Complete the callback without additional HTTP shutdown behavior.
+        Reserve this hook for HTTP cleanup.
     """
     # Add HTTP shutdown behavior here.
 
+
 def register_lifespan_callbacks(app: IApplication) -> None:
     """
-    Register application callbacks through the native lifecycle API.
+    Register application and runtime lifecycle hooks.
 
     Parameters
     ----------
     app : IApplication
-        Application receiving the generic and runtime-specific callbacks.
+        Application that dispatches startup and shutdown events.
 
     Returns
     -------
     None
-        Attach startup and shutdown callbacks to the application.
+        Attach the shared hooks before the runtime-specific hooks.
     """
     # Register generic callbacks before the runtime-specific callbacks.
     app.on(Lifespan.STARTUP, on_startup)

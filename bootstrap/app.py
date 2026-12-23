@@ -1,3 +1,7 @@
+"""
+Bootstrap the application with web, API, realtime and console routes.
+"""
+
 from pathlib import Path
 from orionis import Application
 from app.console.scheduler import Scheduler
@@ -39,6 +43,8 @@ app.withRouting(
     web="routes/web.py",
     websocket="routes/websocket.py",
     health="/up",
+    # Uncomment to expose Swagger UI and the OpenAPI contract.
+    # docs="/docs",
 )
 
 # Attach the scheduler for scheduled CLI jobs.

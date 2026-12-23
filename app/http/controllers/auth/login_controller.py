@@ -1,26 +1,38 @@
+"""
+Connect the browser login form to Orionis session authentication.
+"""
+
 from orionis.auth.contracts.manager import IAuthManager
-from orionis.http import HttpResponse
+from orionis.foundation.contracts.application import IApplication
+from orionis.http import HttpResponse, response
 from orionis.http.default.controllers.login_controller import (
     LoginController as BaseLoginController,
 )
 from orionis.http.request import Request
 from app.http.schemas.auth.login import LoginSchema
 
-class LoginController(BaseLoginController):
 
-    async def index(
-        self,
-    ) -> HttpResponse:
+class LoginController(BaseLoginController):
+    """
+    Authenticate validated credentials with the session guard.
+    """
+
+    def __init__(self, application: IApplication) -> None:
         """
-        Return the login page response.
+        Load the session destination and persistent cookie policy.
+
+        Parameters
+        ----------
+        application : IApplication
+            Application providing the authentication configuration.
 
         Returns
         -------
-        HttpResponse
-            Rendered response for the login page.
+        None
+            Store the HTTPS requirement alongside the login destination.
         """
-        # Render the template through the view factory.
-        return await super().index()
+        super().__init__(application)
+        self._secure_remember = application.config("auth.remember.secure")
 
     async def login(
         self,
@@ -29,39 +41,31 @@ class LoginController(BaseLoginController):
         auth: IAuthManager,
     ) -> HttpResponse:
         """
-        Handle the login form submission.
+        Submit the login credentials to the Orionis authentication flow.
 
         Parameters
         ----------
         request : Request
-            Incoming HTTP request, used to read the raw submitted payload.
+            Browser request carrying the original remember setting.
         payload : LoginSchema
-            Validated credentials; invalid submissions never reach this method.
+            Validated credentials and the optional persistent login preference.
         auth : IAuthManager
-            Authentication service using the request's existing session.
+            Authentication manager for the current browser session.
 
         Returns
         -------
         HttpResponse
-            Redirect to the dashboard, or back with a generic credential error.
+            Redirect to the configured home page or back to login with a generic
+            credential error.
         """
+        if (
+            payload.remember == "on"
+            and self._secure_remember
+            and request.scheme != "https"
+        ):
+            return (
+                response.redirect(self.DEFAULT_LOGIN_PATH)
+                .withInput({"email": payload.email})
+                .withErrors({"email": "Staying signed in requires HTTPS."})
+            )
         return await super().login(request, payload, auth)
-
-    async def logout(
-        self,
-        auth: IAuthManager,
-    ) -> HttpResponse:
-        """
-        Invalidate the current session and return to the public welcome page.
-
-        Parameters
-        ----------
-        auth : IAuthManager
-            Authentication service bound to the current request.
-
-        Returns
-        -------
-        HttpResponse
-            Redirect whose session cookie is cleared by the web middleware.
-        """
-        return await super().logout(auth)

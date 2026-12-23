@@ -1,23 +1,37 @@
+"""
+Handle password recovery for server-rendered account forms.
+"""
+
 from orionis.auth.passwords.broker import PasswordBroker
-from orionis.http import HTMLResponse, HttpResponse
+from orionis.http import HttpResponse
 from orionis.http.default.controllers.forgot_password_controller import (
     ForgotPasswordController as BaseForgotPasswordController,
 )
 from orionis.http.request import Request
 from app.http.schemas.auth.forgot_password import ForgotPasswordSchema
+from app.services.account_origin import AccountOrigin
+
 
 class ForgotPasswordController(BaseForgotPasswordController):
+    """
+    Use the trusted application origin for password reset links.
+    """
 
-    async def index(self) -> HTMLResponse:
+    def __init__(self, origin: AccountOrigin) -> None:
         """
-        Render the forgot-password page.
+        Bind the origin resolver for password recovery mail.
+
+        Parameters
+        ----------
+        origin : AccountOrigin
+            Resolver for the trusted origin used in outgoing account links.
 
         Returns
         -------
-        HTMLResponse
-            Rendered forgot-password page response.
+        None
+            Keep the resolver available to the background mail task.
         """
-        return await super().index()
+        self._origin = origin
 
     async def sendResetLinkEmail(
         self,
@@ -26,65 +40,45 @@ class ForgotPasswordController(BaseForgotPasswordController):
         broker: PasswordBroker,
     ) -> HttpResponse:
         """
-        Queue a password-reset message without revealing account existence.
+        Schedule a reset message without revealing account existence.
 
         Parameters
         ----------
         payload : ForgotPasswordSchema
-            Validated email address submitted by the requester.
+            Validated email address from the recovery form.
         request : Request
-            Current HTTP request used to build the reset URL.
+            Browser request passed to the Orionis recovery flow.
         broker : PasswordBroker
-            Service that issues and validates reset tokens.
+            Service that checks eligibility and issues expiring reset tokens.
 
         Returns
         -------
         HttpResponse
-            Private redirect response returned before account lookup.
+            Return a private redirect to the recovery form before account lookup.
         """
         return await super().sendResetLinkEmail(payload, request, broker)
 
-    async def showResetForm(
+    async def _sendLink(
         self,
-        request: Request,
+        email: str,
+        base_url: str,
         broker: PasswordBroker,
-    ) -> HTMLResponse:
+    ) -> None:
         """
-        Display a reset form for an unconsumed link.
+        Send a reset link using the configured application origin.
 
         Parameters
         ----------
-        request : Request
-            Current HTTP request containing the email and token query values.
+        email : str
+            Address submitted by the person requesting recovery.
+        base_url : str
+            Request origin supplied by Orionis and ignored for account mail.
         broker : PasswordBroker
-            Service that validates the reset token.
+            Service responsible for issuing and throttling reset tokens.
 
         Returns
         -------
-        HTMLResponse
-            Reset form response with the link validity state.
+        None
+            Deliver a message only when the broker issues a reset token.
         """
-        return await super().showResetForm(request, broker)
-
-    async def resetPassword(
-        self,
-        request: Request,
-        broker: PasswordBroker,
-    ) -> HttpResponse:
-        """
-        Reset the password without flashing credentials or tokens.
-
-        Parameters
-        ----------
-        request : Request
-            Current HTTP request containing the reset form payload.
-        broker : PasswordBroker
-            Service that validates and consumes the reset token.
-
-        Returns
-        -------
-        HttpResponse
-            Reset form response for invalid input, or a private login redirect
-            after a successful reset.
-        """
-        return await super().resetPassword(request, broker)
+        await super()._sendLink(email, self._origin.resolve(), broker)

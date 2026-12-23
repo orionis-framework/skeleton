@@ -1,6 +1,14 @@
+"""
+Define the application-wide HTTP middleware entry point.
+"""
+
 from orionis.http import BaseMiddleware, NextCallable, Request, Response
 
+
 class GlobalMiddleware(BaseMiddleware):
+    """
+    Pass requests through the global middleware chain.
+    """
 
     __slots__ = ()
 
@@ -10,19 +18,19 @@ class GlobalMiddleware(BaseMiddleware):
         call_next: NextCallable,
     ) -> Response:
         """
-        Delegate the request without modifying it.
+        Continue the request without modifying the incoming data.
 
         Parameters
         ----------
         request : Request
-            Incoming HTTP request.
+            Incoming request being processed by the HTTP kernel.
         call_next : NextCallable
-            No-argument callable for continuing the middleware chain.
+            Zero-argument callback that continues the middleware chain.
 
         Returns
         -------
         Response
-            Response returned by the next middleware or route handler.
+            Return the response from the next middleware or route handler unchanged.
         """
         # Forward the request through the middleware chain.
         return await call_next()

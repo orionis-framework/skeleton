@@ -12,10 +12,11 @@
       <div class="card-body">
         <h1 class="h2 text-center mb-4">{% block auth_heading %}{% endblock %}</h1>
         {% if errors.any() %}
-          <div class="alert alert-danger" role="alert">{{ errors.first() }}</div>
+          <div class="alert alert-danger" role="alert">{{ __(errors.first()) }}</div>
         {% endif %}
-        {% if flash('success') %}
-          <div class="alert alert-success" role="alert">{{ flash('success') }}</div>
+        {% set success = flash('success') %}
+        {% if success %}
+          <div class="alert alert-success" role="status">{{ __(success) }}</div>
         {% endif %}
         {% block auth_form %}{% endblock %}
       </div>

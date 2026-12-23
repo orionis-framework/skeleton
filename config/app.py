@@ -1,18 +1,35 @@
+"""
+Load application identity and runtime settings from the environment.
+"""
+
 from __future__ import annotations
 from dataclasses import dataclass, field
 from orionis.environment import Env
 from orionis.foundation.config.app import App, Cipher, Environments
 
+
 @dataclass(frozen=True, kw_only=True)
 class BootstrapApp(App):
+    """
+    Configure application identity, public origin, listener and runtime settings.
+    """
 
     # ----------------------------------------------------------------------------------
     # name : str, optional
-    # --- The name of the application. Defaults to the value of the 'APP_NAME'
-    # --- environment variable or 'Orionis Application'.
+    # --- Application name and OpenAPI info.title. Defaults to the value of the
+    # --- 'APP_NAME' environment variable or 'Orionis Application'.
     # ----------------------------------------------------------------------------------
     name: str = field(
         default_factory=lambda: Env.get("APP_NAME", "Orionis Application"),
+    )
+
+    # ----------------------------------------------------------------------------------
+    # version : str, optional
+    # --- Application version and OpenAPI info.version. Defaults to the value of the
+    # --- 'APP_VERSION' environment variable or '1.0.0'.
+    # ----------------------------------------------------------------------------------
+    version: str = field(
+        default_factory=lambda: Env.get("APP_VERSION", App.DEFAULT_VERSION),
     )
 
     # ----------------------------------------------------------------------------------
@@ -22,6 +39,34 @@ class BootstrapApp(App):
     # ----------------------------------------------------------------------------------
     env: str | Environments = field(
         default_factory=lambda: Env.get("APP_ENV", Environments.DEVELOPMENT),
+    )
+
+    # ----------------------------------------------------------------------------------
+    # url : str | None, optional
+    # --- Public origin for account verification and password recovery links.
+    # --- Set APP_URL to an HTTPS origin. By default, only development can
+    # --- derive an origin from a loopback listener.
+    # ----------------------------------------------------------------------------------
+    url: str | None = field(
+        default_factory=lambda: Env.get("APP_URL", None),
+    )
+
+    # ----------------------------------------------------------------------------------
+    # host : str | None, optional
+    # --- Listener hostname or IP address from APP_HOST. Leave it unset to keep
+    # --- the server defaults. Local account links then use 127.0.0.1.
+    # ----------------------------------------------------------------------------------
+    host: str | None = field(
+        default_factory=lambda: Env.get("APP_HOST", None),
+    )
+
+    # ----------------------------------------------------------------------------------
+    # port : int, optional
+    # --- Listener port from APP_PORT. Defaults to 8000 for the server and
+    # --- local account links.
+    # ----------------------------------------------------------------------------------
+    port: int = field(
+        default_factory=lambda: Env.get("APP_PORT", 8000),
     )
 
     # ----------------------------------------------------------------------------------

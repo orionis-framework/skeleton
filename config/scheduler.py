@@ -1,3 +1,7 @@
+"""
+Configure the application task scheduler.
+"""
+
 from __future__ import annotations
 from dataclasses import dataclass, field
 from orionis.environment import Env
@@ -10,8 +14,12 @@ from orionis.foundation.config.scheduler import (
     Stores,
 )
 
+
 @dataclass(frozen=True, kw_only=True)
 class BootstrapScheduler(Scheduler):
+    """
+    Select the job store and set concurrency and missed-run policies.
+    """
 
     # ----------------------------------------------------------------------------------
     # store : Drivers | str, optional
