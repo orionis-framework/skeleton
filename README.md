@@ -1,6 +1,6 @@
 # Orionis SSR Skeleton
 
-This skeleton includes server-rendered browser routes, API routes and the scheduler. It requires Python 3.14 or later and Orionis Framework `>=1.19.1,<2.0`.
+This skeleton includes server-rendered browser routes, API routes and the scheduler. It requires Python 3.14 or later and Orionis Framework `>=1.19.3,<2.0`.
 
 ## Getting started
 
@@ -23,7 +23,7 @@ uv run orionis auth:migrate
 uv run orionis serve
 ```
 
-Browser routes use sessions and the default API guard uses personal access tokens. To enable JWT, run `uv add "orionis[jwt]>=1.19.1,<2.0"` and follow the installed guide with `uv run python -I -B -m orionis.guidelines auth/docs/en/jwt.md`.
+Browser routes use sessions and the default API guard uses personal access tokens. To enable JWT, run `uv add "orionis[jwt]>=1.19.3,<2.0"` and follow the installed guide with `uv run python -I -B -m orionis.guidelines auth/docs/en/jwt.md`.
 
 After the migrations, `uv run orionis seed` creates the admin role and its permissions. To also create the `admin@example.com` account, set `SEED_ADMIN_PASSWORD` in the process environment before the first seed run. Use a unique password of 8 to 1024 characters with at least one uppercase letter, one lowercase letter and one digit. Remove it from the environment after seeding. Orionis validates the password before writing the role and skips completed seeders on subsequent runs.
 

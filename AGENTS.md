@@ -2,7 +2,7 @@
 
 Trace `bootstrap/app.py` through `routes/web.py` to `app/http/controllers/` and `resources/views/`. The `/` route renders `resources/views/welcome.html`. API and console registrations live in `routes/api.py` and `routes/console.py`.
 
-With Orionis 1.19.1 or later, search from the project root in one language (`en` or `es`). The header shows the version and package root, so skip `--help` and the diagnostic below.
+With Orionis 1.19.3 or later, search from the project root in one language (`en` or `es`). The header shows the version and package root, so skip `--help` and the diagnostic below.
 
 ```sh
 uv run --no-sync python -I -B -m orionis.guidelines --find Route.view --lang es --module view
