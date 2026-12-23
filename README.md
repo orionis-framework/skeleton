@@ -1,6 +1,6 @@
 # Orionis Slim Worker
 
-Run background jobs and schedule console commands with Python 3.14 or later and Orionis `>=1.19.1,<2.0`. The starter uses a database queue backed by SQLite. The producer and worker run as separate CLI processes.
+Run background jobs and schedule console commands with Python 3.14 or later and Orionis `>=1.19.3,<2.0`. The starter uses a database queue backed by SQLite. The producer and worker run as separate CLI processes.
 
 ## Process your first job
 

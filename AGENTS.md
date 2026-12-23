@@ -4,7 +4,7 @@ Start with `bootstrap/app.py`. Orionis discovers commands in `app/console/comman
 
 Check `config/queue.py` for the queue connection, `config/scheduler.py` for the schedule store and `config/database.py` for persistence. Read settings through the injected `IApplication` outside configuration files. Keep the job payload serializable and inject services into `handle`.
 
-With Orionis 1.19.1 or later, search from the project root in one language (`en` or `es`). The header shows the version and package root, so skip `--help` and the diagnostic below.
+With Orionis 1.19.3 or later, search from the project root in one language (`en` or `es`). The header shows the version and package root, so skip `--help` and the diagnostic below.
 
 ```sh
 uv run --no-sync python -I -B -m orionis.guidelines --find Queue.dispatch --lang es --module queues
