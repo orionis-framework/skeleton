@@ -1,6 +1,6 @@
 # Orionis Slim Realtime
 
-Serve an Orionis Realtime hub and a plain WebSocket endpoint from one Python application. The starter requires Python 3.14 or later and Orionis `>=1.19.1,<2.0`.
+Serve an Orionis Realtime hub and a plain WebSocket endpoint from one Python application. The starter requires Python 3.14 or later and Orionis `>=1.19.3,<2.0`.
 
 ## Run the server
 

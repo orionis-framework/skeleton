@@ -4,7 +4,7 @@ Follow `bootstrap/app.py` to `routes/websocket.py`. The hub at `/realtime/echo` 
 
 Check `config/http.py` for WebSocket origins, connection limits and message sizes. Hub invocation limits live in `config/realtime.py`. Read application settings from the injected `IApplication` outside configuration files.
 
-With Orionis 1.19.1 or later, search from the project root in one language (`en` or `es`). The header shows the version and package root, so skip `--help` and the diagnostic below.
+With Orionis 1.19.3 or later, search from the project root in one language (`en` or `es`). The header shows the version and package root, so skip `--help` and the diagnostic below.
 
 ```sh
 uv run --no-sync python -I -B -m orionis.guidelines --find Route.hub --lang es --module realtime
