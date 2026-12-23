@@ -1,3 +1,7 @@
+"""
+Configure password hashing for the application.
+"""
+
 from __future__ import annotations
 from dataclasses import dataclass, field
 from orionis.environment import Env
@@ -8,8 +12,12 @@ from orionis.foundation.config.hashing import (
     Hashing,
 )
 
+
 @dataclass(frozen=True, kw_only=True)
 class BootstrapHashing(Hashing):
+    """
+    Select the hashing driver and set the Argon2 and bcrypt work factors.
+    """
 
     # ----------------------------------------------------------------------------------
     # driver : Drivers | str, optional

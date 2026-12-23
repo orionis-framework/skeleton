@@ -1,18 +1,35 @@
+"""
+Load application identity and runtime settings from the environment.
+"""
+
 from __future__ import annotations
 from dataclasses import dataclass, field
 from orionis.environment import Env
 from orionis.foundation.config.app import App, Cipher, Environments
 
+
 @dataclass(frozen=True, kw_only=True)
 class BootstrapApp(App):
+    """
+    Set the name, version, locale, time zone and encryption options.
+    """
 
     # ----------------------------------------------------------------------------------
     # name : str, optional
-    # --- The name of the application. Defaults to the value of the 'APP_NAME'
-    # --- environment variable or 'Orionis Application'.
+    # --- Application name and OpenAPI info.title. Defaults to the value of the
+    # --- 'APP_NAME' environment variable or 'Orionis Application'.
     # ----------------------------------------------------------------------------------
     name: str = field(
         default_factory=lambda: Env.get("APP_NAME", "Orionis Application"),
+    )
+
+    # ----------------------------------------------------------------------------------
+    # version : str, optional
+    # --- Application version and OpenAPI info.version. Defaults to the value of the
+    # --- 'APP_VERSION' environment variable or '1.0.0'.
+    # ----------------------------------------------------------------------------------
+    version: str = field(
+        default_factory=lambda: Env.get("APP_VERSION", App.DEFAULT_VERSION),
     )
 
     # ----------------------------------------------------------------------------------

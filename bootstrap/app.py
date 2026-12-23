@@ -1,3 +1,7 @@
+"""
+Bootstrap server-rendered views, HTTP middleware and scheduled tasks.
+"""
+
 from pathlib import Path
 from orionis import Application
 from app.console.scheduler import Scheduler
@@ -37,6 +41,8 @@ app.withRouting(
     console="routes/console.py",
     web="routes/web.py",
     health="/up",
+    # Uncomment to expose Swagger UI and the OpenAPI contract.
+    # docs="/docs",
 )
 
 # Attach the scheduler for scheduled CLI jobs.

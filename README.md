@@ -1,6 +1,6 @@
 # Orionis SSR Skeleton
 
-This skeleton includes server-rendered browser routes, API routes and the scheduler. It requires Python 3.14 or later and Orionis Framework `>=1.16.0,<2.0`.
+This skeleton includes server-rendered browser routes, API routes and the scheduler. It requires Python 3.14 or later and Orionis Framework `>=1.19.1,<2.0`.
 
 ## Getting started
 
@@ -23,9 +23,30 @@ uv run orionis auth:migrate
 uv run orionis serve
 ```
 
-Browser routes use sessions and the default API guard uses personal access tokens. To enable JWT, run `uv add "orionis[jwt]>=1.16.0,<2.0"` and follow the installed guide with `uv run python -I -B -m orionis.guidelines auth/docs/en/jwt.md`.
+Browser routes use sessions and the default API guard uses personal access tokens. To enable JWT, run `uv add "orionis[jwt]>=1.19.1,<2.0"` and follow the installed guide with `uv run python -I -B -m orionis.guidelines auth/docs/en/jwt.md`.
 
-After the migrations, `uv run orionis seed` creates the admin role and its permissions. To also create the `admin@example.com` account, set `SEED_ADMIN_PASSWORD` to a unique password in the local environment before the first seed run. Remove the password from the environment after seeding. Orionis records each completed seeder and skips it on later runs.
+After the migrations, `uv run orionis seed` creates the admin role and its permissions. To also create the `admin@example.com` account, set `SEED_ADMIN_PASSWORD` in the process environment before the first seed run. Use a unique password of 8 to 1024 characters with at least one uppercase letter, one lowercase letter and one digit. Remove it from the environment after seeding. Orionis validates the password before writing the role and skips completed seeders on subsequent runs.
+
+## Browser accounts
+
+1. Open `/sign-up` and create an account. In development, the default file mailer writes a private message to `storage/mail/`. Open the latest `.eml` file in a mail reader and follow the verification link. New accounts remain inactive until verification.
+2. Sign in at `/login` and open `/profile` to change the password. Persistent login requires HTTPS by default. Over plain HTTP the form omits that option. Changing the password renews the session and revokes persistent login.
+3. Sign out and use `/forgot-password` to request a single-use recovery link. The form returns the same notice for registered and unknown addresses.
+4. Verify that regular accounts cannot access `/admin/roles` or `/admin/users`. Both pages require the `full_access` permission.
+
+## Configuration
+
+Set `APP_URL` to the public HTTPS origin used for account verification and password recovery, for example `https://app.example.com`. Account mail never uses the request's Host header. In development, an empty `APP_URL` uses the loopback listener configured by `APP_HOST` and `APP_PORT` (by default `http://127.0.0.1:8000`). When overriding the listener on the command line, also set `APP_URL` to the address used in your browser.
+
+Orionis adds the non-local hostname from `APP_URL` to the host allowlist. With this setting, a request to another host, including a health check on `127.0.0.1`, can return HTTP 400. Send the configured host name or explicitly list any additional trusted hosts in `ALLOWED_HOSTS`. Use an origin without a path, query string or fragment for account links.
+
+An explicit `MAIL_MAILER` setting takes precedence. Existing development installations can select `MAIL_MAILER=file` for local delivery. Outside development the default is SMTP. Configure the transport, sender and credentials before accepting registrations. Keep mail files outside the public disk. In production use HTTPS, set `APP_DEBUG=False`, `SESSION_SECURE=True` and `AUTH_REMEMBER_SECURE=True`, and configure a shared session store for multiple workers.
+
+Set `APP_VERSION` in `.env` to identify your application release. It defaults to `1.0.0`. Set `APP_HOST` and `APP_PORT` to change the development listener. Explicit `--host` and `--port` options take precedence.
+
+To enable Swagger UI, uncomment `docs="/docs"` in [bootstrap/app.py](bootstrap/app.py) and restart the server. The UI at `/docs` reads `/openapi.json`. The contract uses `APP_NAME` and `APP_VERSION`. Set optional metadata in [config/openapi.py](config/openapi.py). Protect both endpoints before exposing them outside development.
+
+[config/vite.py](config/vite.py) provides optional Vite settings for Jinja templates. The starter runs without Node.js. For asset builds and `serve --hot`, read the installed guide with `uv run --no-sync python -I -B -m orionis.guidelines vite/docs/en/README.md`.
 
 ## Running the tests
 
@@ -33,7 +54,7 @@ After the migrations, `uv run orionis seed` creates the admin role and its permi
 uv run orionis tests
 ```
 
-The example test checks that the application and its directory service resolve the same project root. Add your application's tests in `tests/`.
+The suite checks the application root, route permissions, account validation, mail transport selection, trusted link origins, administrator seeding and user factory behavior without writing to the application database. `UserFactory().create()` generates a random password hash for each batch unless you provide an existing hash for a login test.
 
 ## Documentation
 

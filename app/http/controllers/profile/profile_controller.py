@@ -1,30 +1,38 @@
+"""
+Handle profile password changes for authenticated browser sessions.
+"""
+
 from orionis.auth.contracts.identity_provider import IIdentityProvider
 from orionis.auth.contracts.manager import IAuthManager
+from orionis.foundation.contracts.application import IApplication
 from orionis.hashing.contracts.hash_manager import IHashManager
-from orionis.http import HTMLResponse, RedirectResponse
+from orionis.http import RedirectResponse
 from orionis.http.default.controllers.profile_controller import (
     ProfileController as BaseProfileController,
 )
 from app.http.schemas.profile.change_password import ChangePasswordSchema
 
-class ProfileController(BaseProfileController):
 
-    async def index(self, auth: IAuthManager) -> HTMLResponse:
+class ProfileController(BaseProfileController):
+    """
+    Retire the persistent login cookie after a successful password change.
+    """
+
+    def __init__(self, application: IApplication) -> None:
         """
-        Render the profile page with the authenticated account data.
+        Resolve the configured persistent login cookie name.
 
         Parameters
         ----------
-        auth : IAuthManager
-            Authentication service holding the identity resolved for the
-            current request.
+        application : IApplication
+            Application that provides the authentication settings.
 
         Returns
         -------
-        HTMLResponse
-            Rendered profile page exposing only public account attributes.
+        None
+            Store the cookie name for successful password change responses.
         """
-        return await super().index(auth=auth)
+        self._remember_cookie = str(application.config("auth.remember.cookie"))
 
     async def changePassword(
         self,
@@ -34,32 +42,31 @@ class ProfileController(BaseProfileController):
         hashing: IHashManager,
     ) -> RedirectResponse:
         """
-        Verify the current secret, save a hash and rotate the active session.
-
-        Credential verification uses the same provider as login. Hashing runs
-        off the event loop; submitted passwords are never flashed or logged.
-        Only the identity established by authentication middleware is updated.
+        Verify the current password and renew the session after an update.
 
         Parameters
         ----------
         payload : ChangePasswordSchema
-            Validated payload; invalid submissions never reach this method.
+            Validated current password, new password and confirmation.
         auth : IAuthManager
-            Authentication service owning the identity of the current request.
+            Authentication manager that owns the current session.
         identities : IIdentityProvider
-            Identity provider used to verify the submitted current password.
+            Provider that verifies the submitted current password.
         hashing : IHashManager
-            Hash manager used to derive the stored password hash.
+            Hash manager that derives the replacement password hash.
 
         Returns
         -------
         RedirectResponse
-            Redirect back to the profile page, carrying either a field error
-            or a success message.
+            Redirect to the profile with an error or a success notice and an expired
+            persistent login cookie.
         """
-        return await super().changePassword(
+        result = await super().changePassword(
             payload=payload,
             auth=auth,
             identities=identities,
             hashing=hashing,
         )
+        if "success" in (result.getFlashData() or {}):
+            result.withoutCookie(self._remember_cookie)
+        return result

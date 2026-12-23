@@ -1,3 +1,7 @@
+"""
+Configure local and remote file storage.
+"""
+
 from __future__ import annotations
 from dataclasses import dataclass, field
 from orionis.environment import Env
@@ -12,8 +16,12 @@ from orionis.foundation.config.filesystems import (
     Public,
 )
 
+
 @dataclass(frozen=True, kw_only=True)
 class BootstrapFilesystems(Filesystems):
+    """
+    Define storage disks and select the default disk for file operations.
+    """
 
     # ----------------------------------------------------------------------------------
     # default : DiskName | str, optional

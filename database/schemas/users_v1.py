@@ -1,3 +1,7 @@
+"""
+Declare the initial columns and constraints of the users table.
+"""
+
 from orionis.orm.schema.table import TableDefinition
 from orionis.orm.schema.types import BigInteger, Boolean, DateTime, String
 
@@ -11,8 +15,8 @@ USERS_V1 = TableDefinition(
         "password": String(255).comment("Hashed Password"),
         "remember_token": String(100).nullable().comment("Expiring Remember Me Token Digest"),
         "active": Boolean().default(value=True).comment("Active Status"),
-        "created_at": DateTime().nullable(),
-        "updated_at": DateTime().nullable(),
+        "created_at": DateTime().nullable().comment("Creation Timestamp"),
+        "updated_at": DateTime().nullable().comment("Last Update Timestamp"),
     },
     comment="Table to store application users.",
 )

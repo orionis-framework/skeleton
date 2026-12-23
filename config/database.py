@@ -1,3 +1,7 @@
+"""
+Configure database connections for the application.
+"""
+
 from __future__ import annotations
 from dataclasses import dataclass, field
 from orionis.environment import Env
@@ -25,8 +29,12 @@ from orionis.foundation.config.database import (
     SQLServerCharset,
 )
 
+
 @dataclass(frozen=True, kw_only=True)
 class BootstrapDatabase(Database):
+    """
+    Select the default connection and set driver-specific options.
+    """
 
     # ----------------------------------------------------------------------------------
     # default : ConnectionName | str, optional

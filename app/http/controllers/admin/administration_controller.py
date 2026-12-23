@@ -1,26 +1,34 @@
+"""
+Serve administrative views after the route permission check.
+"""
+
 from orionis.http import HTMLResponse, response
 from orionis.http.base import BaseController
 
+
 class AdministrationController(BaseController):
+    """
+    Render the roles and users pages in the authenticated layout.
+    """
 
     async def roles(self) -> HTMLResponse:
         """
-        Render the roles placeholder inside the authenticated layout.
+        Display the administrative roles page.
 
         Returns
         -------
         HTMLResponse
-            Rendered roles page inside the authenticated layout.
+            Return the rendered roles template in the authenticated layout.
         """
         return await response.view("admin.roles.index")
 
     async def users(self) -> HTMLResponse:
         """
-        Render the users placeholder inside the authenticated layout.
+        Display the administrative users page.
 
         Returns
         -------
         HTMLResponse
-            Rendered users page inside the authenticated layout.
+            Return the rendered users template in the authenticated layout.
         """
         return await response.view("admin.users.index")

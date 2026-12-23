@@ -1,8 +1,16 @@
+"""
+Test dependency injection in the Orionis test runner.
+"""
+
 from orionis.foundation.contracts.application import IApplication
 from orionis.foundation.directory import Directory
 from orionis.test import TestCase
 
+
 class TestExample(TestCase):
+    """
+    Compare project paths in synchronous and asynchronous test methods.
+    """
 
     async def testAsyncMethod(
         self,
@@ -10,19 +18,19 @@ class TestExample(TestCase):
         directory: Directory,
     ) -> None:
         """
-        Verify that the application's root path matches the directory's root.
+        Resolve project paths in an asynchronous test.
 
         Parameters
         ----------
         app : IApplication
-            The application instance to test.
+            Application instance supplied by the Orionis test runner.
         directory : Directory
-            The directory service to compare.
+            Directory service bound to the current project.
 
         Returns
         -------
         None
-            This method does not return a value.
+            Check that both services resolve the same project root.
         """
         # Assert that the root path from app and directory are equal.
         self.assertEqual(app.path("root"), directory.root())
@@ -33,19 +41,19 @@ class TestExample(TestCase):
         directory: Directory,
     ) -> None:
         """
-        Verify that the application's root path matches the directory's root.
+        Resolve project paths in a synchronous test.
 
         Parameters
         ----------
         app : IApplication
-            The application instance to test.
+            Application instance supplied by the Orionis test runner.
         directory : Directory
-            The directory service to compare.
+            Directory service bound to the current project.
 
         Returns
         -------
         None
-            This method does not return a value.
+            Check that both services resolve the same project root.
         """
         # Assert that the root path from app and directory are equal.
         self.assertEqual(app.path("root"), directory.root())
