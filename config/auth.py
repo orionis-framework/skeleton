@@ -1,3 +1,7 @@
+"""
+Configure authentication for API requests.
+"""
+
 from __future__ import annotations
 from dataclasses import dataclass, field
 from orionis.environment import Env
@@ -6,14 +10,15 @@ from orionis.foundation.config.auth import (
     Guards,
     Identity,
     Jwt,
-    PasswordReset,
-    RememberAuth,
-    SessionAuth,
     Tokens,
 )
 
+
 @dataclass(frozen=True, kw_only=True)
 class BootstrapAppAuth(Auth):
+    """
+    Select guards, the identity model and token settings.
+    """
 
     # ----------------------------------------------------------------------------------
     # default : Guards | str, optional
@@ -43,20 +48,6 @@ class BootstrapAppAuth(Auth):
         default_factory=lambda: Identity(
             model=Env.get("AUTH_MODEL", "app.models.user.User"),
             username=Env.get("AUTH_USERNAME", "email"),
-        ),
-    )
-
-    # ----------------------------------------------------------------------------------
-    # session : SessionAuth | dict, optional
-    # --- Session guard used by the web routes. Defaults to the values of the
-    # --- 'AUTH_REDIRECT_TO' and 'AUTH_HOME' environment variables or '/login' and
-    # --- '/home'.
-    # ----------------------------------------------------------------------------------
-    session: SessionAuth | dict = field(
-        default_factory=lambda: SessionAuth(
-            key=Env.get("AUTH_SESSION_KEY", "_auth_identifier"),
-            redirect_to=Env.get("AUTH_REDIRECT_TO", "/login"),
-            home=Env.get("AUTH_HOME", "/home"),
         ),
     )
 
@@ -96,32 +87,5 @@ class BootstrapAppAuth(Auth):
             connection=Env.get("AUTH_JWT_CONNECTION", None),
             families_table=Env.get("AUTH_JWT_FAMILIES_TABLE", "jwt_refresh_families"),
             refresh_table=Env.get("AUTH_JWT_REFRESH_TABLE", "jwt_refresh_tokens"),
-        ),
-    )
-
-    # ----------------------------------------------------------------------------------
-    # passwords : PasswordReset | dict, optional
-    # --- Link lifetime in minutes, resend delay in seconds and token table.
-    # --- The reset link origin comes from request.baseUrl.
-    # ----------------------------------------------------------------------------------
-    passwords: PasswordReset | dict = field(
-        default_factory=lambda: PasswordReset(
-            expiration=Env.get("AUTH_PASSWORD_RESET_EXPIRATION", 60),
-            throttle=Env.get("AUTH_PASSWORD_RESET_THROTTLE", 60),
-            table=Env.get("AUTH_PASSWORD_RESET_TABLE", "password_reset_tokens"),
-        ),
-    )
-
-    # ----------------------------------------------------------------------------------
-    # remember : RememberAuth | dict, optional
-    # --- Persistent login is opt-in at login and uses an HttpOnly, host-only cookie.
-    # --- Defaults to the values of the 'AUTH_REMEMBER_LIFETIME' and
-    # --- 'AUTH_REMEMBER_SECURE' environment variables or 43200 and True.
-    # ----------------------------------------------------------------------------------
-    remember: RememberAuth | dict = field(
-        default_factory=lambda: RememberAuth(
-            cookie=Env.get("AUTH_REMEMBER_COOKIE", "orionis_remember"),
-            lifetime=Env.get("AUTH_REMEMBER_LIFETIME", 43200),
-            secure=Env.get("AUTH_REMEMBER_SECURE", True),
         ),
     )

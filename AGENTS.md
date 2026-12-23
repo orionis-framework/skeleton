@@ -1,29 +1,27 @@
-# Application instructions
+# Orionis Slim API
 
-This Orionis application uses the Slim API skeleton. See [bootstrap/app.py](bootstrap/app.py) for its API routes, health endpoint, middleware and providers. Follow project instructions and flag any conflict with the framework guides or safety requirements.
+Trace `bootstrap/app.py` to `routes/api.py`. The `/api` group maps `GET /api/example` to `HomeController.health` in `app/http/controllers/home_controller.py`. The response schema lives in `app/http/schemas/health_response.py`. `/up` is the separate health endpoint.
 
-Run guide commands from the project root using the existing uv environment. Use `uv run --no-sync` so reading documentation does not sync dependencies. Do not rely on `python` from PATH: it may successfully load guides for a different Orionis release.
+Read settings through an injected `IApplication` and declare environment mappings in `config/`. Swagger UI at `/docs` loads `/openapi.json` by default. See `config/openapi.py` for metadata. Keep the API route's `.document()` metadata consistent with its middleware and response schema. See `tests/test_example.py` for synchronous and asynchronous tests independent of the sample API.
 
-```sh
-uv run --no-sync python -I -B -m orionis.guidelines INDEX.md
-uv run --no-sync python -I -B -m orionis.guidelines APPLICATION.md
-```
-
-Follow the index to the affected module's `docs/llms.txt`, then open the relevant chapter or API reference. Pass the path relative to the installed `orionis` package. For application startup and shutdown, read these resources.
+With Orionis 1.19.1 or later, search from the project root in one language (`en` or `es`). The header shows the version and package root, so skip `--help` and the diagnostic below.
 
 ```sh
-uv run --no-sync python -I -B -m orionis.guidelines foundation/docs/llms.txt
-uv run --no-sync python -I -B -m orionis.guidelines foundation/docs/en/application-lifecycle.md
+uv run --no-sync python -I -B -m orionis.guidelines --find Route.get --lang es --module http
 ```
 
-Choose the English (`en/`) or Spanish (`es/`) chapter referenced in the module summary. Before relying on a guide, verify that its header reports the Orionis version in [uv.lock](uv.lock) and a resource from the project's installation.
-
-If the reader is missing or its header is unexpected, check the interpreter and distribution in the same environment:
+Use `--lines` only for missing context. Match the file and range to the reported line.
 
 ```sh
-uv run --no-sync python -I -c "import sys; from importlib.metadata import version; print(sys.executable); print(version('orionis'))"
+uv run --no-sync python -I -B -m orionis.guidelines http/docs/es/routing.md --lines 19:36
 ```
 
-Report a missing or mismatched installation rather than falling back to global Python. If the locked release lacks the reader or a bundled document, use a framework checkout or versioned documentation for that exact release. Report any reference or API detail you could not verify.
+For older or unknown versions and previews without `--find`, locate the installed package without starting the app.
 
-Run the relevant application checks in [README.md](README.md) and report their results.
+```sh
+uv run --no-sync python -I -B -c "import orionis; from orionis.metadata import VERSION; print(VERSION, orionis.__path__[0])"
+```
+
+Under that root, inspect only the relevant `MODULE/docs/en/` or `MODULE/docs/es/` chapter, `MODULE/*.py` or `support/facades/*.pyi`. Check the release against `pyproject.toml` when compatibility matters. For lookups, do not scan all of `.venv`, read secrets or change dependencies.
+
+Verify changes with `uv run --no-sync orionis tests`. For endpoint changes, verify the status, content type and JSON body. Report any gaps.
