@@ -1,6 +1,6 @@
 # Orionis Full Application Skeleton
 
-This starter provides a server-rendered application with account registration, email verification, session authentication, password recovery and permission checks. It also registers the API, console, WebSocket and MCP route files for your application. It requires Python 3.14 or later and Orionis Framework `>=1.19.1,<2.0`.
+This starter provides a server-rendered application with account registration, email verification, session authentication, password recovery and permission checks. It also registers the API, console, WebSocket and MCP route files for your application. It requires Python 3.14 or later and Orionis Framework `>=1.19.3,<2.0`.
 
 ## Getting started
 
@@ -36,7 +36,7 @@ The pages at `/admin/roles` and `/admin/users` demonstrate the `full_access` per
 
 After both migrations, `uv run orionis seed` creates the admin role and its permissions. To create the `admin@example.com` account as well, set `SEED_ADMIN_PASSWORD` in the process environment **before the first seed run**. Use a unique password of 8 to 1024 characters with at least one uppercase letter, one lowercase letter and one digit. Remove the variable afterwards. The seeder validates the password before writing roles. Orionis skips completed seeders on subsequent runs.
 
-Browser routes use sessions and the default API guard uses personal access tokens. To enable JWT, run `uv add "orionis[jwt]>=1.19.1,<2.0"` and follow the installed guide with `uv run python -I -B -m orionis.guidelines auth/docs/en/jwt.md`.
+Browser routes use sessions and the default API guard uses personal access tokens. To enable JWT, run `uv add "orionis[jwt]>=1.19.3,<2.0"` and follow the installed guide with `uv run python -I -B -m orionis.guidelines auth/docs/en/jwt.md`.
 
 ## Configuration
 

@@ -6,7 +6,7 @@ For browser accounts, start at `routes/web.py` and follow `Route.auth` into `app
 
 Password fields share `resources/views/partials/password.html` and `storage/app/public/js/password.js`. Update both JSON catalogs in `resources/lang/` when changing user-facing text.
 
-With Orionis 1.19.1 or later, search from the project root in one language (`en` or `es`). The header shows the version and package root, so skip `--help` and the diagnostic below.
+With Orionis 1.19.3 or later, search from the project root in one language (`en` or `es`). The header shows the version and package root, so skip `--help` and the diagnostic below.
 
 ```sh
 uv run --no-sync python -I -B -m orionis.guidelines --find Route.get --lang es --module http
