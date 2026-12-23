@@ -1,6 +1,6 @@
 # Orionis Slim API Skeleton
 
-Build a JSON API with one route, a controller and a typed response. Use Python 3.14 or later and Orionis `>=1.19.1,<2.0`.
+Build a JSON API with one route, a controller and a typed response. Use Python 3.14 or later and Orionis `>=1.19.3,<2.0`.
 
 ## Getting started
 
@@ -72,7 +72,7 @@ uv run orionis tests
 
 The default API guard uses personal access tokens. The slim starter leaves identity models and authentication routes to your application. Configure `AUTH_MODEL` and apply authentication middleware to protected routes. Keep their OpenAPI security metadata consistent with the authentication policy.
 
-JWT is disabled by default. To use it, install the extra with `uv add "orionis[jwt]>=1.19.1,<2.0"`. Read the installed guide for key configuration, refresh migrations and route protection.
+JWT is disabled by default. To use it, install the extra with `uv add "orionis[jwt]>=1.19.3,<2.0"`. Read the installed guide for key configuration, refresh migrations and route protection.
 
 ```shell
 uv run --no-sync python -I -B -m orionis.guidelines auth/docs/en/jwt.md

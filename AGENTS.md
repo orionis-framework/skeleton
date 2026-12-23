@@ -4,7 +4,7 @@ Trace `bootstrap/app.py` to `routes/api.py`. The `/api` group maps `GET /api/exa
 
 Read settings through an injected `IApplication` and declare environment mappings in `config/`. Swagger UI at `/docs` loads `/openapi.json` by default. See `config/openapi.py` for metadata. Keep the API route's `.document()` metadata consistent with its middleware and response schema. See `tests/test_example.py` for synchronous and asynchronous tests independent of the sample API.
 
-With Orionis 1.19.1 or later, search from the project root in one language (`en` or `es`). The header shows the version and package root, so skip `--help` and the diagnostic below.
+With Orionis 1.19.3 or later, search from the project root in one language (`en` or `es`). The header shows the version and package root, so skip `--help` and the diagnostic below.
 
 ```sh
 uv run --no-sync python -I -B -m orionis.guidelines --find Route.get --lang es --module http
