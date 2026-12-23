@@ -1,3 +1,7 @@
+"""
+Configure job dispatch and queue workers.
+"""
+
 from dataclasses import dataclass, field
 from orionis.environment import Env
 from orionis.foundation.config.queue import (
@@ -11,8 +15,12 @@ from orionis.foundation.config.queue import (
     Worker,
 )
 
+
 @dataclass(frozen=True, kw_only=True, slots=True)
 class BootstrapQueue(Queue):
+    """
+    Select queue connections and define worker and failure storage settings.
+    """
 
     # ----------------------------------------------------------------------------------
     # default : str, optional

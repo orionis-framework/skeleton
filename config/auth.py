@@ -1,3 +1,7 @@
+"""
+Configure authentication for browser sessions and API requests.
+"""
+
 from __future__ import annotations
 from dataclasses import dataclass, field
 from orionis.environment import Env
@@ -12,8 +16,12 @@ from orionis.foundation.config.auth import (
     Tokens,
 )
 
+
 @dataclass(frozen=True, kw_only=True)
 class BootstrapAppAuth(Auth):
+    """
+    Select guards, identity models, token lifetimes and password reset policies.
+    """
 
     # ----------------------------------------------------------------------------------
     # default : Guards | str, optional

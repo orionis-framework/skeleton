@@ -1,8 +1,16 @@
+"""
+Customize how the application handles failures after startup.
+"""
+
 from typing import ClassVar
 from orionis.failure.base import BaseExceptionHandler
 from orionis.failure.entities import FailureContext, FailureHandling
 
+
 class ExceptionHandler(BaseExceptionHandler):
+    """
+    Apply the application policy to runtime failures and failed results.
+    """
 
     # Exceptions that should not be caught by the handler
     dont_catch: ClassVar[frozenset[type[BaseException]]] = frozenset()
@@ -13,26 +21,24 @@ class ExceptionHandler(BaseExceptionHandler):
         context: FailureContext,
     ) -> FailureHandling:
         """
-        Receive runtime exceptions after successful application startup.
+        Resolve the handling plan for a runtime exception.
 
         Parameters
         ----------
         exception : BaseException
-            Original exception, including expected failures.
+            Original exception reported after application startup.
         context : FailureContext
-            Immutable origin, phase and correlation of the failure.
+            Origin, execution phase and correlation data for this failure.
 
         Returns
         -------
         FailureHandling
-            Incident plan whose logging and presentation the runtime executes.
+            Plan for logging the failure and presenting it to the caller.
 
         Notes
         -----
-        Add shared application policy here and return the inherited plan to
-        preserve default logging and responses. The runtime calls this hook
-        once, completes logging, and leaves presentation to the protocol owner.
-        Keep incident state local to avoid mixing concurrent operations.
+        Keep incident state local to this call. The runtime logs the
+        failure once and delegates presentation to the protocol handler.
         """
         return await super().handleFailure(exception, context)
 
@@ -42,24 +48,18 @@ class ExceptionHandler(BaseExceptionHandler):
         context: FailureContext,
     ) -> FailureHandling | None:
         """
-        Receive declared failed outcomes that did not raise an exception.
+        Handle a failed result reported without an exception.
 
         Parameters
         ----------
         value : object
-            Failed outcome supplied by its execution owner.
+            Failed result supplied by the operation.
         context : FailureContext
-            Immutable origin, phase and correlation of the outcome.
+            Origin, execution phase and correlation data for this result.
 
         Returns
         -------
         FailureHandling | None
-            Optional incident plan; the base implementation returns None.
-
-        Notes
-        -----
-        Add application policy here without manufacturing an exception or
-        capturing the same outcome again. Return the inherited result so that
-        later policy can supply a deferred plan without losing it.
+            Optional handling plan. The default hook returns ``None``.
         """
         return await super().handleResult(value, context)

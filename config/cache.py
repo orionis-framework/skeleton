@@ -1,3 +1,7 @@
+"""
+Configure the cache stores available to the application.
+"""
+
 from __future__ import annotations
 from dataclasses import dataclass, field
 from orionis.environment import Env
@@ -12,8 +16,12 @@ from orionis.foundation.config.cache import (
     Stores,
 )
 
+
 @dataclass(frozen=True, kw_only=True)
 class BootstrapCache(Cache):
+    """
+    Select the default store and prefix cache keys for this application.
+    """
 
     # ----------------------------------------------------------------------------------
     # default : Drivers | str, optional

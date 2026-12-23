@@ -1,10 +1,18 @@
+"""
+Configure server-rendered templates.
+"""
+
 from __future__ import annotations
 from dataclasses import dataclass, field
 from orionis.environment import Env
 from orionis.foundation.config.view import View
 
+
 @dataclass(frozen=True, kw_only=True)
 class BootstrapView(View):
+    """
+    Set template search paths, caching, automatic reloading and escaping.
+    """
 
     # ----------------------------------------------------------------------------------
     # paths : list[str] | tuple[str, ...], optional

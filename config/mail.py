@@ -1,3 +1,7 @@
+"""
+Configure outbound email delivery.
+"""
+
 from __future__ import annotations
 from dataclasses import dataclass, field
 from orionis.environment import Env
@@ -10,8 +14,12 @@ from orionis.foundation.config.mail import (
     Smtp,
 )
 
+
 @dataclass(frozen=True, kw_only=True)
 class BootstrapMail(Mail):
+    """
+    Select the default mailer and define sender and transport settings.
+    """
 
     # ----------------------------------------------------------------------------------
     # default : str | MailDriver, optional

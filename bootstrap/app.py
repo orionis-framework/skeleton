@@ -1,5 +1,10 @@
+"""
+Bootstrap the application with its route files, scheduler and providers.
+"""
+
 from pathlib import Path
 from orionis import Application
+from app.console.scheduler import Scheduler
 from app.exceptions.handler import ExceptionHandler
 from app.providers.app_service_provider import AppServiceProvider
 from bootstrap.lifespan import register_lifespan_callbacks
@@ -37,7 +42,12 @@ app.withRouting(
     web="routes/web.py",
     websocket="routes/websocket.py",
     health="/up",
+    # Uncomment to expose Swagger UI and the OpenAPI contract.
+    # docs="/docs",
 )
+
+# Register the application's empty schedule for the CLI.
+app.withScheduler(Scheduler)
 
 # Set the global exception handler for unhandled exceptions.
 app.withExceptionHandler(ExceptionHandler)

@@ -1,3 +1,7 @@
+"""
+Configure session persistence for browser requests.
+"""
+
 from __future__ import annotations
 from dataclasses import dataclass, field
 from orionis.environment import Env
@@ -7,8 +11,12 @@ from orionis.foundation.config.session import (
     SessionDriver,
 )
 
+
 @dataclass(frozen=True, kw_only=True)
 class BootstrapSession(Session):
+    """
+    Select a storage driver and set session lifetime and cookie attributes.
+    """
 
     # ----------------------------------------------------------------------------------
     # driver : str | SessionDriver, optional
