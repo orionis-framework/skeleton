@@ -1,6 +1,6 @@
 # Orionis Blank Skeleton
 
-Start an Orionis application with empty route files for web, API, console, WebSocket and MCP handlers. Use Python 3.14 or later and Orionis `>=1.19.1,<2.0`.
+Start an Orionis application with empty route files for web, API, console, WebSocket and MCP handlers. Use Python 3.14 or later and Orionis `>=1.19.3,<2.0`.
 
 ## Getting started
 
@@ -71,7 +71,7 @@ The tests check scheduler registration, route files, the health endpoint setting
 
 ## Optional JWT authentication
 
-The blank starter leaves identity models, authentication routes and migrations to the application. Before enabling authentication, configure `AUTH_MODEL` and the appropriate redirect destinations. JWT is disabled by default. To use it, install the extra with `uv add "orionis[jwt]>=1.19.1,<2.0"`. Read the installed guide for key configuration, refresh migrations and route protection.
+The blank starter leaves identity models, authentication routes and migrations to the application. Before enabling authentication, configure `AUTH_MODEL` and the appropriate redirect destinations. JWT is disabled by default. To use it, install the extra with `uv add "orionis[jwt]>=1.19.3,<2.0"`. Read the installed guide for key configuration, refresh migrations and route protection.
 
 ```shell
 uv run --no-sync python -I -B -m orionis.guidelines auth/docs/en/jwt.md
