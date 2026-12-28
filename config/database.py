@@ -30,6 +30,24 @@ from orionis.foundation.config.database import (
 )
 
 
+def _is_default(driver: ConnectionName) -> bool:
+    """
+    Check whether the shared charset applies to this driver.
+
+    Parameters
+    ----------
+    driver : ConnectionName
+        Connection whose charset is being configured.
+
+    Returns
+    -------
+    bool
+        Whether the configured name selects this connection.
+    """
+    name = Env.get("DB_CONNECTION")
+    return isinstance(name, str) and name.strip().lower() == driver.value
+
+
 @dataclass(frozen=True, kw_only=True)
 class BootstrapDatabase(Database):
     """
@@ -83,7 +101,7 @@ class BootstrapDatabase(Database):
                 unix_socket=Env.get("DB_SOCKET", ""),
                 charset=(
                     Env.get("DB_CHARSET", MySQLCharset.UTF8MB4)
-                    if str(Env.get("DB_CONNECTION")).strip().lower() == "mysql"
+                    if _is_default(ConnectionName.MYSQL)
                     else MySQLCharset.UTF8MB4.value
                 ),
                 collation=Env.get("DB_COLLATION", MySQLCollation.UTF8MB4_UNICODE_CI),
@@ -104,7 +122,7 @@ class BootstrapDatabase(Database):
                 password=Env.get("DB_PASSWORD", ""),
                 charset=(
                     Env.get("DB_CHARSET", PGSQLCharset.UTF8)
-                    if str(Env.get("DB_CONNECTION")).strip().lower() == "pgsql"
+                    if _is_default(ConnectionName.PGSQL)
                     else PGSQLCharset.UTF8
                 ),
                 prefix=Env.get("DB_PREFIX", ""),
@@ -144,7 +162,7 @@ class BootstrapDatabase(Database):
                 password=Env.get("DB_PASSWORD", ""),
                 charset=(
                     Env.get("DB_CHARSET", SQLServerCharset.UTF8)
-                    if str(Env.get("DB_CONNECTION")).strip().lower() == "sqlserver"
+                    if _is_default(ConnectionName.SQLSERVER)
                     else SQLServerCharset.UTF8
                 ),
                 prefix=Env.get("DB_PREFIX", ""),
