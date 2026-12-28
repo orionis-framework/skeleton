@@ -3,7 +3,6 @@ Configure durable job dispatch for the worker.
 """
 
 from dataclasses import dataclass, field
-from typing import cast
 from orionis.environment import Env
 from orionis.foundation.config.queue import Drivers, Queue
 
@@ -23,7 +22,5 @@ class BootstrapQueue(Queue):
     # --- consume database and Redis jobs. The sync driver runs jobs inline.
     # ----------------------------------------------------------------------------------
     default: str = field(
-        default_factory=lambda: cast(
-            "str", Env.get("QUEUE_CONNECTION", Drivers.DATABASE)
-        ),
+        default_factory=lambda: Env.get("QUEUE_CONNECTION", Drivers.DATABASE),
     )
