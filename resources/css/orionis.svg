@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-300 -250 600 500" fill="none">
+  <title>Orionis × React</title>
+  <defs>
+    <radialGradient id="halo">
+      <stop stop-color="#0ae6ff" stop-opacity=".6"/>
+      <stop offset=".56" stop-color="#18a5ff" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#1972ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="core" cx=".32" cy=".17" r=".87">
+      <stop stop-color="#246598"/>
+      <stop offset=".5" stop-color="#07345e"/>
+      <stop offset=".88" stop-color="#021b3c"/>
+      <stop offset="1" stop-color="#096294"/>
+    </radialGradient>
+    <radialGradient id="sun" cx=".25" cy=".18" r=".83">
+      <stop stop-color="#fffdcb"/>
+      <stop offset=".55" stop-color="#ffe05e"/>
+      <stop offset="1" stop-color="#ffad15"/>
+    </radialGradient>
+    <linearGradient id="ice" x1=".1" y1=".1" x2=".8" y2=".9">
+      <stop stop-color="#f4feff"/>
+      <stop offset=".25" stop-color="#81fbff"/>
+      <stop offset=".56" stop-color="#32ddff"/>
+      <stop offset="1" stop-color="#0794de"/>
+    </linearGradient>
+    <linearGradient id="rim">
+      <stop stop-color="#c1ffff"/>
+      <stop offset=".18" stop-color="#23caff"/>
+      <stop offset=".48" stop-color="#129de5"/>
+      <stop offset=".76" stop-color="#23edff"/>
+      <stop offset="1" stop-color="#baffff"/>
+    </linearGradient>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+    <path id="spark" d="M0-69C8-16 16-8 69 0 16 8 8 16 0 69-8 16-16 8-69 0-16-8-8-16 0-69Z"/>
+    <g id="orbit">
+      <ellipse rx="212" ry="78" stroke="#0ccfff" stroke-width="12" filter="url(#blur)" opacity=".48"/>
+      <ellipse rx="212" ry="78" stroke="#034575" stroke-width="11"/>
+      <ellipse rx="212" ry="78" stroke="url(#ice)" stroke-width="9"/>
+      <ellipse rx="215" ry="81" stroke="url(#rim)" stroke-width="2.5"/>
+    </g>
+    <g id="atom">
+      <use href="#orbit" transform="rotate(60)"/>
+      <use href="#orbit" transform="rotate(-60)"/>
+      <use href="#orbit"/>
+    </g>
+    <g id="orionis">
+      <use href="#spark" fill="url(#sun)"/>
+      <use href="#spark" transform="translate(-35 -35) scale(.32)" fill="url(#ice)"/>
+      <use href="#spark" transform="translate(35 35) scale(.32)" fill="url(#ice)"/>
+    </g>
+  </defs>
+  <ellipse rx="300" ry="250" fill="url(#halo)"/>
+  <g stroke="#91eaff" stroke-width=".8">
+    <circle r="233" opacity=".38" stroke-dasharray="1 6"/>
+    <circle r="171" opacity=".21"/>
+    <circle r="119" opacity=".36" stroke-dasharray="3 7"/>
+    <ellipse rx="280" ry="134" transform="rotate(-25)" opacity=".24"/>
+  </g>
+  <g fill="url(#ice)">
+    <use href="#spark" transform="translate(198 -122) scale(.21)"/>
+    <use href="#spark" transform="translate(-225 115) scale(.16)"/>
+    <circle cx="-151" cy="-152" r="3"/>
+    <circle cx="232" cy="24" r="5"/>
+    <circle cx="-20" cy="206" r="3"/>
+    <circle cx="184" cy="146" r="2"/>
+  </g>
+  <g fill="url(#sun)">
+    <use href="#spark" transform="translate(-203 -94) scale(.23)"/>
+    <use href="#spark" transform="translate(169 127) scale(.18)"/>
+    <circle cx="28" cy="-169" r="4"/>
+    <circle cx="-183" cy="144" r="4"/>
+  </g>
+  <use href="#atom"/>
+  <circle r="71" fill="url(#core)" stroke="url(#ice)" stroke-width="1.5"/>
+  <use href="#orionis" filter="url(#blur)" opacity=".62"/>
+  <use href="#orionis"/>
+  <circle cx="179" cy="-42" r="9" fill="url(#sun)" stroke="#fff4ae"/>
+  <circle cx="-121" cy="-92" r="7" fill="url(#ice)" stroke="#b8ffff"/>
+  <circle cx="-33" cy="175" r="6" fill="url(#ice)" stroke="#b8ffff"/>
+</svg>

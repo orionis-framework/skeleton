@@ -1,12 +1,12 @@
 [project]
-name = "orionis-skeleton"
+name = "orionis-inertia-vue"
 version = "1.0.0"
-description = "An application built with Orionis Framework."
+description = "An Orionis application with Inertia and Vue."
 readme = "README.md"
 requires-python = ">=3.14"
 
 dependencies = [
-    "orionis>=1.21.0,<2.0",
+    "orionis>=1.24.0,<2.0",
 ]
 
 [dependency-groups]

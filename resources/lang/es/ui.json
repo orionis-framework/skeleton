@@ -1,0 +1,138 @@
+{
+    "nav": {
+        "skip": "Saltar al contenido",
+        "resources": "Recursos",
+        "documentation": "Documentación",
+        "workspace": "Espacio de trabajo",
+        "dashboard": "Panel",
+        "profile": "Perfil",
+        "roles": "Roles",
+        "users": "Usuarios",
+        "sign_out": "Cerrar sesión",
+        "to_dashboard": "Ir al panel",
+        "back_dashboard": "Volver al panel",
+        "back_login": "Volver a iniciar sesión",
+        "license": "Licencia MIT"
+    },
+    "welcome": {
+        "title": "Bienvenida",
+        "heading": "Construye algo",
+        "emphasis": "extraordinario.",
+        "description": "Tu aplicación Orionis está lista. Crea páginas con :adapter y mantén las rutas en Python.",
+        "sign_up": "Registrarse",
+        "resources": "Recursos de desarrollo",
+        "learn": "Aprende :adapter",
+        "component": "Crea tu primer componente.",
+        "routing": "Conecta las páginas con tus rutas.",
+        "copy": "Copiar comando",
+        "copied": "Copiado",
+        "copy_failed": "Selecciona el comando para copiarlo"
+    },
+    "greeting": "Te damos la bienvenida, :name.",
+    "dashboard": {
+        "description": "Revisa los datos de tu cuenta y mantén tu contraseña al día.",
+        "view_profile": "Ver mi perfil"
+    },
+    "fields": {
+        "name": "Nombre",
+        "email": "Correo electrónico",
+        "password": "Contraseña",
+        "current_password": "Contraseña actual",
+        "new_password": "Nueva contraseña",
+        "confirm_password": "Confirmar contraseña",
+        "password_help": "Usa al menos 8 caracteres, una mayúscula, una minúscula y un número.",
+        "show_label": "Mostrar :label",
+        "hide_label": "Ocultar :label"
+    },
+    "login": {
+        "title": "Inicia sesión en tu cuenta",
+        "remember": "Recordarme",
+        "forgot": "¿Olvidaste tu contraseña?",
+        "submit": "Iniciar sesión",
+        "new": "¿No tienes cuenta?",
+        "sign_up": "Regístrate"
+    },
+    "register": {
+        "title": "Crea tu cuenta",
+        "name_help": "Usa al menos 6 caracteres.",
+        "submit": "Crear cuenta",
+        "has_account": "¿Ya tienes una cuenta?"
+    },
+    "forgot": {
+        "title": "Recupera tu contraseña",
+        "description": "Escribe tu correo electrónico y te enviaremos un enlace para restablecer tu contraseña.",
+        "submit": "Enviar enlace de recuperación"
+    },
+    "reset": {
+        "title": "Restablece tu contraseña",
+        "description": "Elige una nueva contraseña para tu cuenta.",
+        "submit": "Restablecer contraseña",
+        "invalid": "Este enlace de recuperación no es válido o ya venció.",
+        "request": "Solicitar otro enlace de recuperación"
+    },
+    "verify": {
+        "title": "Verifica tu correo electrónico",
+        "invalid": "Este enlace de verificación no es válido o ya no está disponible.",
+        "success": "Verificamos tu correo electrónico y tu cuenta ya está activa.",
+        "already_verified": "Esta cuenta ya estaba verificada."
+    },
+    "profile": {
+        "title": "Mi perfil",
+        "account": "Información de la cuenta",
+        "verification": "Verificación del correo",
+        "verified": "Verificado",
+        "pending": "Pendiente",
+        "change_password": "Cambiar contraseña",
+        "description": "Confirma tu contraseña actual para elegir una nueva.",
+        "submit": "Actualizar contraseña"
+    },
+    "admin": {
+        "title": "Administración",
+        "roles_title": "Administración de roles",
+        "roles_description": "Solo las cuentas con acceso total pueden abrir esta página. Agrega aquí la gestión de roles.",
+        "users_title": "Administración de usuarios",
+        "users_description": "Solo las cuentas con acceso total pueden abrir esta página. Agrega aquí la gestión de usuarios."
+    },
+    "error": {
+        "title": "Error en la solicitud",
+        "home": "Volver al inicio",
+        "status": {
+            "400": "La solicitud no es válida.",
+            "401": "Inicia sesión para continuar.",
+            "403": "No tienes permiso para ver esta página.",
+            "404": "No se encontró la página.",
+            "405": "Esta acción no está permitida.",
+            "409": "Los datos han cambiado. Actualiza la página e inténtalo de nuevo.",
+            "419": "Tu sesión caducó. Actualiza la página e inténtalo de nuevo.",
+            "422": "Revisa la información que enviaste.",
+            "429": "Demasiadas solicitudes. Inténtalo de nuevo más tarde.",
+            "500": "Ocurrió un error inesperado.",
+            "502": "El servidor recibió una respuesta no válida.",
+            "503": "El servicio no está disponible en este momento.",
+            "504": "El servidor tardó demasiado en responder."
+        }
+    },
+    "validation": {
+        "Confirm your new password.": "Confirma tu nueva contraseña.",
+        "Email already exists. Please use a different email address.": "Este correo electrónico ya está registrado. Usa uno diferente.",
+        "Email must be a string.": "Ingresa tu correo electrónico.",
+        "Email must be a valid email address.": "Ingresa un correo electrónico válido.",
+        "Email must be at least 5 characters long.": "El correo electrónico debe tener al menos 5 caracteres.",
+        "Email must not exceed 255 characters.": "El correo electrónico no debe superar los 255 caracteres.",
+        "Enter a new password.": "Ingresa una nueva contraseña.",
+        "Enter a valid email address.": "Ingresa un correo electrónico válido.",
+        "Enter your current password.": "Ingresa tu contraseña actual.",
+        "Name must be a string.": "Ingresa tu nombre.",
+        "Name must be at least 6 characters long.": "El nombre debe tener al menos 6 caracteres.",
+        "Name must not exceed 255 characters.": "El nombre no debe superar los 255 caracteres.",
+        "Password confirmation does not match the password.": "Las contraseñas no coinciden.",
+        "Password confirmation does not match.": "Las contraseñas no coinciden.",
+        "Password confirmation must be a string.": "Confirma tu contraseña.",
+        "Password confirmation must not exceed 1024 characters.": "La confirmación no debe superar los 1024 caracteres.",
+        "Password must be a string.": "Ingresa tu contraseña.",
+        "Password must be at least 8 characters long.": "La contraseña debe tener al menos 8 caracteres.",
+        "Password must not exceed 1024 characters.": "La contraseña no debe superar los 1024 caracteres.",
+        "Password must not exceed 4096 characters.": "La contraseña no debe superar los 4096 caracteres.",
+        "Use at least 8 characters, an uppercase letter, a lowercase letter and a number.": "Usa al menos 8 caracteres, una mayúscula, una minúscula y un número."
+    }
+}
