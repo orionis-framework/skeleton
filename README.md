@@ -1,83 +1,326 @@
-# Orionis Blank Skeleton
+# Orionis with Inertia and React
 
-Start an Orionis application with empty route files for web, API, console, WebSocket and MCP handlers. Use Python 3.14 or later and Orionis `>=1.21.0,<2.0`.
+This starter connects Python controllers to React pages through Inertia.
+It includes registration, email verification, session authentication,
+password recovery and permission-protected pages.
 
-## Getting started
+## Start the application
 
-From the project root, install the dependencies with uv and list the commands available in your application.
+Use Python 3.14 or later, uv, Node.js 24 and npm. The project requires
+Node.js 22.12 or later. The Python dependency is `orionis>=1.24.0,<2.0`,
+tested with Orionis 1.24.0 from PyPI. The client uses React 19.3.1,
+`@inertiajs/react` 3.12.0 and Vite 8.4.1.
 
-```shell
+Run the following commands from the project root. Install Python dependencies
+first so Vite can query Orionis for the public disk. `npm ci` installs
+[`@orionis-framework/vite-plugin@1.0.0`](https://docs.orionis-framework.com/en/inertia/rendering/)
+from npm with the versions and integrity hashes in `package-lock.json`.
+The plugin includes TypeScript declarations for the Vite configuration
+and translation helpers.
+
+```sh
 uv sync
-uv run orionis list
+npm ci --include=dev
+npm ls @orionis-framework/vite-plugin
 ```
 
-`uv run python reactor list` runs the same command as `uv run orionis list`. An IDE can launch this application from another working directory using its Python interpreter and the full path to `reactor`.
+To upgrade an existing starter to the same plugin version, run the following
+command and commit both `package.json` and `package-lock.json`.
 
-On first startup, Orionis creates a local `.env` file and generates an `APP_KEY` if one is missing. Keep this key across restarts. Consult `.env.reference` for the available settings and add the overrides your application needs to `.env`.
-
-Start the development server from the project root.
-
-```shell
-uv run orionis serve
+```sh
+npm install --save-dev --save-exact @orionis-framework/vite-plugin@1.0.0
 ```
 
-Open [the health check](http://127.0.0.1:8000/up) to verify the default listener. The application responds with HTTP 200. The root URL `/` returns HTTP 404 until you define a browser route in [routes/web.py](routes/web.py).
+On a fresh checkout, copy `.env.reference` to `.env` before running an Orionis
+command. Preserve any existing `.env` and `APP_KEY`. Orionis generates a missing
+key on first startup. Keep it private and stable across workers and restarts.
 
-Register scheduled commands in [Scheduler.tasks](app/console/scheduler.py) and inspect them with `uv run orionis schedule:list`. The initial schedule is empty.
+The reference settings use SQLite at `database/database.sqlite`. Make sure
+the database directory is writable. Create the users table and the framework
+authentication tables, then start the HTTP and Vite servers together.
 
-## Configuration
-
-Set `APP_VERSION` in `.env` to identify your application release. It defaults to `1.0.0`. Set `APP_HOST` and `APP_PORT` to change the listener. Explicit `--host` and `--port` options take precedence for that server process.
-
-[config/app.py](config/app.py) loads the public origin and listener settings at startup. Inject `IApplication` into a controller or service and read `app.config("app.url")`, `app.config("app.host")` or `app.config("app.port")`. An unset host preserves the framework's environment-specific bind address.
-
-Setting `APP_URL` to a public origin adds its hostname to the HTTP host allowlist. If a local health check returns HTTP 400, send the configured host name or list the additional trusted host in `ALLOWED_HOSTS`.
-
-The default SQLite configuration needs no external database. For SQL Server, the starter enables encryption and certificate verification by default. Configure a certificate trusted by the client.
-
-## Browser origins
-
-`CORS_ALLOW_ORIGINS` is shared by HTTP, WebSocket and MCP. The default empty list has different effects for each transport.
-
-| Transport | Default behavior |
-| --- | --- |
-| HTTP | Allow all origins for CORS with credentials disabled. |
-| WebSocket | Accept the same browser origin only. |
-| MCP | Reject requests with an `Origin` header. |
-
-To allow a browser client, supply explicit trusted origins such as `CORS_ALLOW_ORIGINS="list:['https://client.example']"`. Review access for all three transports before changing this setting.
-
-## Optional API documentation and assets
-
-To enable Swagger UI, uncomment `docs="/docs"` in [bootstrap/app.py](bootstrap/app.py) and restart the server. The UI at `/docs` reads `/openapi.json`. The contract uses `APP_NAME` and `APP_VERSION`. Set optional metadata in [config/openapi.py](config/openapi.py). Protect both endpoints before exposing them outside development.
-
-With the default development settings, the schema includes internal API routes. With debugging disabled or outside development, only operations marked with `visibility="public"` in `.document()` appear. Public documentation requires a concrete response schema and an unambiguous security policy. For an anonymous endpoint that returns an Orionis `Schema`, use `.document(visibility="public", security=())`. For protected endpoints, describe the actual authentication requirements. Documentation metadata does not grant access.
-
-Read the installed guide for response models, security schemes and contract validation.
-
-```shell
-uv run --no-sync python -I -B -m orionis.guidelines http/docs/en/openapi.md
+```sh
+uv run orionis migrate
+uv run orionis auth:migrate
+uv run orionis serve --hot
 ```
 
-[config/vite.py](config/vite.py) provides optional Vite settings for Jinja templates. The starter runs without Node.js. For asset builds and `serve --hot`, read the installed guide with `uv run --no-sync python -I -B -m orionis.guidelines vite/docs/en/README.md`.
+Open [the application](http://127.0.0.3:8003/) or
+[the health check](http://127.0.0.3:8003/up). Follow the HTTP server's address
+if you changed the ports. Press Ctrl+C to stop both servers.
 
-## Running the tests
+## Accounts
 
-```shell
+- Register at `/sign-up`. New accounts stay inactive until the recipient
+  opens the verification link. The development file mailer stores private
+  `.eml` files in `storage/mail/`. Open the latest message in a mail reader
+  and follow the link in the same browser. Keep these files out of Git.
+- Sign in at `/login` with an activated account. You can remember the device.
+  Both `/home` and `/profile` require a session. Changing the password from
+  the profile requires the current password and a matching new password
+  confirmation. It rotates the session and revokes persistent login.
+  Sign out with the POST action on `/logout`.
+- Request a reset at `/forgot-password`. The response is identical for known
+  and unknown addresses. The link opens `/reset-password`. Orionis exchanges
+  the email token for a session-bound challenge before showing the form.
+  Finish in the same browser. A later link in that session supersedes the
+  previous one. Orionis checks expiry and consumes the token once.
+
+`APP_URL` is the trusted public origin used for verification and recovery
+emails. Match it to the address you open, including a custom port. Use an
+origin without credentials, a path, a query or a fragment. HTTP is allowed
+only on loopback in development. If `APP_URL` is empty in development,
+`app/services/account_origin.py` uses the configured host and port. In
+production supply an explicit HTTPS origin. Configure the SMTP transport,
+sender and credentials before deployment. Keep email tokens, cookies and
+passwords out of logs and page props.
+
+### Seed permissions and an optional administrator
+
+The pages at `/admin/roles` and `/admin/users` require `full_access`. After
+both migrations, run the seeder to create the `admin` role, create the
+permission and grant it to that role. These pages provide protected entry
+points for your own role and user management tools.
+
+```sh
+uv run orionis seed
+```
+
+To create an active `admin@example.com` account with that role, supply
+`SEED_ADMIN_PASSWORD` in the process environment **before the first seed**.
+Use a unique secret of 8 to 1024 characters containing an uppercase letter,
+a lowercase letter and a digit. Remove it from the environment immediately
+after seeding. An invalid password stops the seeder before it writes data.
+If the password is absent or empty, it creates only the role and permission.
+Completed seeders are skipped on subsequent runs.
+
+## Translate the interface
+
+Use `APP_LOCALE=es` for Spanish or `APP_LOCALE=en` for English. Set
+`APP_FALLBACK_LOCALE` to choose the fallback language. Restart the application
+after changing these settings.
+Call the translation hook in a React component.
+
+```tsx
+import { useTranslations } from '@orionis-framework/vite-plugin/i18n/react'
+
+export default function LoginHeading() {
+  const { __ } = useTranslations()
+  return <h1>{__('ui.login.title')}</h1>
+}
+```
+
+For interpolation, call `__('ui.greeting', { name: user.name })`.
+`trans` is an alias of `__`. The same helper exposes `choice`, `locale`
+and `locales`.
+Call the helpers during render so that the page follows locale changes.
+
+Edit `resources/lang/en/ui.json` and `resources/lang/es/ui.json` together.
+The filename supplies the `ui.` prefix. In `config/inertia.py`, `translations`
+is enabled and `translation_groups` contains only `ui`. Everything in a
+selected group is public. Keep mail and server messages in the root locale
+files `resources/lang/en.json` and `resources/lang/es.json`. Account fields
+translate known schema messages under `ui.validation` and display other server
+messages as received. With `serve --hot`, saving a grouped JSON file reloads
+the page with fresh messages from Orionis.
+
+## Change the frontend
+
+### Use hot module replacement in one terminal
+
+Run `uv run orionis serve --hot` and edit a component in `resources/js/Pages/`.
+Set `APP_ENV=development` and `APP_DEBUG=True`. Leave `INERTIA_DEV_ORIGIN` unset.
+Use these local settings from `.env.reference` to match the development URLs.
+
+```dotenv
+APP_HOST="127.0.0.3"
+APP_PORT=8003
+VITE_PORT=5176
+APP_URL="http://${APP_HOST}:${APP_PORT}"
+```
+
+Restart the command after changing the ports. To override them for a single
+session, use `uv run orionis serve --hot --port=8013 --vite-port=5186`.
+Update `APP_URL` to `http://127.0.0.3:8013` for that session if testing
+email links. An explicit Vite port must be available, between 1 and 65535 and
+different from the HTTP port. Leave `VITE_PORT` empty and omit `--vite-port`
+to find a free port starting at 5173. The `--vite-port` option requires `--hot`.
+
+The **Orionis HTTP Server** panel shows both the application URL and the
+**Vite HMR** URL. Open the application URL. Editing a component or a template
+in `view.paths` keeps the HTTP worker running. With `view.auto_reload`
+enabled, refresh the full page to see changes to `resources/views/app.html`.
+
+Saving `routes/pages.py` or a watched controller restarts the HTTP worker
+and keeps Vite running. Customize the watched paths through
+`app.compile(invalidation_paths=...)` in `bootstrap/app.py`. Run
+`uv run orionis serve --hot --no-reload` to disable HTTP worker restarts
+while keeping HMR active.
+
+Separate loopback addresses isolate cookies when several starters run
+together. Use the exact address `127.0.0.3` in the browser and in `APP_URL`.
+
+### Use compiled assets
+
+Run `uv run orionis serve`. In trusted development projects Orionis can
+prepare the locked client and build browser assets. With automatic reload
+enabled, it watches the client sources and rebuilds them on save. Refresh the
+browser to see updates. With `--no-reload`, restart the server after edits.
+Orionis ignores `VITE_PORT` during compiled starts.
+
+To manage builds yourself, set `INERTIA_AUTO_BUILD=False` and run `npm ci`
+and `npm run build` before starting Orionis. The Orionis plugin runs
+`reactor vite:paths --json` to resolve the public disk and
+`vite.build_directory`. The browser output defaults to
+`storage/app/public/build/`. Keep the private manifest at
+`storage/inertia/client/manifest.json` and remove obsolete `INERTIA_MANIFEST`
+overrides when migrating. In development, Orionis serves assets listed in the
+manifest under `/build/assets/`. The public disk is also available under `/static/`.
+
+### Run Vite independently
+
+Start `uv run orionis serve` without `--hot` in one terminal. In a second
+PowerShell terminal at the project root, start Vite with the same ports.
+
+```powershell
+$env:BACKEND_ORIGIN = "http://127.0.0.3:8003"
+$env:VITE_PORT = "5176"
+npm run dev
+```
+
+The plugin writes a private marker in `storage/framework/vite.hot`. Orionis
+detects Vite when it starts and returns to compiled assets when it stops.
+Refresh the browser after each switch. With `--no-reload`, restart Orionis
+after switching.
+
+## Extend the application
+
+### Routes and page actions
+
+`bootstrap/app.py` registers `routes/pages.py` separately from conventional
+HTTP routes in `routes/web.py` and API operations in `routes/api.py`. It also
+registers the health check at `/up`. The server selects HTML or Inertia JSON
+after routing. To enable OpenAPI, uncomment `docs="/docs"` in `bootstrap/app.py`,
+register API operations in `routes/api.py` and review `config/openapi.py`.
+
+Register a page with its controller class and method. This route belongs to
+the authenticated group in `routes/pages.py`.
+
+```python
+Route.get("/home", [HomeController, "home"]).name("home")
+```
+
+Follow the same pattern when adding pages. Choose the appropriate guest,
+session or permission middleware. Use `.pageForm(back="/profile")` on a form
+POST that should return to the profile after validation fails. Keep nested
+administrative routes under `RequireAdminPermission`. Check the routes you
+depend on in `tests/test_page_routes.py`.
+
+Import `Inertia` from `orionis.support.facades` in a `BaseController` action
+under `app/http/controllers/`. The facade resolves the renderer bound to the
+current page request. Use `return await Inertia.render("Home")` for a page or
+`return Inertia.flash("notice", "Saved").redirect("/home")` for a redirect.
+Keep authentication and account services injected.
+
+`app/services/account_service.py` handles account persistence. The container
+injects the mail service and trusted account origin for email delivery.
+`app/http/shared.py` projects the user's public fields and permission decision.
+Enforce access on the server even when the client hides links.
+
+### Pages and assets
+
+- `config/app.py` reads `APP_NAME` and `APP_VERSION` for application metadata.
+  The welcome page shows the installed framework version.
+- `resources/views/app.html` is the Jinja document for full page loads,
+  including SSR. Keep `{{ inertia_head }}` in the head and `{{ inertia_app }}`
+  in the body exactly once. Orionis supplies scripts and the mount. To use
+  another view, set `INERTIA_ROOT_VIEW` to its view name, such as
+  `layouts.app` for `resources/views/layouts/app.html`.
+- `resources/js/Pages/` contains public, account and workspace pages.
+  Keep component names and case synchronized with Python. For example,
+  `Inertia.render("Home")` resolves to `resources/js/Pages/Home.tsx`.
+- `resources/js/Layouts/AppLayout.tsx` wraps every page, including the error
+  page. Put shared navigation here. The layout stays mounted during Inertia visits.
+- `resources/css/app.css` extends the Orionis stylesheet and its local fonts.
+  The welcome page, dashboard and account forms share `resources/css/orionis.svg`.
+  The root template uses `/favicon.ico`, served by Orionis.
+- `vite.config.ts` pairs `@orionis-framework/vite-plugin/inertia` with
+  `@vitejs/plugin-react`. The Orionis plugin registers the Inertia plugin.
+  Development, browser builds and optional SSR use `resources/js/app.tsx`.
+  `config/inertia.py` already selects this entry. Override `INERTIA_ENTRY`
+  only if you also change the Vite input and the `build:ssr` script.
+- Use `Env.get(...)` directly in `config/`. Orionis parses the environment
+  values. Keep `.env` private and rebuild cached configuration after changes.
+
+## Verification
+
+Run these checks from the project root, using an isolated SQLite database
+and the file mailer for integration work.
+
+```sh
 uv run orionis tests
+uv run ruff check .
+uv run ruff format --check .
+npm run check
+npm run build
+npm run build:ssr
 ```
 
-The tests check scheduler registration, route files, the health endpoint setting, application configuration and project root resolution. Add your application's tests in `tests/`.
+`npm run check` runs `tsc --noEmit`. The Python suite covers
+account flows, schema validation, trusted origins, route policies,
+administrator seeding and the user factory. The Inertia tests check entry
+points, manifest location, history encryption and matching translation keys
+and placeholders. `tests/test_example.py` checks path resolution and service
+injection independently of the sample pages and database.
 
-## Optional JWT authentication
+After authentication changes, verify guest redirects, an authorized profile,
+denial to ordinary users on `/admin/users` and successful sign-out. Test
+hydration when serving the renderer bundle.
 
-The blank starter leaves identity models, authentication routes and migrations to the application. Before enabling authentication, configure `AUTH_MODEL` and the appropriate redirect destinations. JWT is disabled by default. To use it, install the extra with `uv add "orionis[jwt]>=1.21.0,<2.0"`. Read the installed guide for key configuration, refresh migrations and route protection.
+## Production
 
-```shell
-uv run --no-sync python -I -B -m orionis.guidelines auth/docs/en/jwt.md
+Remove `INERTIA_DEV_ORIGIN`, set `APP_ENV=production` and `APP_DEBUG=False`.
+Set `APP_URL` to an HTTPS origin, `AUTH_REMEMBER_SECURE=True` and
+`SESSION_SECURE=True`. Serve over HTTPS. Use a shared session backend suited
+to your worker topology.
+
+Build with `npm ci` and `npm run build` before switching the server to the
+release. With the default disk settings, map `/build/assets/` to
+`storage/app/public/build/assets/`. Preserve hashed assets during rollout.
+Keep the client manifest readable by Orionis and `storage/inertia/ssr/`
+accessible to the renderer. Keep both private. Never expose the entire
+`storage/` tree, hidden files, source maps or configuration. Proxy application
+routes to Orionis. Keep dynamic pages, messages, cookies and redirects out
+of shared caches. Exclude query strings from access logs so one-time transfer
+identifiers never enter telemetry.
+
+### Optional server rendering
+
+Build the browser bundle first, then run `npm run build:ssr` in the project
+root. Use the same locked dependencies for both builds. Keep the Node runtime
+dependencies alongside the client. Start the foreground renderer under a
+separate supervisor.
+
+```sh
+uv run orionis inertia:start-ssr
 ```
 
-## Documentation
+Orionis sets `NODE_ENV=production` and passes `--optimize-for-size` to Node.
+Check the managed process with `uv run orionis inertia:status` and stop it
+with `uv run orionis inertia:stop-ssr`. Check HTTP readiness separately.
 
-- [Orionis guides](https://docs.orionis-framework.com/)
-- [Framework API reference](https://api.orionis-framework.com/)
+The renderer listens on loopback port 13714. To change it, set `SSR_PORT`
+when running `npm run build:ssr` and update both origins below. Restrict
+network access to the renderer. Never expose its administrative, health or
+render endpoints through a public proxy. Set the following in the application
+environment, retaining any other allowed outbound origins, and restart Orionis.
+
+```dotenv
+HTTP_CLIENT_ALLOWED_ORIGINS="list:['http://127.0.0.1:13714']"
+INERTIA_SSR_URL="http://127.0.0.1:13714"
+INERTIA_SSR_REQUIRED=False
+```
+
+A renderer outage falls back to browser rendering. Choose
+`INERTIA_SSR_REQUIRED=True` to require a 503 instead. Keep SSR off when
+using only Vite's development server.

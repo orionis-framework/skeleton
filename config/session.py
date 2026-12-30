@@ -21,10 +21,10 @@ class BootstrapSession(Session):
     # ----------------------------------------------------------------------------------
     # driver : str | SessionDriver, optional
     # --- Session driver.
-    # --- Defaults to SessionDriver.MEMORY.
+    # --- Use SESSION_DRIVER or local server-side files across worker restarts.
     # ----------------------------------------------------------------------------------
     driver: str | SessionDriver = field(
-        default_factory=lambda: Env.get("SESSION_DRIVER", SessionDriver.MEMORY),
+        default_factory=lambda: Env.get("SESSION_DRIVER", SessionDriver.FILE),
     )
 
     # ----------------------------------------------------------------------------------

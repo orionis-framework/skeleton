@@ -1,5 +1,5 @@
 """
-Bootstrap the application with its route files, scheduler and providers.
+Bootstrap the application with Inertia pages and conventional HTTP routes.
 """
 
 from pathlib import Path
@@ -10,9 +10,7 @@ from app.providers.app_service_provider import AppServiceProvider
 from bootstrap.lifespan import register_lifespan_callbacks
 
 # Create the application instance with caching enabled.
-app = Application(
-    base_path=Path(__file__).parent.parent,
-)
+app = Application(base_path=Path(__file__).resolve().parent.parent)
 
 # Compile the application with caching and invalidation paths.
 app.compile(
@@ -40,23 +38,21 @@ app.withRouting(
     api="routes/api.py",
     console="routes/console.py",
     web="routes/web.py",
+    inertia="routes/pages.py",
     websocket="routes/websocket.py",
     health="/up",
     # Uncomment to expose Swagger UI and the OpenAPI contract.
     # docs="/docs",
 )
 
-# Register the application's empty schedule for the CLI.
+# Attach the scheduler for scheduled CLI jobs.
 app.withScheduler(Scheduler)
 
 # Set the global exception handler for unhandled exceptions.
 app.withExceptionHandler(ExceptionHandler)
 
 # Register service providers for dependency injection.
-app.withProviders(
-    AppServiceProvider,
-    # ...
-)
+app.withProviders(AppServiceProvider)
 
 # Boot the application and prepare the runtime environment.
 app.create()

@@ -1,0 +1,138 @@
+{
+    "nav": {
+        "skip": "Skip to content",
+        "resources": "Resources",
+        "documentation": "Documentation",
+        "workspace": "Workspace",
+        "dashboard": "Dashboard",
+        "profile": "Profile",
+        "roles": "Roles",
+        "users": "Users",
+        "sign_out": "Sign out",
+        "to_dashboard": "Go to dashboard",
+        "back_dashboard": "Back to dashboard",
+        "back_login": "Back to sign in",
+        "license": "MIT License"
+    },
+    "welcome": {
+        "title": "Welcome",
+        "heading": "Build something",
+        "emphasis": "extraordinary.",
+        "description": "Your Orionis application is ready. Build pages with :adapter and keep your routes in Python.",
+        "sign_up": "Sign up",
+        "resources": "Developer resources",
+        "learn": "Learn :adapter",
+        "component": "Build your first component.",
+        "routing": "Connect pages to your routes.",
+        "copy": "Copy command",
+        "copied": "Copied",
+        "copy_failed": "Select the command to copy it"
+    },
+    "greeting": "Welcome back, :name.",
+    "dashboard": {
+        "description": "Review your account details and keep your password up to date.",
+        "view_profile": "View my profile"
+    },
+    "fields": {
+        "name": "Name",
+        "email": "Email address",
+        "password": "Password",
+        "current_password": "Current password",
+        "new_password": "New password",
+        "confirm_password": "Confirm password",
+        "password_help": "Use at least 8 characters, an uppercase letter, a lowercase letter and a number.",
+        "show_label": "Show :label",
+        "hide_label": "Hide :label"
+    },
+    "login": {
+        "title": "Sign in to your account",
+        "remember": "Remember me",
+        "forgot": "Forgot password?",
+        "submit": "Sign in",
+        "new": "New here?",
+        "sign_up": "Sign up"
+    },
+    "register": {
+        "title": "Create your account",
+        "name_help": "Use at least 6 characters.",
+        "submit": "Create new account",
+        "has_account": "Already have an account?"
+    },
+    "forgot": {
+        "title": "Forgot password",
+        "description": "Enter your email address and we will send you a link to reset your password.",
+        "submit": "Send reset link"
+    },
+    "reset": {
+        "title": "Reset your password",
+        "description": "Choose a new password for your account.",
+        "submit": "Reset password",
+        "invalid": "This password reset link is invalid or has expired.",
+        "request": "Request a new reset link"
+    },
+    "verify": {
+        "title": "Verify your email address",
+        "invalid": "This verification link is invalid or is no longer available.",
+        "success": "Your email address has been verified and your account is now active.",
+        "already_verified": "This account was already verified."
+    },
+    "profile": {
+        "title": "My profile",
+        "account": "Account information",
+        "verification": "Email verification",
+        "verified": "Verified",
+        "pending": "Pending",
+        "change_password": "Change password",
+        "description": "Confirm your current password to choose a new one.",
+        "submit": "Update password"
+    },
+    "admin": {
+        "title": "Administration",
+        "roles_title": "Roles administration",
+        "roles_description": "Only accounts with full access can open this page. Add your role management tools here.",
+        "users_title": "Users administration",
+        "users_description": "Only accounts with full access can open this page. Add your user management tools here."
+    },
+    "error": {
+        "title": "Request failed",
+        "home": "Back home",
+        "status": {
+            "400": "The request is invalid.",
+            "401": "Sign in to continue.",
+            "403": "You do not have permission to view this page.",
+            "404": "Page not found.",
+            "405": "This action is not allowed.",
+            "409": "The data has changed. Refresh the page and try again.",
+            "419": "Your session expired. Refresh the page and try again.",
+            "422": "Check the information you submitted.",
+            "429": "Too many requests. Try again later.",
+            "500": "An unexpected error occurred.",
+            "502": "The server received an invalid response.",
+            "503": "The service is temporarily unavailable.",
+            "504": "The server took too long to respond."
+        }
+    },
+    "validation": {
+        "Confirm your new password.": "Confirm your new password.",
+        "Email already exists. Please use a different email address.": "Email already exists. Please use a different email address.",
+        "Email must be a string.": "Email must be a string.",
+        "Email must be a valid email address.": "Email must be a valid email address.",
+        "Email must be at least 5 characters long.": "Email must be at least 5 characters long.",
+        "Email must not exceed 255 characters.": "Email must not exceed 255 characters.",
+        "Enter a new password.": "Enter a new password.",
+        "Enter a valid email address.": "Enter a valid email address.",
+        "Enter your current password.": "Enter your current password.",
+        "Name must be a string.": "Name must be a string.",
+        "Name must be at least 6 characters long.": "Name must be at least 6 characters long.",
+        "Name must not exceed 255 characters.": "Name must not exceed 255 characters.",
+        "Password confirmation does not match the password.": "Password confirmation does not match the password.",
+        "Password confirmation does not match.": "Password confirmation does not match.",
+        "Password confirmation must be a string.": "Password confirmation must be a string.",
+        "Password confirmation must not exceed 1024 characters.": "Password confirmation must not exceed 1024 characters.",
+        "Password must be a string.": "Password must be a string.",
+        "Password must be at least 8 characters long.": "Password must be at least 8 characters long.",
+        "Password must not exceed 1024 characters.": "Password must not exceed 1024 characters.",
+        "Password must not exceed 4096 characters.": "Password must not exceed 4096 characters.",
+        "Use at least 8 characters, an uppercase letter, a lowercase letter and a number.": "Use at least 8 characters, an uppercase letter, a lowercase letter and a number."
+    }
+}

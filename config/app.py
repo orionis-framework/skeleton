@@ -16,7 +16,7 @@ class BootstrapApp(App):
 
     # ----------------------------------------------------------------------------------
     # name : str, optional
-    # --- Application name and OpenAPI info.title. Defaults to the value of the
+    # --- Application name. Defaults to the value of the
     # --- 'APP_NAME' environment variable or 'Orionis Application'.
     # ----------------------------------------------------------------------------------
     name: str = field(
@@ -25,7 +25,7 @@ class BootstrapApp(App):
 
     # ----------------------------------------------------------------------------------
     # version : str, optional
-    # --- Application version and OpenAPI info.version. Defaults to the value of the
+    # --- Application version. Defaults to the value of the
     # --- 'APP_VERSION' environment variable or '1.0.0'.
     # ----------------------------------------------------------------------------------
     version: str = field(
@@ -43,8 +43,9 @@ class BootstrapApp(App):
 
     # ----------------------------------------------------------------------------------
     # url : str | None, optional
-    # --- Public application origin from APP_URL. Defaults to None.
-    # --- Orionis includes a non-local hostname in the HTTP host allowlist.
+    # --- Public origin for account verification and password recovery links.
+    # --- Set APP_URL to an HTTPS origin. By default, only development can
+    # --- derive an origin from a loopback listener.
     # ----------------------------------------------------------------------------------
     url: str | None = field(
         default_factory=lambda: Env.get("APP_URL", None),
@@ -53,7 +54,7 @@ class BootstrapApp(App):
     # ----------------------------------------------------------------------------------
     # host : str | None, optional
     # --- Listener hostname or IP address from APP_HOST. Leave it unset to keep
-    # --- the default bind address for the current environment.
+    # --- the server defaults. Local account links then use 127.0.0.1.
     # ----------------------------------------------------------------------------------
     host: str | None = field(
         default_factory=lambda: Env.get("APP_HOST", None),
@@ -61,7 +62,8 @@ class BootstrapApp(App):
 
     # ----------------------------------------------------------------------------------
     # port : int, optional
-    # --- Listener port from APP_PORT. Defaults to 8000.
+    # --- Listener port from APP_PORT. Defaults to 8000 for the server and
+    # --- local account links.
     # ----------------------------------------------------------------------------------
     port: int = field(
         default_factory=lambda: Env.get("APP_PORT", 8000),

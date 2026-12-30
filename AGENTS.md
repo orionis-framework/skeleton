@@ -1,25 +1,67 @@
-# Orionis Blank application
+# Orionis Inertia with React
 
-Start in `bootstrap/app.py`. Follow the selected registration into `routes/`, `bootstrap/lifespan.py` or `app/providers/app_service_provider.py`. The starter registers route files even when they are empty.
+Trace `bootstrap/app.py` to `routes/pages.py`, the relevant controller in
+`app/http/controllers/` and its component in `resources/js/Pages/`. Add
+`[Controller, "method"]` routes to the appropriate group and keep guest,
+session and permission middleware in place. Preserve `.pageForm(back=...)`
+for form redirects. Check route policies in `tests/test_page_routes.py`
+when extending the application. Register conventional HTTP and API operations
+in `routes/web.py` and `routes/api.py` respectively.
 
-With Orionis 1.20.0 or later, search from the project root in one language (`en` or `es`). The header shows the version and package root, so skip `--help` and the diagnostic below.
+Use `from orionis.support.facades import Inertia` in page actions. Await
+`Inertia.render(...)` and call `Inertia.flash(...).redirect(...)` synchronously.
+The facade is available only during a page request. Keep authentication and
+account services injected. Shared identity fields come from `app/http/shared.py`.
+Keep authorization on the server. In `config/` use `Env.get(...)` directly.
+
+## Client
+
+The React entry is `resources/js/app.tsx`. Use `resources/js/Layouts/AppLayout.tsx`
+for navigation and `resources/css/app.css` for styles. Orionis supplies the
+base fonts and serves `/favicon.ico`. Inspect `config/inertia.py`,
+`vite.config.ts` and `resources/views/app.html` for asset or layout changes.
+The Vite configuration pairs `@orionis-framework/vite-plugin/inertia` with
+`@vitejs/plugin-react`. Keep the project entry and the SSR build script aligned.
+
+Use `useTranslations()` from `@orionis-framework/vite-plugin/i18n/react`
+inside components.
+Call the helpers during render so that the page follows locale changes.
+Keep public `ui.*` keys aligned in `resources/lang/{en,es}/ui.json`.
+Keep server catalogs out of browser imports.
+
+Keep the client manifest private at `storage/inertia/client/manifest.json`.
+Browser assets belong in `storage/app/public/build/` by default. Keep SSR
+private in `storage/inertia/ssr/`.
+
+## Setup and checks
+
+Use Python 3.14 or later, uv and Node.js 24. Run `uv sync` to install
+Orionis `>=1.24.0,<2.0` from PyPI, then run `npm ci --include=dev` to install
+`@orionis-framework/vite-plugin@1.0.0` and the other locked npm dependencies.
+With `.env.reference` defaults, `uv run orionis serve --hot`
+serves the application at `http://127.0.0.3:8003` and Vite on port 5176.
+
+Use a targeted lookup in the installed package.
 
 ```sh
-uv run --no-sync python -I -B -m orionis.guidelines --find app.create --lang es --module foundation
+uv run --no-sync python -I -B -m orionis.guidelines --find pageForm --lang en --module inertia
 ```
 
-Use `--lines` only for missing context. Match the file and range to the reported line.
+Read only the lines you need with `--lines` and the returned path. Switch
+to `--module auth` for sessions and authorization.
 
-```sh
-uv run --no-sync python -I -B -m orionis.guidelines foundation/docs/es/application-lifecycle.md --lines 6:17
-```
+Preserve CSRF, account activation, trusted `APP_URL` origins and one-time
+reset links. Never print `.env`, message bodies, credentials or tokens.
+Preserve existing keys. Use isolated SQLite databases and the file mailer
+for integration checks. Run `uv run orionis migrate` and
+`uv run orionis auth:migrate` against the test database first. The optional
+admin account needs `SEED_ADMIN_PASSWORD` before the first `uv run orionis seed`.
+Use a unique secret of 8 to 1024 characters with uppercase and lowercase
+letters and a digit. Unset it immediately afterwards.
 
-For older or unknown versions and previews without `--find`, locate the installed package without starting the app.
-
-```sh
-uv run --no-sync python -I -B -c "import orionis; from orionis.metadata import VERSION; print(VERSION, orionis.__path__[0])"
-```
-
-Under that root, inspect only the relevant `MODULE/docs/en/` or `MODULE/docs/es/` chapter, `MODULE/*.py` or `support/facades/*.pyi`. Check the release against `pyproject.toml` when compatibility matters. For lookups, do not scan all of `.venv`, read secrets or change dependencies.
-
-Verify changes with `uv run --no-sync orionis tests`. For HTTP changes, verify `/up` and the affected route. Report any gaps.
+Run `uv run --no-sync orionis tests`, `uv run --no-sync ruff check .`,
+`uv run --no-sync ruff format --check .`, `npm run check`, `npm run build`
+and `npm run build:ssr`. Keep `tests/test_example.py` independent of specific
+routes and page content. After authentication changes, check guest redirects,
+an authorized profile, denial to ordinary users on `/admin/users` and successful
+sign-out. Report any checks you could not complete.

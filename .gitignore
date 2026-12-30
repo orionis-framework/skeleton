@@ -7,6 +7,12 @@ __pycache__/
 !.env.reference
 uv.lock
 
+# Frontend output
+node_modules/
+/storage/app/public/build/
+/storage/inertia/
+*.tsbuildinfo
+
 # Orionis runtime data
 /storage/app/private/*
 !/storage/app/private/.gitkeep
@@ -31,3 +37,7 @@ uv.lock
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Dependency archives
+*.whl
+*.tgz
