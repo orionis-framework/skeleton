@@ -1,6 +1,6 @@
 # Orionis Slim Realtime
 
-Serve an Orionis Realtime hub and a plain WebSocket endpoint from one Python application. The starter requires Python 3.14 or later and Orionis `>=1.21.0,<2.0`.
+Serve an Orionis Realtime hub and a plain WebSocket endpoint from one Python application. The starter requires Python 3.14 or later and Orionis `>=1.24.0,<2.0`.
 
 ## Run the server
 
@@ -43,7 +43,7 @@ socket.onmessage = ({ data }) => {
 The [EchoHub](app/realtime/hubs/echo_hub.py) class exposes `echo` through `@remote`. In a separate JavaScript project using Node.js 22 or later, install the official client.
 
 ```shell
-npm install @orionis-framework/realtime-client@1.0.2
+npm install @orionis-framework/realtime-client@1.1.0
 ```
 
 Save the following code as `echo.mjs` and run `node echo.mjs` while the Python server is running.
