@@ -120,6 +120,8 @@ class BootstrapDatabase(Database):
             # --------------------------------------------------------------------------
             # sqlserver : SQLServer, optional
             # --- SQL Server connection settings, including ODBC and TLS options.
+            # --- Validate the server certificate by default. Configure a trusted
+            # --- certificate for encrypted SQL Server connections.
             # --------------------------------------------------------------------------
             sqlserver=SQLServer(
                 host=Env.get("DB_HOST", "127.0.0.1"),
@@ -130,7 +132,7 @@ class BootstrapDatabase(Database):
                 prefix=Env.get("DB_PREFIX", ""),
                 prefix_indexes=Env.get("DB_PREFIX_INDEXES", True),
                 encrypt=Env.get("DB_ENCRYPT", "yes"),
-                trust_server_certificate=Env.get("DB_TRUST_SERVER_CERTIFICATE", True),
+                trust_server_certificate=Env.get("DB_TRUST_SERVER_CERTIFICATE", False),
                 odbc_driver=Env.get("DB_ODBC_DRIVER", "ODBC Driver 18 for SQL Server"),
             ),
             # --------------------------------------------------------------------------

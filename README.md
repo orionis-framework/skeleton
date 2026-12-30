@@ -72,6 +72,10 @@ After the migrations, `uv run orionis seed` creates the admin role and its permi
 
 ## Configuration
 
+SQLite is the default database. If you switch to SQL Server, use a certificate
+trusted by the client. [Database configuration](config/database.py) enables
+encryption and certificate verification by default.
+
 Set `APP_URL` to the public HTTPS origin used for account verification and password recovery, for example `https://app.example.com`. At startup, [config/app.py](config/app.py) loads `app.url`, `app.env`, `app.host` and `app.port`. The `AccountOrigin` service reads these settings from the injected application. Account mail never uses the request's Host header.
 
 In development, an empty `APP_URL` uses the loopback listener configured by `APP_HOST` and `APP_PORT` (by default `http://127.0.0.1:8000`). When overriding the listener on the command line, also set `APP_URL` to the address used in your browser.
