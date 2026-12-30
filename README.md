@@ -1,18 +1,47 @@
-# Orionis with Inertia and Svelte
+<p align="center">
+  <a href="https://orionis-framework.com/">
+    <img src="https://raw.githubusercontent.com/orionis-framework/.github/main/profile/assets/orionis.jpg" width="100%" alt="Orionis Framework — Cosmo reaches for a shooting star" />
+  </a>
+</p>
 
-This starter connects Python controllers to Svelte pages through Inertia.
-It includes registration, email verification, session authentication,
-password recovery and permission-protected pages.
+<p align="center">
+  <strong>Orionis with Inertia and Svelte</strong><br />
+  Build Svelte pages with TypeScript, Python controllers and session authentication.
+</p>
 
-## Start the application
+<p align="center">
+  <a href="#installation"><strong>Get started</strong></a> &nbsp;&nbsp;
+  <a href="#change-the-frontend"><strong>Frontend</strong></a> &nbsp;&nbsp;
+  <a href="#verification"><strong>Tests</strong></a> &nbsp;&nbsp;
+  <a href="https://docs.orionis-framework.com/en/inertia/"><strong>Documentation</strong></a> &nbsp;&nbsp;
+  <a href="https://docs.orionis-framework.com/es/inertia/"><strong>En español</strong></a> &nbsp;&nbsp;
+  <a href="https://github.com/orionis-framework/framework"><strong>Framework</strong></a>
+</p>
 
-Use Python 3.14 or later, uv, Node.js 24 and npm. The project requires
-Node.js 22.12 or later. The Python dependency is `orionis>=1.24.0,<2.0`,
-tested with Orionis 1.24.0 from PyPI. The client uses Svelte 5.62.0,
+<p align="center">
+  <a href="https://pypi.org/project/orionis/"><img src="https://img.shields.io/pypi/v/orionis?label=PyPI&amp;style=flat-square&amp;labelColor=152746&amp;color=007b91" alt="Latest Orionis release on PyPI" /></a>
+  <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/Python-3.14%2B-26659a?style=flat-square&amp;labelColor=152746&amp;logo=python&amp;logoColor=white" alt="Python 3.14 or later" /></a>
+  <a href="https://github.com/orionis-framework/skeleton/tree/inertia_svelte_1.x"><img src="https://img.shields.io/badge/Template-Inertia%20Svelte-007b91?style=flat-square&amp;labelColor=152746" alt="Inertia Svelte template" /></a>
+  <a href="https://github.com/orionis-framework/skeleton/blob/inertia_svelte_1.x/LICENCE"><img src="https://img.shields.io/badge/License-MIT-ffce54?style=flat-square&amp;labelColor=152746" alt="MIT license" /></a>
+</p>
+
+<a id="start-the-application"></a>
+
+## Installation
+
+Use Python 3.14 or later, [uv](https://docs.astral.sh/uv/getting-started/installation/), [Git](https://git-scm.com/install/) and [Node.js](https://nodejs.org/en/download) with npm. Node.js 24 is recommended and 22.12 is the minimum.
+
+To start a new project, clone the [`inertia_svelte_1.x`](https://github.com/orionis-framework/skeleton/tree/inertia_svelte_1.x) branch. If you already have a checkout, skip this step and work from its root directory.
+
+```bash
+git clone --branch inertia_svelte_1.x --single-branch https://github.com/orionis-framework/skeleton.git my-svelte-app
+cd my-svelte-app
+```
+
+The Python dependency is `orionis>=1.24.0,<2.0` from PyPI. The client uses Svelte 5.62.0,
 `@inertiajs/svelte` 3.12.0 and Vite 8.4.1.
 
-Run the following commands from the project root. Install Python dependencies
-first so Vite can query Orionis for the public disk. `npm ci` installs
+Install Python dependencies first so Vite can query Orionis for the public disk. `npm ci` installs
 [`@orionis-framework/vite-plugin@1.0.0`](https://docs.orionis-framework.com/en/inertia/rendering/)
 from npm with the versions and integrity hashes in `package-lock.json`.
 The plugin includes TypeScript declarations for the Vite configuration
@@ -22,13 +51,6 @@ and translation helpers.
 uv sync
 npm ci --include=dev
 npm ls @orionis-framework/vite-plugin
-```
-
-To upgrade an existing starter to the same plugin version, run the following
-command and commit both `package.json` and `package-lock.json`.
-
-```sh
-npm install --save-dev --save-exact @orionis-framework/vite-plugin@1.0.0
 ```
 
 On a fresh checkout, copy `.env.reference` to `.env` before running an Orionis
@@ -126,6 +148,13 @@ messages as received. With `serve --hot`, saving a grouped JSON file reloads
 the page with fresh messages from Orionis.
 
 ## Change the frontend
+
+To upgrade an existing starter to the same plugin version, run the following
+command and commit both `package.json` and `package-lock.json`.
+
+```sh
+npm install --save-dev --save-exact @orionis-framework/vite-plugin@1.0.0
+```
 
 ### Use hot module replacement in one terminal
 
@@ -325,3 +354,20 @@ INERTIA_SSR_REQUIRED=False
 A renderer outage falls back to browser rendering. Choose
 `INERTIA_SSR_REQUIRED=True` to require a 503 instead. Keep SSR off when
 using only Vite's development server.
+
+## Documentation
+
+| Explore this template | Guides |
+| :--- | :--- |
+| **[Page routes](routes/pages.py)** · Map URLs to Python controllers and guard private pages. | [English](https://docs.orionis-framework.com/en/inertia/configuration/) · [Español](https://docs.orionis-framework.com/es/inertia/configuration/) |
+| **[Welcome page](resources/js/Pages/Welcome.svelte)** · Display page data and translated messages in Svelte. | [English](https://docs.orionis-framework.com/en/inertia/properties/) · [Español](https://docs.orionis-framework.com/es/inertia/properties/) |
+| **[Vite](vite.config.ts)** · Build the browser client and the optional server renderer. | [English](https://docs.orionis-framework.com/en/inertia/rendering/) · [Español](https://docs.orionis-framework.com/es/inertia/rendering/) |
+
+[All templates](https://github.com/orionis-framework/skeleton/branches/all) · [Orionis guides](https://docs.orionis-framework.com/en/getting-started/) · [Guías en español](https://docs.orionis-framework.com/es/getting-started/) · [API reference](https://api.orionis-framework.com/)
+
+---
+
+<p align="center">
+  Created and maintained by <a href="https://github.com/rmunate">Raúl Mauricio Uñate Castro</a><br />
+  Released under the <a href="https://github.com/orionis-framework/skeleton/blob/inertia_svelte_1.x/LICENCE">MIT license</a>.
+</p>
