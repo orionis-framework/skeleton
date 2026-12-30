@@ -94,12 +94,16 @@ class BootstrapMcp(McpConfig):
 
     # ----------------------------------------------------------------------------------
     # allowed_origins : list[str], optional
-    # --- Set CORS_ALLOW_ORIGINS to trusted HTTP(S) origins without paths or
-    # --- trailing slashes. The default empty list only accepts requests with
-    # --- no Origin header. Wildcards are not supported.
+    # --- Trusted HTTP(S) browser origins. Uses CORS_ALLOW_ORIGINS or the Orionis
+    # --- MCP Inspector origin below. Origins must not include a path or trailing slash.
+    # --- An empty list rejects requests with an Origin header; requests without
+    # --- an Origin header are accepted. Wildcards are not supported.
     # ----------------------------------------------------------------------------------
     allowed_origins: list[str] = field(
-        default_factory=lambda: Env.get("CORS_ALLOW_ORIGINS", []),
+        default_factory=lambda: Env.get(
+            "CORS_ALLOW_ORIGINS",
+            ["https://inspector.orionis-framework.com"],
+        ),
     )
 
     # ----------------------------------------------------------------------------------

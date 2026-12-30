@@ -1,0 +1,27 @@
+{
+  "name": "orionis-inertia-svelte",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "check": "svelte-check --tsconfig ./tsconfig.json",
+    "build": "vite build",
+    "build:ssr": "vite build --ssr resources/js/app.ts"
+  },
+  "dependencies": {
+    "@inertiajs/svelte": "3.12.0",
+    "svelte": "5.62.0"
+  },
+  "devDependencies": {
+    "@inertiajs/vite": "3.12.0",
+    "@orionis-framework/vite-plugin": "1.0.0",
+    "@sveltejs/vite-plugin-svelte": "7.3.3",
+    "@types/node": "24.19.5",
+    "svelte-check": "4.8.1",
+    "typescript": "6.0.3",
+    "vite": "8.4.1"
+  }
+}

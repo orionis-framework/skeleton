@@ -24,10 +24,16 @@ class BootstrapMail(Mail):
     # ----------------------------------------------------------------------------------
     # default : str | MailDriver, optional
     # --- The default mailer transport to use.
-    # --- Uses the value from MAIL_MAILER or "smtp" if not set.
+    # --- Use MAIL_MAILER or capture development messages in private .eml files.
+    # --- Outside development the default transport is SMTP.
     # ----------------------------------------------------------------------------------
     default: str | MailDriver = field(
-        default_factory=lambda: Env.get("MAIL_MAILER", MailDriver.SMTP),
+        default_factory=lambda: Env.get(
+            "MAIL_MAILER",
+            MailDriver.FILE
+            if Env.get("APP_ENV", "development") == "development"
+            else MailDriver.SMTP,
+        ),
     )
 
     # ----------------------------------------------------------------------------------
@@ -37,7 +43,7 @@ class BootstrapMail(Mail):
     # ----------------------------------------------------------------------------------
     from_address: FromAddress | dict = field(
         default_factory=lambda: FromAddress(
-            address=Env.get("MAIL_FROM_ADDRESS", ""),
+            address=Env.get("MAIL_FROM_ADDRESS", "noreply@example.test"),
             name=Env.get("MAIL_FROM_NAME", Env.get("APP_NAME", "Orionis")),
         ),
     )

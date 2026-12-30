@@ -12,7 +12,7 @@ class Scheduler(BaseScheduler):
     Define the application schedule and its lifecycle hooks.
     """
 
-    async def tasks(
+    def tasks(
         self,
         schedule: ISchedule,
     ) -> None:
