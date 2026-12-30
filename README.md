@@ -65,7 +65,7 @@ After the migrations, `uv run orionis seed` creates the admin role and its permi
 
 ## Browser accounts
 
-1. Open `/sign-up` and create an account. In development, the default file mailer writes a private message to `storage/mail/`. Open the latest `.eml` file in a mail reader and follow the verification link. New accounts remain inactive until verification.
+1. Open `/sign-up` and create an account. The default file mailer writes a private message to `storage/mail/`. Open the latest `.eml` file in a mail reader and follow the verification link. New accounts remain inactive until verification.
 2. Sign in at `/login` and open `/profile` to change the password. Persistent login requires HTTPS by default. Over plain HTTP the form omits that option. Changing the password renews the session and revokes persistent login.
 3. Sign out and use `/forgot-password` to request a single-use recovery link. The form returns the same notice for registered and unknown addresses.
 4. Verify that regular accounts cannot access `/admin/roles` or `/admin/users`. Both pages require the `full_access` permission.
@@ -82,7 +82,7 @@ In development, an empty `APP_URL` uses the loopback listener configured by `APP
 
 Orionis adds the non-local hostname from `APP_URL` to the host allowlist. With this setting, a request to another host, including a health check on `127.0.0.1`, can return HTTP 400. Send the configured host name or explicitly list any additional trusted hosts in `ALLOWED_HOSTS`. Use an origin without a path, query string or fragment for account links.
 
-An explicit `MAIL_MAILER` setting takes precedence. Existing development installations can select `MAIL_MAILER=file` for local delivery. Outside development the default is SMTP. Configure the transport, sender and credentials before accepting registrations. Keep mail files outside the public disk. In production use HTTPS, set `APP_DEBUG=False`, `SESSION_SECURE=True` and `AUTH_REMEMBER_SECURE=True`, and configure a shared session store for multiple workers.
+Mail defaults to `MAIL_MAILER=file` in every environment. Keep stored messages outside the public disk. To deliver mail via SMTP, set `MAIL_MAILER=smtp` and configure the server, sender and credentials before accepting registrations. In production use HTTPS, set `APP_DEBUG=False`, `SESSION_SECURE=True` and `AUTH_REMEMBER_SECURE=True`, and configure a shared session store for multiple workers.
 
 Set `APP_VERSION` in `.env` to identify your application release. It defaults to `1.0.0`. Set `APP_HOST` and `APP_PORT` to change the development listener. Explicit `--host` and `--port` options take precedence.
 
