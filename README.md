@@ -74,7 +74,7 @@ if you changed the ports. Press Ctrl+C to stop both servers.
 ## Accounts
 
 - Register at `/sign-up`. New accounts stay inactive until the recipient
-  opens the verification link. The development file mailer stores private
+  opens the verification link. The default file mailer stores private
   `.eml` files in `storage/mail/`. Open the latest message in a mail reader
   and follow the link in the same browser. Keep these files out of Git.
 - Sign in at `/login` with an activated account. You can remember the device.
@@ -93,9 +93,10 @@ emails. Match it to the address you open, including a custom port. Use an
 origin without credentials, a path, a query or a fragment. HTTP is allowed
 only on loopback in development. If `APP_URL` is empty in development,
 `app/services/account_origin.py` uses the configured host and port. In
-production supply an explicit HTTPS origin. Configure the SMTP transport,
-sender and credentials before deployment. Keep email tokens, cookies and
-passwords out of logs and page props.
+production supply an explicit HTTPS origin. Mail defaults to local files in
+every environment. Set `MAIL_MAILER=smtp` and configure the server, sender
+and credentials before accepting registrations. Keep email tokens, cookies
+and passwords out of logs and page props.
 
 ### Seed permissions and an optional administrator
 

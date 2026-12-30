@@ -15,21 +15,6 @@ from orionis.foundation.config.mail import (
 )
 
 
-def _default_mailer() -> MailDriver:
-    """
-    Select the file transport for development and SMTP otherwise.
-
-    Returns
-    -------
-    MailDriver
-        Default transport when MAIL_MAILER is absent.
-    """
-    environment = Env.get("APP_ENV", "development")
-    if isinstance(environment, str) and environment.strip().casefold() == "development":
-        return MailDriver.FILE
-    return MailDriver.SMTP
-
-
 @dataclass(frozen=True, kw_only=True)
 class BootstrapMail(Mail):
     """
@@ -39,14 +24,10 @@ class BootstrapMail(Mail):
     # ----------------------------------------------------------------------------------
     # default : str | MailDriver, optional
     # --- The default mailer transport to use.
-    # --- MAIL_MAILER overrides the default file transport in development
-    # --- and the SMTP transport in other environments.
+    # --- Uses the value from MAIL_MAILER or "file" if not set.
     # ----------------------------------------------------------------------------------
     default: str | MailDriver = field(
-        default_factory=lambda: Env.get(
-            "MAIL_MAILER",
-            _default_mailer(),
-        ),
+        default_factory=lambda: Env.get("MAIL_MAILER", MailDriver.FILE),
     )
 
     # ----------------------------------------------------------------------------------
