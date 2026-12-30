@@ -1,6 +1,6 @@
 # Orionis Blank Skeleton
 
-Start an Orionis application with empty route files for web, API, console, WebSocket and MCP handlers. Use Python 3.14 or later and Orionis `>=1.21.0,<2.0`.
+Start an Orionis application with empty route files for web, API, console, WebSocket and MCP handlers. Use Python 3.14 or later and Orionis `>=1.24.0,<2.0`.
 
 ## Getting started
 
@@ -59,7 +59,15 @@ Read the installed guide for response models, security schemes and contract vali
 uv run --no-sync python -I -B -m orionis.guidelines http/docs/en/openapi.md
 ```
 
-[config/vite.py](config/vite.py) provides optional Vite settings for Jinja templates. The starter runs without Node.js. For asset builds and `serve --hot`, read the installed guide with `uv run --no-sync python -I -B -m orionis.guidelines vite/docs/en/README.md`.
+### Optional Vite assets for Jinja
+
+This starter runs without Node.js. To build assets with Vite, use Node.js 24 and run `npm init -y` in the application root if you need a `package.json`. Install the build tools from npm.
+
+```shell
+npm install --save-dev --save-exact vite@8.4.1 @orionis-framework/vite-plugin@1.0.0
+```
+
+Follow the [Jinja and Vite guide](https://docs.orionis-framework.com/en/views/vite/#install-from-npm) to configure the scripts, JavaScript or TypeScript entries and template tags. Keep `package.json` and `package-lock.json` together in version control. Run `uv run orionis serve --hot` during development and `npm run build` for production. See [config/vite.py](config/vite.py) for the manifest and development server settings.
 
 ## Running the tests
 
@@ -71,7 +79,7 @@ The tests check scheduler registration, route files, the health endpoint setting
 
 ## Optional JWT authentication
 
-The blank starter leaves identity models, authentication routes and migrations to the application. Before enabling authentication, configure `AUTH_MODEL` and the appropriate redirect destinations. JWT is disabled by default. To use it, install the extra with `uv add "orionis[jwt]>=1.21.0,<2.0"`. Read the installed guide for key configuration, refresh migrations and route protection.
+The blank starter leaves identity models, authentication routes and migrations to the application. Before enabling authentication, configure `AUTH_MODEL` and the appropriate redirect destinations. JWT is disabled by default. To use it, install the extra with `uv add "orionis[jwt]>=1.24.0,<2.0"`. Read the installed guide for key configuration, refresh migrations and route protection.
 
 ```shell
 uv run --no-sync python -I -B -m orionis.guidelines auth/docs/en/jwt.md
