@@ -1,6 +1,6 @@
 # Orionis Full Application Skeleton
 
-This starter provides a server-rendered application with account registration, email verification, session authentication, password recovery and permission checks. It also registers the API, console, WebSocket and MCP route files for your application. It requires Python 3.14 or later and Orionis Framework `>=1.21.0,<2.0`.
+This starter provides a server-rendered application with account registration, email verification, session authentication, password recovery and permission checks. It also registers the API, console, WebSocket and MCP route files for your application. It requires Python 3.14 or later and Orionis Framework `>=1.24.0,<2.0`.
 
 ## Getting started
 
@@ -36,7 +36,7 @@ The pages at `/admin/roles` and `/admin/users` demonstrate the `full_access` per
 
 After both migrations, `uv run orionis seed` creates the admin role and its permissions. To create the `admin@example.com` account as well, set `SEED_ADMIN_PASSWORD` in the process environment **before the first seed run**. Use a unique password of 8 to 1024 characters with at least one uppercase letter, one lowercase letter and one digit. Remove the variable afterwards. The seeder validates the password before writing roles. Orionis skips completed seeders on subsequent runs.
 
-Browser routes use sessions and the default API guard uses personal access tokens. To enable JWT, run `uv add "orionis[jwt]>=1.21.0,<2.0"` and follow the installed guide with `uv run python -I -B -m orionis.guidelines auth/docs/en/jwt.md`.
+Browser routes use sessions and the default API guard uses personal access tokens. To enable JWT, run `uv add "orionis[jwt]>=1.24.0,<2.0"` and follow the installed guide with `uv run python -I -B -m orionis.guidelines auth/docs/en/jwt.md`.
 
 ## Configuration
 
@@ -60,7 +60,15 @@ To enable Swagger UI, uncomment `docs="/docs"` in [bootstrap/app.py](bootstrap/a
 
 Outside development or with debugging disabled, only explicitly public operations appear. Use `visibility="public"` in `.document()` with a concrete response schema and a security policy matching the operation. This controls documentation visibility independently of route permissions. Read `uv run --no-sync python -I -B -m orionis.guidelines http/docs/en/openapi.md` for details.
 
-[config/vite.py](config/vite.py) provides optional Vite settings for Jinja templates. The starter runs without Node.js. For asset builds and `serve --hot`, read the installed guide with `uv run --no-sync python -I -B -m orionis.guidelines vite/docs/en/README.md`.
+### Optional Vite assets for Jinja
+
+This starter runs without Node.js. To build assets with Vite, use Node.js 24 and run `npm init -y` in the application root if you need a `package.json`. Install the build tools from npm.
+
+```shell
+npm install --save-dev --save-exact vite@8.4.1 @orionis-framework/vite-plugin@1.0.0
+```
+
+Follow the [Jinja and Vite guide](https://docs.orionis-framework.com/en/views/vite/#install-from-npm) to configure the scripts, JavaScript or TypeScript entries and template tags. Keep `package.json` and `package-lock.json` together in version control. Run `uv run orionis serve --hot` during development and `npm run build` for production. See [config/vite.py](config/vite.py) for the manifest and development server settings.
 
 ## Running the tests
 
