@@ -309,6 +309,11 @@ hydration when serving the renderer bundle.
 
 ## Production
 
+If you expose an MCP server over HTTP, list trusted browser origins explicitly
+in `CORS_ALLOW_ORIGINS`. By default, MCP rejects requests that carry an
+`Origin` header. This also applies to the Inspector. Review the same setting
+for HTTP and WebSocket routes before changing it.
+
 Remove `INERTIA_DEV_ORIGIN`, set `APP_ENV=production` and `APP_DEBUG=False`.
 Set `APP_URL` to an HTTPS origin, `AUTH_REMEMBER_SECURE=True` and
 `SESSION_SECURE=True`. Serve over HTTPS. Use a shared session backend suited

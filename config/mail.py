@@ -15,6 +15,21 @@ from orionis.foundation.config.mail import (
 )
 
 
+def _default_mailer() -> MailDriver:
+    """
+    Select the file transport for development and SMTP otherwise.
+
+    Returns
+    -------
+    MailDriver
+        Default transport when MAIL_MAILER is absent.
+    """
+    environment = Env.get("APP_ENV", "development")
+    if isinstance(environment, str) and environment.strip().casefold() == "development":
+        return MailDriver.FILE
+    return MailDriver.SMTP
+
+
 @dataclass(frozen=True, kw_only=True)
 class BootstrapMail(Mail):
     """
@@ -24,22 +39,21 @@ class BootstrapMail(Mail):
     # ----------------------------------------------------------------------------------
     # default : str | MailDriver, optional
     # --- The default mailer transport to use.
-    # --- Use MAIL_MAILER or capture development messages in private .eml files.
-    # --- Outside development the default transport is SMTP.
+    # --- MAIL_MAILER overrides the default file transport in development
+    # --- and the SMTP transport in other environments.
     # ----------------------------------------------------------------------------------
     default: str | MailDriver = field(
         default_factory=lambda: Env.get(
             "MAIL_MAILER",
-            MailDriver.FILE
-            if Env.get("APP_ENV", "development") == "development"
-            else MailDriver.SMTP,
+            _default_mailer(),
         ),
     )
 
     # ----------------------------------------------------------------------------------
     # from_address : FromAddress | dict, optional
     # --- The global sender applied to every message that declares no From.
-    # --- Uses MAIL_FROM_ADDRESS and MAIL_FROM_NAME, falling back to APP_NAME.
+    # --- Defaults to noreply@example.test and APP_NAME for local delivery.
+    # --- Set MAIL_FROM_ADDRESS and MAIL_FROM_NAME for the SMTP transport.
     # ----------------------------------------------------------------------------------
     from_address: FromAddress | dict = field(
         default_factory=lambda: FromAddress(
