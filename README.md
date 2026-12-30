@@ -1,10 +1,44 @@
-# Orionis Slim MCP
+<p align="center">
+  <a href="https://orionis-framework.com/">
+    <img src="https://raw.githubusercontent.com/orionis-framework/.github/main/profile/assets/orionis.jpg" width="100%" alt="Orionis Framework — Cosmo reaches for a shooting star" />
+  </a>
+</p>
 
-Run a Model Context Protocol server over HTTP or standard input and output (stdio). The starter requires Python 3.14 or later and Orionis `>=1.24.0,<2.0`. Orionis 1.24.0 implements MCP revision `2026-07-28` with stateless discovery via `server/discover`.
+<p align="center">
+  <strong>Orionis Slim MCP</strong><br />
+  Serve tools, resources and prompts over HTTP or standard input and output (stdio).
+</p>
 
-## Install the project
+<p align="center">
+  <a href="#installation"><strong>Get started</strong></a> &nbsp;&nbsp;
+  <a href="#connect-over-http"><strong>HTTP</strong></a> &nbsp;&nbsp;
+  <a href="#run-the-tests"><strong>Tests</strong></a> &nbsp;&nbsp;
+  <a href="https://docs.orionis-framework.com/en/mcp/"><strong>Documentation</strong></a> &nbsp;&nbsp;
+  <a href="https://docs.orionis-framework.com/es/mcp/"><strong>En español</strong></a> &nbsp;&nbsp;
+  <a href="https://github.com/orionis-framework/framework"><strong>Framework</strong></a>
+</p>
 
-From the project root, install dependencies and check both transports.
+<p align="center">
+  <a href="https://pypi.org/project/orionis/"><img src="https://img.shields.io/pypi/v/orionis?label=PyPI&amp;style=flat-square&amp;labelColor=152746&amp;color=007b91" alt="Latest Orionis release on PyPI" /></a>
+  <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/Python-3.14%2B-26659a?style=flat-square&amp;labelColor=152746&amp;logo=python&amp;logoColor=white" alt="Python 3.14 or later" /></a>
+  <a href="https://github.com/orionis-framework/skeleton/tree/slim_mcp_1.x"><img src="https://img.shields.io/badge/Template-Slim%20MCP-007b91?style=flat-square&amp;labelColor=152746" alt="Slim MCP template" /></a>
+  <a href="https://github.com/orionis-framework/skeleton/blob/slim_mcp_1.x/LICENCE"><img src="https://img.shields.io/badge/License-MIT-ffce54?style=flat-square&amp;labelColor=152746" alt="MIT license" /></a>
+</p>
+
+<a id="install-the-project"></a>
+
+## Installation
+
+Use Python 3.14 or later, [uv](https://docs.astral.sh/uv/getting-started/installation/) and [Git](https://git-scm.com/install/). This template requires Orionis `>=1.24.0,<2.0`.
+
+To start a new project, clone the [`slim_mcp_1.x`](https://github.com/orionis-framework/skeleton/tree/slim_mcp_1.x) branch. If you already have a checkout, skip this step and work from its root directory.
+
+```bash
+git clone --branch slim_mcp_1.x --single-branch https://github.com/orionis-framework/skeleton.git my-mcp-server
+cd my-mcp-server
+```
+
+Install the dependencies and list the registered MCP transports. Orionis 1.24.0 implements MCP revision `2026-07-28` with stateless discovery via `server/discover`.
 
 ```shell
 uv sync
@@ -75,5 +109,17 @@ uv run --no-sync python -I -B -m orionis.guidelines test/docs/en/mcp-testing.md
 
 ## Documentation
 
-- [Orionis guides](https://docs.orionis-framework.com/)
-- [Framework API reference](https://api.orionis-framework.com/)
+| Explore this template | Guides |
+| :--- | :--- |
+| **[Server](app/mcp/servers/example.py)** · Choose the capabilities your server exposes. | [English](https://docs.orionis-framework.com/en/mcp/servers-and-routes/) · [Español](https://docs.orionis-framework.com/es/mcp/servers-and-routes/) |
+| **[Echo tool](app/mcp/tools/echo.py)** · Define tool arguments and return a result. | [English](https://docs.orionis-framework.com/en/mcp/tools/) · [Español](https://docs.orionis-framework.com/es/mcp/tools/) |
+| **[Transports](routes/ai.py)** · Connect a client over HTTP or stdio. | [English](https://docs.orionis-framework.com/en/mcp/stdio-and-configuration/) · [Español](https://docs.orionis-framework.com/es/mcp/stdio-and-configuration/) |
+
+[All templates](https://github.com/orionis-framework/skeleton/branches/all) · [Orionis guides](https://docs.orionis-framework.com/en/getting-started/) · [Guías en español](https://docs.orionis-framework.com/es/getting-started/) · [API reference](https://api.orionis-framework.com/)
+
+---
+
+<p align="center">
+  Created and maintained by <a href="https://github.com/rmunate">Raúl Mauricio Uñate Castro</a><br />
+  Released under the <a href="https://github.com/orionis-framework/skeleton/blob/slim_mcp_1.x/LICENCE">MIT license</a>.
+</p>
