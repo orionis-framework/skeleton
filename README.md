@@ -61,7 +61,7 @@ Open [the welcome page](http://127.0.0.1:8000/) or [the health check](http://127
 
 ## Browser accounts
 
-1. Create an account at `/sign-up`. In development, the default file mailer writes messages to `storage/mail/`. Open the latest `.eml` file in a mail reader and follow the activation link. The account stays inactive until verification.
+1. Create an account at `/sign-up`. The default file mailer writes messages to `storage/mail/`. Open the latest `.eml` file in a mail reader and follow the activation link. The account stays inactive until verification.
 2. Sign in at `/login` and open `/home`. Persistent login requires HTTPS by default. The form hides the option on plain HTTP.
 3. Change the password at `/profile`. A successful change renews the session and clears the persistent login cookie.
 4. Sign out and request a single-use reset link at `/forgot-password`. The form returns a generic notice for both known and unknown email addresses.
@@ -78,7 +78,7 @@ Set `APP_URL` to the public HTTPS origin used for account verification and passw
 
 In development, an empty `APP_URL` uses the loopback listener configured by `APP_HOST` and `APP_PORT` (by default `http://127.0.0.1:8000`). When overriding the listener on the command line, also set `APP_URL` to the address used in the browser. Orionis adds a non-local hostname from `APP_URL` to the HTTP host allowlist. If a health check returns HTTP 400, send the expected host or include the additional trusted hostname in `ALLOWED_HOSTS`.
 
-Explicit `MAIL_MAILER` settings take precedence. Existing development installations can select `MAIL_MAILER=file`. Keep stored messages outside the public disk. Other environments default to SMTP. Configure the sender and transport before accepting registrations.
+Mail defaults to `MAIL_MAILER=file` in every environment. Keep stored messages outside the public disk. To deliver mail via SMTP, set `MAIL_MAILER=smtp` and configure the server, sender and credentials before accepting registrations.
 
 In production, use HTTPS, set `APP_DEBUG=False`, `SESSION_SECURE=True` and `AUTH_REMEMBER_SECURE=True`, and configure a shared session store for multiple workers. If using SQL Server, install a trusted server certificate. Encryption and certificate verification are enabled by default.
 
