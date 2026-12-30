@@ -1,6 +1,6 @@
 # Orionis SSR Skeleton
 
-This skeleton includes server-rendered browser routes, API routes and the scheduler. It requires Python 3.14 or later and Orionis Framework `>=1.21.0,<2.0`.
+This skeleton includes server-rendered browser routes, API routes and the scheduler. It requires Python 3.14 or later and Orionis Framework `>=1.24.0,<2.0`.
 
 ## Getting started
 
@@ -23,7 +23,7 @@ uv run orionis auth:migrate
 uv run orionis serve
 ```
 
-Browser routes use sessions and the default API guard uses personal access tokens. To enable JWT, run `uv add "orionis[jwt]>=1.21.0,<2.0"` and follow the installed guide with `uv run python -I -B -m orionis.guidelines auth/docs/en/jwt.md`.
+Browser routes use sessions and the default API guard uses personal access tokens. To enable JWT, run `uv add "orionis[jwt]>=1.24.0,<2.0"` and follow the installed guide with `uv run python -I -B -m orionis.guidelines auth/docs/en/jwt.md`.
 
 After the migrations, `uv run orionis seed` creates the admin role and its permissions. To also create the `admin@example.com` account, set `SEED_ADMIN_PASSWORD` in the process environment before the first seed run. Use a unique password of 8 to 1024 characters with at least one uppercase letter, one lowercase letter and one digit. Remove it from the environment after seeding. Orionis validates the password before writing the role and skips completed seeders on subsequent runs.
 
@@ -48,7 +48,15 @@ Set `APP_VERSION` in `.env` to identify your application release. It defaults to
 
 To enable Swagger UI, uncomment `docs="/docs"` in [bootstrap/app.py](bootstrap/app.py) and restart the server. The UI at `/docs` reads `/openapi.json`. The contract uses `APP_NAME` and `APP_VERSION`. Set optional metadata in [config/openapi.py](config/openapi.py). Protect both endpoints before exposing them outside development.
 
-[config/vite.py](config/vite.py) provides optional Vite settings for Jinja templates. The starter runs without Node.js. For asset builds and `serve --hot`, read the installed guide with `uv run --no-sync python -I -B -m orionis.guidelines vite/docs/en/README.md`.
+### Optional Vite assets for Jinja
+
+This starter runs without Node.js. To build assets with Vite, use Node.js 24 and run `npm init -y` in the application root if you need a `package.json`. Install the build tools from npm.
+
+```shell
+npm install --save-dev --save-exact vite@8.4.1 @orionis-framework/vite-plugin@1.0.0
+```
+
+Follow the [Jinja and Vite guide](https://docs.orionis-framework.com/en/views/vite/#install-from-npm) to configure the scripts, JavaScript or TypeScript entries and template tags. Keep `package.json` and `package-lock.json` together in version control. Run `uv run orionis serve --hot` during development and `npm run build` for production. See [config/vite.py](config/vite.py) for the manifest and development server settings.
 
 ## Running the tests
 
