@@ -1,10 +1,44 @@
-# Orionis Full Application Skeleton
+<p align="center">
+  <a href="https://orionis-framework.com/">
+    <img src="https://raw.githubusercontent.com/orionis-framework/.github/main/profile/assets/orionis.jpg" width="100%" alt="Orionis Framework — Cosmo reaches for a shooting star" />
+  </a>
+</p>
 
-This starter provides a server-rendered application with account registration, email verification, session authentication, password recovery and permission checks. It also registers the API, console, WebSocket and MCP route files for your application. It requires Python 3.14 or later and Orionis Framework `>=1.24.0,<2.0`.
+<p align="center">
+  <strong>Orionis Full Application</strong><br />
+  Build a web application with Jinja views, user accounts, an HTTP API and WebSocket routes.
+</p>
 
-## Getting started
+<p align="center">
+  <a href="#installation"><strong>Get started</strong></a> &nbsp;&nbsp;
+  <a href="#browser-accounts"><strong>Accounts</strong></a> &nbsp;&nbsp;
+  <a href="#running-the-tests"><strong>Tests</strong></a> &nbsp;&nbsp;
+  <a href="https://docs.orionis-framework.com/en/authentication/"><strong>Documentation</strong></a> &nbsp;&nbsp;
+  <a href="https://docs.orionis-framework.com/es/authentication/"><strong>En español</strong></a> &nbsp;&nbsp;
+  <a href="https://github.com/orionis-framework/framework"><strong>Framework</strong></a>
+</p>
 
-From the project root, install the dependencies with uv and list the commands available in your application.
+<p align="center">
+  <a href="https://pypi.org/project/orionis/"><img src="https://img.shields.io/pypi/v/orionis?label=PyPI&amp;style=flat-square&amp;labelColor=152746&amp;color=007b91" alt="Latest Orionis release on PyPI" /></a>
+  <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/Python-3.14%2B-26659a?style=flat-square&amp;labelColor=152746&amp;logo=python&amp;logoColor=white" alt="Python 3.14 or later" /></a>
+  <a href="https://github.com/orionis-framework/skeleton/tree/master"><img src="https://img.shields.io/badge/Template-Full-007b91?style=flat-square&amp;labelColor=152746" alt="Full template" /></a>
+  <a href="https://github.com/orionis-framework/skeleton/blob/master/LICENCE"><img src="https://img.shields.io/badge/License-MIT-ffce54?style=flat-square&amp;labelColor=152746" alt="MIT license" /></a>
+</p>
+
+<a id="getting-started"></a>
+
+## Installation
+
+Use Python 3.14 or later, [uv](https://docs.astral.sh/uv/getting-started/installation/) and [Git](https://git-scm.com/install/). This template requires Orionis `>=1.24.0,<2.0`.
+
+To start a new project, clone the [`master`](https://github.com/orionis-framework/skeleton/tree/master) branch. If you already have a checkout, skip this step and work from its root directory.
+
+```bash
+git clone --branch master --single-branch https://github.com/orionis-framework/skeleton.git my-app
+cd my-app
+```
+
+Install the dependencies and list the commands available in your application.
 
 ```shell
 uv sync
@@ -80,5 +114,17 @@ The suite checks startup configuration, routing, scheduler registration, MCP ori
 
 ## Documentation
 
-- [Orionis guides](https://docs.orionis-framework.com/)
-- [Framework API reference](https://api.orionis-framework.com/)
+| Explore this template | Guides |
+| :--- | :--- |
+| **[Browser routes](routes/web.py)** · Connect a URL to a controller and apply middleware. | [English](https://docs.orionis-framework.com/en/http/routing/) · [Español](https://docs.orionis-framework.com/es/http/routing/) |
+| **[Welcome page](resources/views/welcome.html)** · Change the first page visitors see. | [English](https://docs.orionis-framework.com/en/views/rendering-templates/) · [Español](https://docs.orionis-framework.com/es/views/rendering-templates/) |
+| **[Accounts](app/services/account_origin.py)** · Check the trusted origin used for email verification and password recovery. | [English](https://docs.orionis-framework.com/en/authentication/account-recovery/) · [Español](https://docs.orionis-framework.com/es/authentication/account-recovery/) |
+
+[All templates](https://github.com/orionis-framework/skeleton/branches/all) · [Orionis guides](https://docs.orionis-framework.com/en/getting-started/) · [Guías en español](https://docs.orionis-framework.com/es/getting-started/) · [API reference](https://api.orionis-framework.com/)
+
+---
+
+<p align="center">
+  Created and maintained by <a href="https://github.com/rmunate">Raúl Mauricio Uñate Castro</a><br />
+  Released under the <a href="https://github.com/orionis-framework/skeleton/blob/master/LICENCE">MIT license</a>.
+</p>
