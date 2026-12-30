@@ -4,8 +4,12 @@ Register the welcome page, account flows and protected admin routes.
 
 from orionis.auth.middleware import AuthenticateSessionMiddleware
 from orionis.support.facades import Route
-from app.http.controllers.admin.administration_controller import AdministrationController
-from app.http.controllers.auth.forgot_password_controller import ForgotPasswordController
+from app.http.controllers.admin.administration_controller import (
+    AdministrationController,
+)
+from app.http.controllers.auth.forgot_password_controller import (
+    ForgotPasswordController,
+)
 from app.http.controllers.auth.login_controller import LoginController
 from app.http.controllers.auth.register_controller import RegisterController
 from app.http.controllers.home_controller import HomeController
@@ -20,14 +24,30 @@ Route.auth(
     forgot_password_controller=ForgotPasswordController,
 )
 
-Route.group(middleware=AuthenticateSessionMiddleware, routes=[
-    Route.get("/home", [HomeController, "home"]).name("home"),
-    Route.group(prefix="/profile", routes=[
-        Route.get("/", [ProfileController, "index"]).name("profile"),
-        Route.post("/password", [ProfileController, "changePassword"]).name("profile.password"),
-    ]),
-    Route.group(prefix="/admin", middleware=RequireAdminPermission, routes=[
-        Route.get("/roles", [AdministrationController, "roles"]).name("admin.roles"),
-        Route.get("/users", [AdministrationController, "users"]).name("admin.users"),
-    ]),
-])
+Route.group(
+    middleware=AuthenticateSessionMiddleware,
+    routes=[
+        Route.get("/home", [HomeController, "home"]).name("home"),
+        Route.group(
+            prefix="/profile",
+            routes=[
+                Route.get("/", [ProfileController, "index"]).name("profile"),
+                Route.post("/password", [ProfileController, "changePassword"]).name(
+                    "profile.password"
+                ),
+            ],
+        ),
+        Route.group(
+            prefix="/admin",
+            middleware=RequireAdminPermission,
+            routes=[
+                Route.get("/roles", [AdministrationController, "roles"]).name(
+                    "admin.roles"
+                ),
+                Route.get("/users", [AdministrationController, "users"]).name(
+                    "admin.users"
+                ),
+            ],
+        ),
+    ],
+)
