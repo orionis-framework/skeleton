@@ -24,10 +24,10 @@ class BootstrapMail(Mail):
     # ----------------------------------------------------------------------------------
     # default : str | MailDriver, optional
     # --- The default mailer transport to use.
-    # --- Uses the value from MAIL_MAILER or "smtp" if not set.
+    # --- Uses the value from MAIL_MAILER or "file" if not set.
     # ----------------------------------------------------------------------------------
     default: str | MailDriver = field(
-        default_factory=lambda: Env.get("MAIL_MAILER", MailDriver.SMTP),
+        default_factory=lambda: Env.get("MAIL_MAILER", MailDriver.FILE),
     )
 
     # ----------------------------------------------------------------------------------

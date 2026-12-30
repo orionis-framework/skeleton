@@ -20,7 +20,8 @@ uv.lock
 /.ruff_cache/
 
 # IDEs and AI tools
-/.vscode/
+/.vscode/*
+!/.vscode/settings.json
 /.idea/
 /.cursor/
 /.windsurf/
