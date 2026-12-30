@@ -1,0 +1,7 @@
+{
+    "sonarlint.analyzerProperties": {
+        "sonar.issue.ignore.multicriteria": "routes",
+        "sonar.issue.ignore.multicriteria.routes.ruleKey": "python:S1192",
+        "sonar.issue.ignore.multicriteria.routes.resourceKey": "**/routes/*.py"
+    }
+}
