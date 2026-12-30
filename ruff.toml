@@ -1,5 +1,10 @@
 target-version = "py314"
 extend-include = ["reactor"]
+force-exclude = true
+
+[format]
+# Keep each route and group header on one line, including nested groups.
+exclude = ["routes/*.py"]
 
 [lint]
 # Start with all available lint rules, then apply the convention and exclusions below.

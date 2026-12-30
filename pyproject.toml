@@ -20,5 +20,7 @@ package = false
 
 [tool.isort]
 profile = "black"
+filter_files = true
+extend_skip_glob = ["routes/*.py"]
 known_first_party = ["app", "bootstrap", "config", "database", "routes", "tests"]
 no_lines_before = ["STDLIB", "THIRDPARTY", "FIRSTPARTY", "LOCALFOLDER"]
