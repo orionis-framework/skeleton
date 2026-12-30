@@ -1,10 +1,44 @@
-# Orionis SSR Skeleton
+<p align="center">
+  <a href="https://orionis-framework.com/">
+    <img src="https://raw.githubusercontent.com/orionis-framework/.github/main/profile/assets/orionis.jpg" width="100%" alt="Orionis Framework — Cosmo reaches for a shooting star" />
+  </a>
+</p>
 
-This skeleton includes server-rendered browser routes, API routes and the scheduler. It requires Python 3.14 or later and Orionis Framework `>=1.24.0,<2.0`.
+<p align="center">
+  <strong>Orionis Server-Rendered Application</strong><br />
+  Render Jinja pages on the server and protect browser routes with session authentication.
+</p>
 
-## Getting started
+<p align="center">
+  <a href="#installation"><strong>Get started</strong></a> &nbsp;&nbsp;
+  <a href="#browser-accounts"><strong>Accounts</strong></a> &nbsp;&nbsp;
+  <a href="#running-the-tests"><strong>Tests</strong></a> &nbsp;&nbsp;
+  <a href="https://docs.orionis-framework.com/en/views/"><strong>Documentation</strong></a> &nbsp;&nbsp;
+  <a href="https://docs.orionis-framework.com/es/views/"><strong>En español</strong></a> &nbsp;&nbsp;
+  <a href="https://github.com/orionis-framework/framework"><strong>Framework</strong></a>
+</p>
 
-From the project root, install the dependencies with uv and list the commands available in your application.
+<p align="center">
+  <a href="https://pypi.org/project/orionis/"><img src="https://img.shields.io/pypi/v/orionis?label=PyPI&amp;style=flat-square&amp;labelColor=152746&amp;color=007b91" alt="Latest Orionis release on PyPI" /></a>
+  <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/Python-3.14%2B-26659a?style=flat-square&amp;labelColor=152746&amp;logo=python&amp;logoColor=white" alt="Python 3.14 or later" /></a>
+  <a href="https://github.com/orionis-framework/skeleton/tree/ssr_1.x"><img src="https://img.shields.io/badge/Template-SSR-007b91?style=flat-square&amp;labelColor=152746" alt="SSR template" /></a>
+  <a href="https://github.com/orionis-framework/skeleton/blob/ssr_1.x/LICENCE"><img src="https://img.shields.io/badge/License-MIT-ffce54?style=flat-square&amp;labelColor=152746" alt="MIT license" /></a>
+</p>
+
+<a id="getting-started"></a>
+
+## Installation
+
+Use Python 3.14 or later, [uv](https://docs.astral.sh/uv/getting-started/installation/) and [Git](https://git-scm.com/install/). This template requires Orionis `>=1.24.0,<2.0`.
+
+To start a new project, clone the [`ssr_1.x`](https://github.com/orionis-framework/skeleton/tree/ssr_1.x) branch. If you already have a checkout, skip this step and work from its root directory.
+
+```bash
+git clone --branch ssr_1.x --single-branch https://github.com/orionis-framework/skeleton.git my-web-app
+cd my-web-app
+```
+
+Install the dependencies and list the commands available in your application.
 
 ```shell
 uv sync
@@ -15,13 +49,15 @@ uv run orionis list
 
 On first startup, Orionis creates a local `.env` file and generates an `APP_KEY` if one is missing. Keep this key across restarts. Consult `.env.reference` for the available settings and add the overrides your application needs to `.env`.
 
-To create the database tables and start the development server, run:
+Create the SQLite tables and start the development server.
 
 ```shell
 uv run orionis migrate
 uv run orionis auth:migrate
 uv run orionis serve
 ```
+
+Open [the welcome page](http://127.0.0.1:8000/) and check that the [health endpoint](http://127.0.0.1:8000/up) returns HTTP 200.
 
 Browser routes use sessions and the default API guard uses personal access tokens. To enable JWT, run `uv add "orionis[jwt]>=1.24.0,<2.0"` and follow the installed guide with `uv run python -I -B -m orionis.guidelines auth/docs/en/jwt.md`.
 
@@ -70,5 +106,17 @@ The suite checks the application root and account link origins, including the de
 
 ## Documentation
 
-- [Orionis guides](https://docs.orionis-framework.com/)
-- [Framework API reference](https://api.orionis-framework.com/)
+| Explore this template | Guides |
+| :--- | :--- |
+| **[Welcome page](resources/views/welcome.html)** · Edit the HTML served at the root URL. | [English](https://docs.orionis-framework.com/en/views/template-language/) · [Español](https://docs.orionis-framework.com/es/views/template-language/) |
+| **[Page actions](app/http/controllers/home_controller.py)** · Pass data from a controller to a Jinja template. | [English](https://docs.orionis-framework.com/en/views/rendering-templates/) · [Español](https://docs.orionis-framework.com/es/views/rendering-templates/) |
+| **[Sessions](routes/web.py)** · Require a signed-in user for private pages. | [English](https://docs.orionis-framework.com/en/authentication/session-authentication/) · [Español](https://docs.orionis-framework.com/es/authentication/session-authentication/) |
+
+[All templates](https://github.com/orionis-framework/skeleton/branches/all) · [Orionis guides](https://docs.orionis-framework.com/en/getting-started/) · [Guías en español](https://docs.orionis-framework.com/es/getting-started/) · [API reference](https://api.orionis-framework.com/)
+
+---
+
+<p align="center">
+  Created and maintained by <a href="https://github.com/rmunate">Raúl Mauricio Uñate Castro</a><br />
+  Released under the <a href="https://github.com/orionis-framework/skeleton/blob/ssr_1.x/LICENCE">MIT license</a>.
+</p>
