@@ -1,10 +1,44 @@
-# Orionis Slim Worker
+<p align="center">
+  <a href="https://orionis-framework.com/">
+    <img src="https://raw.githubusercontent.com/orionis-framework/.github/main/profile/assets/orionis.jpg" width="100%" alt="Orionis Framework — Cosmo reaches for a shooting star" />
+  </a>
+</p>
 
-Run background jobs and schedule console commands with Python 3.14 or later and Orionis `>=1.24.0,<2.0`. The starter uses a database queue backed by SQLite. The producer and worker run as separate CLI processes.
+<p align="center">
+  <strong>Orionis Slim Worker</strong><br />
+  Dispatch background jobs to a SQLite queue and schedule recurring commands.
+</p>
 
-## Process your first job
+<p align="center">
+  <a href="#installation"><strong>Get started</strong></a> &nbsp;&nbsp;
+  <a href="#run-the-scheduler-and-worker"><strong>Scheduler</strong></a> &nbsp;&nbsp;
+  <a href="#run-the-tests"><strong>Tests</strong></a> &nbsp;&nbsp;
+  <a href="https://docs.orionis-framework.com/en/queues/"><strong>Documentation</strong></a> &nbsp;&nbsp;
+  <a href="https://docs.orionis-framework.com/es/queues/"><strong>En español</strong></a> &nbsp;&nbsp;
+  <a href="https://github.com/orionis-framework/framework"><strong>Framework</strong></a>
+</p>
 
-From the project root, install the dependencies, prepare the queue tables and dispatch a message. Use a dedicated development database and queue.
+<p align="center">
+  <a href="https://pypi.org/project/orionis/"><img src="https://img.shields.io/pypi/v/orionis?label=PyPI&amp;style=flat-square&amp;labelColor=152746&amp;color=007b91" alt="Latest Orionis release on PyPI" /></a>
+  <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/Python-3.14%2B-26659a?style=flat-square&amp;labelColor=152746&amp;logo=python&amp;logoColor=white" alt="Python 3.14 or later" /></a>
+  <a href="https://github.com/orionis-framework/skeleton/tree/slim_worker_1.x"><img src="https://img.shields.io/badge/Template-Slim%20Worker-007b91?style=flat-square&amp;labelColor=152746" alt="Slim Worker template" /></a>
+  <a href="https://github.com/orionis-framework/skeleton/blob/slim_worker_1.x/LICENCE"><img src="https://img.shields.io/badge/License-MIT-ffce54?style=flat-square&amp;labelColor=152746" alt="MIT license" /></a>
+</p>
+
+<a id="process-your-first-job"></a>
+
+## Installation
+
+Use Python 3.14 or later, [uv](https://docs.astral.sh/uv/getting-started/installation/) and [Git](https://git-scm.com/install/). This template requires Orionis `>=1.24.0,<2.0`.
+
+To start a new project, clone the [`slim_worker_1.x`](https://github.com/orionis-framework/skeleton/tree/slim_worker_1.x) branch. If you already have a checkout, skip this step and work from its root directory.
+
+```bash
+git clone --branch slim_worker_1.x --single-branch https://github.com/orionis-framework/skeleton.git my-worker
+cd my-worker
+```
+
+The producer and worker run as separate CLI processes. Use a dedicated development database and queue. Install the dependencies, prepare the queue tables and dispatch your first message.
 
 ```shell
 uv sync
@@ -89,5 +123,17 @@ For IDEs, launch the project interpreter with the full path to [reactor](reactor
 
 ## Documentation
 
-- [Orionis guides](https://docs.orionis-framework.com/)
-- [Framework API reference](https://api.orionis-framework.com/)
+| Explore this template | Guides |
+| :--- | :--- |
+| **[Producer](app/console/commands/dispatch_example_command.py)** · Dispatch a job with a message from the command line. | [English](https://docs.orionis-framework.com/en/queues/jobs-and-dispatch/) · [Español](https://docs.orionis-framework.com/es/queues/jobs-and-dispatch/) |
+| **[Job](app/jobs/log_message_job.py)** · Handle a queued message in a worker. | [English](https://docs.orionis-framework.com/en/queues/workers/) · [Español](https://docs.orionis-framework.com/es/queues/workers/) |
+| **[Scheduler](app/console/scheduler.py)** · Choose when a recurring task runs. | [English](https://docs.orionis-framework.com/en/console/task-scheduling/) · [Español](https://docs.orionis-framework.com/es/console/task-scheduling/) |
+
+[All templates](https://github.com/orionis-framework/skeleton/branches/all) · [Orionis guides](https://docs.orionis-framework.com/en/getting-started/) · [Guías en español](https://docs.orionis-framework.com/es/getting-started/) · [API reference](https://api.orionis-framework.com/)
+
+---
+
+<p align="center">
+  Created and maintained by <a href="https://github.com/rmunate">Raúl Mauricio Uñate Castro</a><br />
+  Released under the <a href="https://github.com/orionis-framework/skeleton/blob/slim_worker_1.x/LICENCE">MIT license</a>.
+</p>
